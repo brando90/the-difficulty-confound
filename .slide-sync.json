@@ -1,0 +1,22 @@
+{
+  "decks": {
+    "slides/phd_defense_style_11-29-2026/the-difficulty-confound-slides-11-29-2026.pptx": {
+      "derivatives": {
+        "slides/phd_defense_style_11-29-2026/the-difficulty-confound-slides-11-29-2026.pptx.md": {
+          "bytes": 42126,
+          "kind": "md",
+          "sha256": "694cc1c83690dc62f6de28a3debcd6d20e2b6463e7489cd19cdaf33026e2d0e1"
+        },
+        "slides/phd_defense_style_11-29-2026/the-difficulty-confound-slides-11-29-2026.pptx.pdf": {
+          "bytes": 2282968,
+          "kind": "pdf",
+          "renderer": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
+          "sha256": "95b3174287100b0fb58d40865d34e64c6bb6c2b369b9dfedce0543f885ef3c69"
+        }
+      },
+      "source_sha256": "1d7aacf6b803a92e4d4fdf954e8902b70396dca08622b437ef01613beb836361"
+    }
+  },
+  "generator": "sync_slide_decks.py",
+  "version": 1
+}
