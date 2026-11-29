@@ -1,0 +1,16 @@
+---
+description: Scientific bar - pre-registered PROTOCOL.md, retain NOT_ESTABLISHED gates, seed-block bootstrap, replay verification, Lean 4 + pytest for formal claims
+alwaysApply: true
+---
+
+# ML research standards
+
+**Doc link:** <https://github.com/brando90/the-difficulty-confound/blob/main/.cursor/rules/ml-research-standards.mdc>
+
+**TLDR:** Pre-register `PROTOCOL.md` before measured runs, retain all `NOT_ESTABLISHED` gates and counterevidence, verify with seed-block bootstraps + independent second fitters + replay checks, and back formal mathematical claims with zero-`sorry` Lean 4 proofs plus deterministic `pytest` checks.
+
+1. **Pre-registered `PROTOCOL.md`:** commit locked question, hypotheses, primary/secondary metrics, fit/held-out splits, functional forms, numerical gates, and budget cap **before** measured runs. Disclose any pilot before gated runs and never reuse pilot seeds. Use `train` / `validation` / `test` splits only (never "dev set") with zero train/eval overlap.
+2. **Retain all counterevidence:** report `NOT_ESTABLISHED` and `NOT_SUPPORTED` gates with equal prominence to `SUPPORTED` gates; never drop outlier seeds, right-censored runs, or invalid forecasts.
+3. **Uncertainty & replay verification:** use paired seed-block or two-stage cluster bootstrap 95% CIs (`20,000` draws in this repo's frozen protocols; `>= 1,000` minimum), verify independent second-fitter agreement, run `verify*.py` replay verification, and commit `ARTIFACT_SHA256.json`. Never alter frozen files retroactively.
+4. **Lean 4 + deterministic `pytest` for formal claims:** machine-check mathematical theorems in Lean 4 (pinned toolchain, zero `sorry`, `#print axioms` standard three only, compiler output saved; use `lake exe cache get`) alongside deterministic seeded `pytest` checks (exact fractions where rational, claimed-false cases tested as failures). Label anything else explicitly (`"numerically checked, Lean pending"`, `"analytical"`, or `"cited"`).
+5. **Research precision:** read every setting, number, and citation from committed scripts, configs, or JSON receipts before writing it; never fabricate numbers or citations.

@@ -1,0 +1,21 @@
+---
+description: Standalone repo rules for brando90/the-difficulty-confound - single main branch, numbered experiment folders, path stability, and opt-in QA
+alwaysApply: true
+---
+
+# Repo rules (Brando, 11-29-2026)
+
+**Doc link:** <https://github.com/brando90/the-difficulty-confound/blob/main/.cursor/rules/repo-rules.mdc>
+
+**TLDR:** Standalone research repository (`brando90/the-difficulty-confound`) on a single `main` branch; preserve existing dual-series experiment paths and freeze hashes, use numbered dated experiment folders on `main`, and run model-reviewer QA only when requested.
+
+Read and follow the repository-root [AGENTS.md](../../AGENTS.md) before working in this project ([CLAUDE.md](../../CLAUDE.md) is byte-identical).
+
+1. **Standalone repository identity:** `origin` is `brando90/the-difficulty-confound` (not a fork). Work lives on a single `main` branch.
+2. **Dual experiment series & path stability:**
+   - Exact 3-digit addition series (`experiments/archive/01_*`–`11_*`), complexity-vs-alignment & shared-structure series (`experiments/11_*`–`25_*` plus `experiments/archive/16_carry_alignment_crossed_arithmetic/`), and real-LLM GPU plans (`experiments/gpu/`) keep their established paths because downstream scripts import them by path and freeze receipts pin them.
+   - Never rename or move an existing experiment folder without grepping live imports across `experiments/`, `src/`, tests, and `paper_latex_and_notes/` and checking `ARTIFACT_SHA256.json`.
+3. **Research workflow:** Prefer numbered dated experiment folders on `main` (`experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/`, next free number **`26_`**) over branches, PRs, or GitHub issues.
+4. **Opt-in QA:** Model-reviewer QA (`light qa`, `mid qa`, `mega qa`) runs only when Brando explicitly requests it (`agents-config` Hard Rule 3).
+
+@AGENTS.md

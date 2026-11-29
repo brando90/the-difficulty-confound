@@ -4,6 +4,8 @@
 
 **TLDR:** Completed studies retain every measured outcome, code, and per-item table. Completion describes execution, not whether the scientific hypothesis passed.
 
+> **Second-look audit (PRs #1–#7):** [SECOND_LOOK_AUDIT_ISSUE_08.md](SECOND_LOOK_AUDIT_ISSUE_08.md) preserves the 10-17-2026 to 10-19-2026 audit recomputations, replay-environment notes, and PR #9–#19 resolutions from archived GitHub Issue #8.
+
 | Canonical experiment | Outcome | Previous location |
 |---|---|---|
 | [experiments/archive/01_fixed_width_addition_exposure/](01_fixed_width_addition_exposure/) | Long-carry accuracy 9.60% → 94.89%; 94.34% of baseline gap recovered, but retention criterion failed | experiments/01_fixed_width_addition_exposure/ |
