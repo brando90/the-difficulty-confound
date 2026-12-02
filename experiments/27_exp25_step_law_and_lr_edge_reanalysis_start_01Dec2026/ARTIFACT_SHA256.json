@@ -1,0 +1,13 @@
+{
+ "files": {
+  "PROTOCOL.md": "afb9f7c70bc6e142fafb2c30084aaaf613a61fa73b7bb9d59f9e6b0523616310",
+  "README.md": "d0524699a3f5f76aa3d1c4fa0ac581e85126aa9e2b11697246ed032b1611e6ee",
+  "RESULTS_exp25_step_law_reanalysis.md": "00b8cf34c9d99442452d5d4faa7228dcb05fa85cd95d5825b9c20ea108345cfd",
+  "exp27_reanalysis_results.pdf": "c5fbdaf3a258d747bea2d6334091169bc48e32cc6d01188103f0b9db1e268009",
+  "exp27_reanalysis_results.png": "fcbd860ea23cb634da6ee933685e343fc0190bfba843c2ef9f2ca80aad456592",
+  "expt_v1/analyze27.py": "d56822ef5bea1e6c3083a4632712fcca07f5ee219459f3bde2551d1d2cf53151",
+  "expt_v1/results/summary27.json": "c5b3aacb5a542b657c6e18faf16715b36398f7721ced12e96b21384af2b710a3",
+  "expt_v1/test_exp27.py": "e39b54c15c835d0d1ff0a75e864175ac0660b63e4046a4af14d91c0afdd54fc7",
+  "results.md": "00b8cf34c9d99442452d5d4faa7228dcb05fa85cd95d5825b9c20ea108345cfd"
+ }
+}

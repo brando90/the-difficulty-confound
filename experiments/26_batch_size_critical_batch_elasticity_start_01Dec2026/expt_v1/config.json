@@ -1,0 +1,93 @@
+{
+ "source": {
+  "comment": "Targets and disjoint pools imported read-only from Experiment 24/25; model/stream/eval from Experiment 13-GPU",
+  "exp13_dir": "13_ginc_hmm_complexity_vs_alignment/expt_v1",
+  "exp24_dir": "24_similarity_alignment_complexity/expt_v1",
+  "exp24_tasks": "24_similarity_alignment_complexity/expt_v1/results/tasks.json",
+  "exp25_dir": "25_alpha_elasticity_diagnosis/expt_v1"
+ },
+ "concepts": {
+  "levels": [8, 32],
+  "targets_per_level": 2,
+  "target_ids": ["hmm_n008_t1", "hmm_n008_t2", "hmm_n032_t1", "hmm_n032_t2"],
+  "pilot_id": "hmm_n032_p1",
+  "pool_similarity": "disjoint",
+  "pool_size": 4,
+  "doc_len": 128,
+  "V_model_tokens": 300
+ },
+ "eval": {
+  "eval_seed": 20261020,
+  "eval_docs_per_target": 1024,
+  "val_seed": 20261201,
+  "val_docs_per_target": 256,
+  "distractor_eval_docs": 64,
+  "slices": {"early": [1, 16], "middle": [17, 64], "late": [65, 128], "all": [1, 128]}
+ },
+ "smoke": {
+  "seed": 26999,
+  "T_checkpoints": [262144, 524288, 1048576]
+ },
+ "pilot": {
+  "seed": 26919,
+  "target_id": "hmm_n032_p1",
+  "arm": "hmm",
+  "alpha": 0.25,
+  "sizes": ["S", "M"],
+  "batch_docs_list": [16, 64, 128],
+  "lr_multipliers": [0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0],
+  "T_checkpoints": [262144, 1048576, 4194304, 16777216],
+  "tie_bits": 0.005
+ },
+ "grid": {
+  "sizes": ["S", "M"],
+  "batch_docs_list": [16, 64, 128],
+  "arms": ["hmm", "masked"],
+  "alphas": [0.1, 0.25, 1.0],
+  "subgrid_a_cells": [["none", 1.0], ["hmm", 0.25], ["hmm", 0.1], ["masked", 0.25], ["masked", 0.1]],
+  "subgrid_b_batch_docs": 128,
+  "subgrid_b_cells": [["none", 1.0], ["hmm", 0.1]],
+  "subgrid_b_lr_multipliers": [0.25, 4.0, 8.0, 16.0, 32.0],
+  "reference_multiplier": 4.0,
+  "seeds": [26101, 26202, 26303],
+  "T_checkpoints": [262144, 524288, 1048576, 2097152, 4194304, 8388608, 16777216, 33554432, 67108864],
+  "keep_checkpoints": [67108864]
+ },
+ "model": {
+  "sizes": {"S": [4, 256, 4], "M": [8, 512, 8]},
+  "max_positions": 128,
+  "vocab": 301,
+  "expected_params": {"S": 3269376, "M": 25439744},
+  "expected_nonembedding": {"S": 3159552, "M": 25220096},
+  "lr_table": {"S": 1e-3, "M": 6e-4},
+  "betas": [0.9, 0.95],
+  "weight_decay": 0.1,
+  "grad_clip": 1.0,
+  "warmup_steps": 200,
+  "data_workers": 4,
+  "eval_batch_docs": 256
+ },
+ "analysis": {
+  "eps_star": 0.1,
+  "eps_secondary": [0.05, 0.2],
+  "analysis_seed": 26120126,
+  "bootstrap_draws": 20000,
+  "fit_batch_docs": 128,
+  "heldout_batch_docs": [16, 64],
+  "g1_min_eB": 0.25,
+  "g1_falsified_max_eB": 0.1,
+  "g2_min_delta": 0.1,
+  "g2_falsified_max_est": 0.05,
+  "g2_falsified_max_ci": 0.1,
+  "g3_min_reduction": 0.25,
+  "g3_falsified_max_ci": 0.1,
+  "g5_min_delta": 0.05,
+  "g5_falsified_max_ci": 0.05,
+  "independent_fit_tol": 1e-4,
+  "verify_tol_bits": 1e-9
+ },
+ "hardware": {
+  "allowed_gpus": [1, 2, 3, 4],
+  "budget_cap_gpu_hours": 24.0
+ }
+}
