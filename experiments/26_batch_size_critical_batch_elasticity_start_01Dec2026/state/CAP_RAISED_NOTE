@@ -1,0 +1,1 @@
+12-01-2026 18:55 cap raised 86400 -> 144000 card-seconds (40 GPU-h) by ub9sc for Brando (grid would stop ~420/552 at 24 GPU-h; protocol job-hour estimate 17.5 was low). Runtime knob only; PROTOCOL.md untouched; disclose in results.
