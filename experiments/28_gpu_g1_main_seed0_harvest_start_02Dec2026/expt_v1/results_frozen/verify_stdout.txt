@@ -1,0 +1,5 @@
+ok   A1: recomputed -1.288855193 vs results.json -1.288855193
+ok   A2: recomputed 2.290076336 vs results.json 2.290076336
+ok   A3b: recomputed 10.61410159 vs results.json 10.61410159
+Math-Verify vs fallback grader agreement: mean 0.954, min 0.867 over 32 generation rows
+VERIFY PASS

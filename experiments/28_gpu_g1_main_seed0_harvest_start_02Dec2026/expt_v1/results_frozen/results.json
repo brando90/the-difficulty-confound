@@ -1,0 +1,180 @@
+{
+  "plan": "g1",
+  "tier": "main",
+  "final_step": 610,
+  "final_tokens": 39976960,
+  "missing_runs": [],
+  "gates": {
+    "A1_easy_not_subsumed": {
+      "estimate_pts": -1.288855193328281,
+      "ci95": [
+        -4.245640636846093,
+        1.5921152388172821
+      ],
+      "per_seed_pts": [
+        -1.288855193328281
+      ],
+      "n_items": 1319,
+      "verdict": "UNRESOLVED",
+      "rule": "GSM8K accuracy E - H at the final checkpoint. SUPPORTED if >= 3 points, interval lower bound > 0 and all seeds > 0; FALSIFIED (hard training subsumes the easy end) if the interval upper bound < 1 point"
+    },
+    "A2_hard_end_needs_hard_data": {
+      "estimate_pts": 2.2900763358778624,
+      "ci95": [
+        -2.2900763358778624,
+        6.870229007633588
+      ],
+      "per_seed_pts": [
+        2.2900763358778624
+      ],
+      "n_items": 262,
+      "verdict": "UNRESOLVED",
+      "rule": "MATH-500 levels 4-5 accuracy H - E. SUPPORTED if interval lower bound > 0 and all seeds > 0; FALSIFIED if the upper bound < 0"
+    },
+    "A_crossover": {
+      "verdict": "UNRESOLVED",
+      "rule": "combines A1 and A2"
+    },
+    "A3a_more_hard_training_forgets": {
+      "estimate_pts": -0.7581501137225166,
+      "ci95": [
+        -3.4116755117513273,
+        1.821455648218324
+      ],
+      "per_seed_pts": [
+        -0.7581501137225166
+      ],
+      "n_items": 1319,
+      "compared_step": 40,
+      "verdict": "UNRESOLVED",
+      "rule": "GSM8K accuracy of H at its best earlier generation checkpoint minus at the final one. SUPPORTED (forgetting) if >= 2 points, lower bound > 0, all seeds > 0; FALSIFIED if upper bound < 0 (still improving). The best earlier checkpoint is chosen on the seed-mean, which biases this upward; read with that in mind"
+    },
+    "A3b_repeated_hard_slice_forgets": {
+      "estimate_pts": 10.614101592115238,
+      "ci95": [
+        7.657316148597426,
+        13.495072024260802
+      ],
+      "per_seed_pts": [
+        10.614101592115238
+      ],
+      "n_items": 1319,
+      "verdict": "SUPPORTED",
+      "rule": "GSM8K accuracy H - Hrep. SUPPORTED if >= 3 points, lower bound > 0, all seeds > 0; FALSIFIED if upper bound < 0"
+    }
+  },
+  "table": {
+    "base": {
+      "gsm8k": 28.7338893100834,
+      "math500_L45": 8.396946564885496
+    },
+    "E": {
+      "gsm8k": 43.13874147081122,
+      "math500_L45": 9.541984732824428,
+      "math500_all": 24.0,
+      "bpb_L1_heldout": 0.12925795813096333,
+      "bpb_L3_heldout": 0.39010947445555794,
+      "bpb_web_heldout": 0.8175816820015606
+    },
+    "H": {
+      "gsm8k": 44.4275966641395,
+      "math500_L45": 11.83206106870229,
+      "math500_all": 25.4,
+      "bpb_L1_heldout": 0.22196071755733418,
+      "bpb_L3_heldout": 0.34161969756240584,
+      "bpb_web_heldout": 0.8162343673182726
+    },
+    "M": {
+      "gsm8k": 44.655041698256255,
+      "math500_L45": 11.83206106870229,
+      "math500_all": 24.6,
+      "bpb_L1_heldout": 0.1324835240520941,
+      "bpb_L3_heldout": 0.3459870853534583,
+      "bpb_web_heldout": 0.814233995795521
+    },
+    "N": {
+      "gsm8k": 23.957543593631538,
+      "math500_L45": 6.106870229007633,
+      "math500_all": 14.799999999999999,
+      "bpb_L1_heldout": 0.225004143506677,
+      "bpb_L3_heldout": 0.3829774080097828,
+      "bpb_web_heldout": 0.7991921492696397
+    },
+    "Hrep": {
+      "gsm8k": 33.81349507202426,
+      "math500_L45": 8.015267175572518,
+      "math500_all": 16.8,
+      "bpb_L1_heldout": 0.3939168782594743,
+      "bpb_L3_heldout": 0.538538999645302,
+      "bpb_web_heldout": 0.8542768599736514
+    }
+  },
+  "descriptive": {
+    "M_minus_E_gsm8k": {
+      "estimate_pts": 1.5163002274450332,
+      "ci95": [
+        -0.9097801364670199,
+        3.942380591357092
+      ],
+      "per_seed_pts": [
+        1.5163002274450332
+      ],
+      "n_items": 1319
+    },
+    "M_minus_H_math45": {
+      "estimate_pts": 0.0,
+      "ci95": [
+        -3.8167938931297716,
+        4.198473282442746
+      ],
+      "per_seed_pts": [
+        0.0
+      ],
+      "n_items": 262
+    },
+    "E_minus_N_gsm8k": {
+      "estimate_pts": 19.18119787717968,
+      "ci95": [
+        16.22441243366187,
+        22.062168309325244
+      ],
+      "per_seed_pts": [
+        19.18119787717968
+      ],
+      "n_items": 1319
+    },
+    "H_minus_N_gsm8k": {
+      "estimate_pts": 20.470053070507962,
+      "ci95": [
+        17.513267626990142,
+        23.502653525398028
+      ],
+      "per_seed_pts": [
+        20.470053070507962
+      ],
+      "n_items": 1319
+    },
+    "E_minus_N_math45": {
+      "estimate_pts": 3.435114503816795,
+      "ci95": [
+        -0.7633587786259541,
+        7.6335877862595405
+      ],
+      "per_seed_pts": [
+        3.435114503816795
+      ],
+      "n_items": 262
+    },
+    "H_minus_N_math45": {
+      "estimate_pts": 5.725190839694657,
+      "ci95": [
+        1.5267175572519083,
+        10.305343511450381
+      ],
+      "per_seed_pts": [
+        5.725190839694657
+      ],
+      "n_items": 262
+    }
+  }
+}

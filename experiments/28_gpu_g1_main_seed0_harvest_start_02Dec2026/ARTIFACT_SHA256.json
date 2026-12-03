@@ -1,0 +1,31 @@
+{
+  "experiment": "28_gpu_g1_main_seed0_harvest_start_02Dec2026",
+  "generated": "12-02-2026 PST",
+  "protocol_sha256_at_freeze": "6a84c701e2bee6615ea2164ea921cc50151da134aba49e6eb17bd308ce35caf4",
+  "sherlock_archives": {
+    "metrics.tar.xz": "46946e9f8538f50edfc1c7d716366f55e8b58ec25e6a0e3a9e09a834b668692d",
+    "gens.tar.xz": "2b6cd7c56a54ee0a8a6db97931ddd890fda9d340530d877ec0b58aa7b587eaef"
+  },
+  "files": {
+    "CKPT_exp28.md": "6c89b82609a4249f8fe90e02cf4b34fb2a167a3aedd4731f8647930d24d515bf",
+    "PROTOCOL.md": "6a84c701e2bee6615ea2164ea921cc50151da134aba49e6eb17bd308ce35caf4",
+    "README.md": "bd8e0723ab10020d7b129f1b0941b56b4e19cd0809e36467a8fa134c69f5552c",
+    "exp28_g1_seed0_first_look.pdf": "5e326d6024ea9d85eb0f6fb23d707779205a74b8f85bbfa207e902fdd034faff",
+    "exp28_g1_seed0_first_look.png": "2084304e006f12a5e628a095299f3a7106ef3d824b2c0899f5eb4515f5b6636d",
+    "expt_v1/PROTOCOL_SHA256_at_freeze.txt": "b4afc38571a3b0097eee111285a1430bc38a9d0a52f8af421afca9493e3bb182",
+    "expt_v1/raw/gens.tar.xz": "2b6cd7c56a54ee0a8a6db97931ddd890fda9d340530d877ec0b58aa7b587eaef",
+    "expt_v1/raw/metrics.tar.xz": "46946e9f8538f50edfc1c7d716366f55e8b58ec25e6a0e3a9e09a834b668692d",
+    "expt_v1/recompute28.py": "7bfd3af93a1741a0d692f26321ba3c370f729f4a40b8ac646e0e060ba0eeaae8",
+    "expt_v1/report28.py": "8c44a4db188510a367357f952a1a67b314207fea5cef7d69816e90a2ff3ca62f",
+    "expt_v1/results/gsm8k_grader_disagreements.jsonl": "c2873a683b39f1a6b79410990333852781f6835ca75067da0b065f8e39f0721d",
+    "expt_v1/results/recompute28.json": "ef5634f2e269fa9988833649f882bc8ac2bfa932f5de2566c63c40c8ca8551e4",
+    "expt_v1/results_frozen/RESULTS_draft.md": "9f6bcec881b5c0178371d48c05cca31fe348a681047a019b1e755a73f4dbcb01",
+    "expt_v1/results_frozen/g1_hard_to_easy.pdf": "ae5475bcfe048df7f638469d9f268105df9dfbbb5069f03a872fb8b4ebc13e55",
+    "expt_v1/results_frozen/g1_hard_to_easy.png": "2427c0cd0aaa2472e061d61ebe3bfd7b31199cbdcb7f8dd15659685afff5418f",
+    "expt_v1/results_frozen/results.json": "b1fca301a6354895bb8e7a2b687d0d65bf13ed0fec352ca9bc38597eb9be9b50",
+    "expt_v1/results_frozen/verify_stdout.txt": "9d1c0155291b426420939dac2874228b462e8b3e98968542241f94f99440be2f",
+    "expt_v1/run_frozen28.py": "2cdbea2ee9a01c18fb4c7502f97dc2ab0d76177b5afc8674cca35575b5930c57",
+    "expt_v1/test_exp28.py": "e0877080904069e39a215cc6a7bdab7aaf3a1b2787b5dea947f73684f4ef5d63",
+    "results.md": "df90a08200371d26ae779482f0abe0234313d866ada73483c677e2e646d6c6ec"
+  }
+}

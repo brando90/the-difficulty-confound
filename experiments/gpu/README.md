@@ -65,24 +65,25 @@ R=the-difficulty-confound/experiments/gpu
 sbatch --export=ALL,TDC_COMMIT=<sha> $R/launch/sherlock_prep.sbatch
 
 # step 3: pilot (after the prep job has finished)
-TIER=pilot PLANS=g1,g2,g3
+# export PLANS and keep it OUT of --export: Slurm splits --export values at commas (PLANS=g1,g2,g3 became PLANS=g1 on 11-29-2026; Exp 28)
+export TIER=pilot PLANS=g1,g2,g3
 N=$(python3 $R/common/runs.py count --tier $TIER --plans $PLANS)
-sbatch --array=0-$((N-1))%8 --export=ALL,TDC_COMMIT=<sha>,TIER=$TIER,PLANS=$PLANS $R/launch/sherlock.sbatch
+sbatch --array=0-$((N-1))%8 --export=ALL,TDC_COMMIT=<sha>,TIER=$TIER $R/launch/sherlock.sbatch
 python3 $R/common/runs.py status --tier $TIER --plans $PLANS --out-root $SCRATCH/tdc_gpu/runs
 
 # step 4: select the learning rate, record it, commit (from a clone where you can commit), then check out the new sha
 python3 $R/common/runs.py select-lr --out-root $SCRATCH/tdc_gpu/runs --write
 
 # step 5: seed-0 first look, then main (same array command; SEEDS and SECONDARY must also go into count)
-TIER=main PLANS=g1,g2,g3
+export TIER=main PLANS=g1,g2,g3
 N=$(python3 $R/common/runs.py count --tier $TIER --plans $PLANS --seeds 0)
-sbatch --array=0-$((N-1))%8 --export=ALL,TDC_COMMIT=<sha>,TIER=$TIER,PLANS=$PLANS,SEEDS=0 $R/launch/sherlock.sbatch
+sbatch --array=0-$((N-1))%8 --export=ALL,TDC_COMMIT=<sha>,TIER=$TIER,SEEDS=0 $R/launch/sherlock.sbatch
 N=$(python3 $R/common/runs.py count --tier $TIER --plans $PLANS)
-sbatch --array=0-$((N-1))%8 --export=ALL,TDC_COMMIT=<sha>,TIER=$TIER,PLANS=$PLANS $R/launch/sherlock.sbatch
+sbatch --array=0-$((N-1))%8 --export=ALL,TDC_COMMIT=<sha>,TIER=$TIER $R/launch/sherlock.sbatch
 
 # scale tier: 80 GB cards and a longer limit
 N=$(python3 $R/common/runs.py count --tier scale --plans $PLANS)
-sbatch --array=0-$((N-1))%8 -C GPU_MEM:80GB --time=08:00:00 --export=ALL,TDC_COMMIT=<sha>,TIER=scale,PLANS=$PLANS $R/launch/sherlock.sbatch
+sbatch --array=0-$((N-1))%8 -C GPU_MEM:80GB --time=08:00:00 --export=ALL,TDC_COMMIT=<sha>,TIER=scale $R/launch/sherlock.sbatch
 ```
 
 Each array task trains one run of the registry (1 GPU, 8 CPUs, 64 GB, 4 h limit; the longest 0.5B run, with three generation checkpoints, takes about 1 h on an A100). Runs that are already DONE, or claimed by another job, exit at once, so resubmitting the same array after a failure is safe; it never silently retries a crashed run (its claim stays until you move it aside, as the log message says, and note it in `CKPT.md`). Logs: `slurm_logs/` and `runs/logs/status.tsv` (date, tier, plans, index, job, exit code, seconds). Jobs that land on a GPU older than an A100-class card exit with a compute-capability message; add a `-C` constraint from `sh_node_feat -p gpu`.
