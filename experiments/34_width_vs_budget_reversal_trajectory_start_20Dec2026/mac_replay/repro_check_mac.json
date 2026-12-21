@@ -1,0 +1,2195 @@
+{
+ "cells_checked": 240,
+ "pred_mismatch_total": 2544,
+ "max_bits_diff": 12.246005058288574,
+ "item_ids_equal": true,
+ "torch": "2.7.0",
+ "numpy": "2.2.6",
+ "elapsed_s": 1302.7226481437683,
+ "steps": [
+  10,
+  20,
+  30,
+  50,
+  75,
+  100,
+  150,
+  200,
+  300,
+  450,
+  650,
+  1000,
+  1500,
+  2000,
+  3000,
+  4500,
+  6500,
+  10000,
+  15000,
+  20000,
+  30000
+ ],
+ "per_cell": [
+  {
+   "seed": 2101,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 6.4373016357421875e-06,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 1.52587890625e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.013887405395507812,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 7.152557373046875e-06,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.006766319274902344,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 5,
+   "max_bits_diff": 0.15450811386108398,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.011460542678833008,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.07036209106445312,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 4,
+   "max_bits_diff": 0.37149620056152344,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.042946815490722656,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 50,
+   "max_bits_diff": 1.6312026977539062,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 315,
+   "max_bits_diff": 11.989760398864746,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.03775477409362793,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 15,
+   "max_bits_diff": 1.392716407775879,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 36,
+   "max_bits_diff": 5.602019309997559,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.005053520202636719,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.056496620178222656,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 42,
+   "max_bits_diff": 6.49971866607666,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.012005090713500977,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 9,
+   "max_bits_diff": 0.4136848449707031,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 53,
+   "max_bits_diff": 4.277784824371338,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.011160850524902344,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 4,
+   "max_bits_diff": 0.12054729461669922,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 19,
+   "max_bits_diff": 1.6717743873596191,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.043160438537597656,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.057730674743652344,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.10120487213134766,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.048218727111816406,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.08006572723388672,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.10721278190612793,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.006288051605224609,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.025425434112548828,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.07273674011230469,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 1.2874603271484375e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0023336410522460938,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 42,
+   "max_bits_diff": 1.1389942169189453,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 4,
+   "max_bits_diff": 0.019181251525878906,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 30,
+   "max_bits_diff": 1.4515314102172852,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 181,
+   "max_bits_diff": 10.650513648986816,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.008810997009277344,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 12,
+   "max_bits_diff": 0.5876121520996094,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 47,
+   "max_bits_diff": 2.2890148162841797,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.010557174682617188,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.0308302640914917,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.16269493103027344,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.010970592498779297,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 5,
+   "max_bits_diff": 0.2357463836669922,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 8,
+   "max_bits_diff": 1.1857728958129883,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 12,
+   "max_bits_diff": 0.24448776245117188,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 18,
+   "max_bits_diff": 0.9255895614624023,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 70,
+   "max_bits_diff": 9.019598007202148,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 17,
+   "max_bits_diff": 0.156341552734375,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 41,
+   "max_bits_diff": 1.8843517303466797,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 72,
+   "max_bits_diff": 11.06589126586914,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.03470325469970703,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.050232887268066406,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.03434276580810547,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.036234378814697266,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.023581743240356445,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.04758310317993164,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 1.1682510375976562e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.00670623779296875,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 26,
+   "max_bits_diff": 0.6567783355712891,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 1.1205673217773438e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.00029206275939941406,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.08086395263671875,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.012751102447509766,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.03136134147644043,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 5,
+   "max_bits_diff": 0.22384166717529297,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.011464595794677734,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.04848289489746094,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 48,
+   "max_bits_diff": 4.689590930938721,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 6,
+   "max_bits_diff": 0.06012439727783203,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 7,
+   "max_bits_diff": 0.10958576202392578,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 11,
+   "max_bits_diff": 1.0771193504333496,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 8,
+   "max_bits_diff": 0.1477832794189453,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 5,
+   "max_bits_diff": 0.2800769805908203,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.6782050132751465,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.024822235107421875,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.08040261268615723,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 23,
+   "max_bits_diff": 1.4912574291229248,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.046244144439697266,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 114,
+   "max_bits_diff": 3.138660430908203,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 97,
+   "max_bits_diff": 12.246005058288574,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.09170818328857422,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.10128450393676758,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0964508056640625,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.09641313552856445,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.1591482162475586,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.2510085105895996,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0026693344116210938,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.01448678970336914,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 9,
+   "max_bits_diff": 0.3204059600830078,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 4.1961669921875e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.0061397552490234375,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.11016654968261719,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 1.52587890625e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.0193939208984375,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 7,
+   "max_bits_diff": 0.32636451721191406,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0040493011474609375,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 7,
+   "max_bits_diff": 0.1402273178100586,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 12,
+   "max_bits_diff": 0.28157806396484375,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.028815746307373047,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.08738517761230469,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.2104945182800293,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.015322685241699219,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.13895750045776367,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.2042522430419922,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.009026527404785156,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.0706472396850586,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 6,
+   "max_bits_diff": 0.2403097152709961,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 8.821487426757812e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 33,
+   "max_bits_diff": 1.4178504943847656,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 66,
+   "max_bits_diff": 9.500483512878418,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.04381537437438965,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.04325151443481445,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.05140423774719238,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.03547096252441406,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.07269525527954102,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.13721179962158203,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 1.2516975402832031e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.009321212768554688,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.06154632568359375,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 6.9141387939453125e-06,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 1.33514404296875e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 2.09808349609375e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.003943443298339844,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.0742950439453125,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 63,
+   "max_bits_diff": 11.118581771850586,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 2.002716064453125e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.028467178344726562,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.12131786346435547,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.047229766845703125,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 14,
+   "max_bits_diff": 0.40472841262817383,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 4,
+   "max_bits_diff": 1.1865606307983398,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 4,
+   "max_bits_diff": 0.0352783203125,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.09561920166015625,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.1840200424194336,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 11,
+   "max_bits_diff": 0.0745229721069336,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 31,
+   "max_bits_diff": 1.921396255493164,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 37,
+   "max_bits_diff": 3.451422691345215,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 16,
+   "max_bits_diff": 0.0671548843383789,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 6,
+   "max_bits_diff": 0.2850198745727539,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 8,
+   "max_bits_diff": 1.1660387516021729,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.041803836822509766,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.10302257537841797,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.276947021484375,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.02264547348022461,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.029744267463684082,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.06522464752197266,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.001795649528503418,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.006518363952636719,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 46,
+   "max_bits_diff": 1.3278942108154297,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0003554821014404297,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.01865363121032715,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 22,
+   "max_bits_diff": 0.8847179412841797,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.011678695678710938,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.02215576171875,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 73,
+   "max_bits_diff": 5.510169982910156,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.006724357604980469,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.021727561950683594,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 72,
+   "max_bits_diff": 3.038705825805664,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.024019718170166016,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.03904438018798828,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.06304502487182617,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.02220916748046875,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.10099029541015625,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.08964252471923828,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 5,
+   "max_bits_diff": 0.007094860076904297,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.06347990036010742,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.12458658218383789,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.007441520690917969,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 46,
+   "max_bits_diff": 1.8562355041503906,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 31,
+   "max_bits_diff": 3.2865796089172363,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0556330680847168,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.09586381912231445,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.15259122848510742,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.03853154182434082,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.05213165283203125,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.06512534618377686,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 8.821487426757812e-06,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.005966663360595703,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.058055877685546875,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 9.298324584960938e-06,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 5.340576171875e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.02016448974609375,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.00474095344543457,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 6,
+   "max_bits_diff": 0.08232784271240234,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 5,
+   "max_bits_diff": 0.42518043518066406,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 1.4781951904296875e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.0225830078125,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.0838479995727539,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.029276132583618164,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.06856918334960938,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.2364039421081543,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 4,
+   "max_bits_diff": 0.08052444458007812,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 31,
+   "max_bits_diff": 2.037808418273926,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 39,
+   "max_bits_diff": 3.384035587310791,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 8,
+   "max_bits_diff": 0.05112743377685547,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 32,
+   "max_bits_diff": 1.148916244506836,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 31,
+   "max_bits_diff": 3.9501638412475586,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.02987957000732422,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 8,
+   "max_bits_diff": 0.24958038330078125,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 12,
+   "max_bits_diff": 1.5588712692260742,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.18692255020141602,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.23556900024414062,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.23383235931396484,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.46167778968811035,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.5814499855041504,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 2,
+   "max_bits_diff": 0.4705810546875,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 6.67572021484375e-06,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 1.239776611328125e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.003437042236328125,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 7.152557373046875e-06,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 1.52587890625e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 2.86102294921875e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 1.2159347534179688e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.024881362915039062,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 85,
+   "max_bits_diff": 3.2595348358154297,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 1.4781951904296875e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 6,
+   "max_bits_diff": 0.0583653450012207,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 20,
+   "max_bits_diff": 0.6778445243835449,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.15375566482543945,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.09749698638916016,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.08719825744628906,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.01215052604675293,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 10,
+   "max_bits_diff": 0.508098840713501,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 11,
+   "max_bits_diff": 1.9547274112701416,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 6.29425048828125e-05,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.016485214233398438,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 6,
+   "max_bits_diff": 1.4704627990722656,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.017913818359375,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 3,
+   "max_bits_diff": 0.09889745712280273,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.39406728744506836,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.025434494018554688,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.08075594902038574,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.06513166427612305,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.0962674617767334,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 1,
+   "max_bits_diff": 0.06456995010375977,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.049585819244384766,
+   "item_ids_equal": true
+  }
+ ],
+ "REPRO_PASS": false
+}

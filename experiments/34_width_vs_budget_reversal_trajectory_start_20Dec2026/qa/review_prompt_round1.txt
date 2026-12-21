@@ -1,0 +1,15 @@
+You are Reviewer 2 for a machine-learning paper, doing QA of ONE new experiment. Read-only review: do not edit, create or delete any file.
+
+Context: the paper "The Difficulty Confound" claims that, on controlled 3-digit addition, changing only the training mixture reverses which items look harder. Experiment 32 found the frozen reversal gate passes as a width average (archive 03: 25.30 / 24.58 points) but the 10-point bar fails at the largest width (width 256: 2.30 / 1.46 at 3,000 updates). Exp 32 summary: exp32_results.md.
+
+Review the folder exp34/ : PROTOCOL.md, traj34.py, analyze34.py, extra34.py, verify34.py, results.md, results_by_width_step.csv, summary34.json, extra34.json, repro_check.json, verify_stdout.txt, README.md. You may run read-only commands such as python to recompute numbers from the CSV/JSON, and you may read the archive-03 source in repo/experiments/archive/03_answer_matched_alignment/.
+
+Check hard:
+1. Is traj34.py an exact replay of archive 03 run.py (same data, warm start, optimizer re-created per phase, generators/seeds, batch sampling)? Any deviation?
+2. Are the lead definitions E_low/E_high and the gate identical to archive 03's PROTOCOL?
+3. Does every number in results.md match the CSV/JSON files? Quote any mismatch.
+4. Is the verdict (MIXED / BOUNDARY) justified by the pre-stated readings in PROTOCOL.md? Is the interpretation for the paper overstated or understated?
+5. Statistical issues: bootstrap, peak picked post hoc, multiple checkpoints, 8 seeds.
+6. Missing caveats or claims that go beyond the evidence.
+
+Output: first line "VERDICT: PASS" or "VERDICT: PASS WITH FIXES" or "VERDICT: FAIL"; then a numbered list of MUST-FIX items (empty if none), then NICE-TO-HAVE items, then anything you recomputed.

@@ -1,0 +1,2195 @@
+{
+ "cells_checked": 240,
+ "pred_mismatch_total": 0,
+ "max_bits_diff": 0.0,
+ "item_ids_equal": true,
+ "torch": "2.15.0+cpu",
+ "numpy": "2.5.5",
+ "elapsed_s": 1209.420696258545,
+ "steps": [
+  10,
+  20,
+  30,
+  50,
+  75,
+  100,
+  150,
+  200,
+  300,
+  450,
+  650,
+  1000,
+  1500,
+  2000,
+  3000,
+  4500,
+  6500,
+  10000,
+  15000,
+  20000,
+  30000
+ ],
+ "per_cell": [
+  {
+   "seed": 2101,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2101,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2202,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2303,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2404,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2505,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2606,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2707,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 32,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 32,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 32,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 32,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 32,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 32,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 64,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 64,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 64,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 64,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 64,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 64,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 128,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 128,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 128,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 128,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 128,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 128,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 96,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 96,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 96,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 96,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 96,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 96,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 256,
+   "q": 0.1,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 256,
+   "q": 0.1,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 256,
+   "q": 0.1,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 256,
+   "q": 0.9,
+   "step": 300,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 256,
+   "q": 0.9,
+   "step": 1000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  },
+  {
+   "seed": 2808,
+   "width": 256,
+   "q": 0.9,
+   "step": 3000,
+   "pred_mismatch": 0,
+   "max_bits_diff": 0.0,
+   "item_ids_equal": true
+  }
+ ],
+ "REPRO_PASS": true
+}
