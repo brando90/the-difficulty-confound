@@ -5,7 +5,7 @@
 % Joint loss RMSE from prediction_metrics.csv: 0.1470121124499479 to 0.09376244183884104 (36.2213%).
 % By-width (1,1) accuracies recomputed in this draft from cell_test_metrics.csv, cell_id 3, mixture 0.1, step 1000, eight seeds, 720 items: 0.27795138888888893, 0.8225694444444445, 0.9690972222222222, 0.990451388888889, 0.9942708333333334.
 
-\texttt{experiments/archive/07\_prequential\_mdl\_and\_length\_transfer/} keeps the 50\%/50\% column-carry match and gives each checkpoint its own pretraining mixture.
+Study~07 (online code length) keeps the 50\%/50\% column-carry match and gives each checkpoint its own pretraining mixture.
 The mixtures are 0.1, 0.2, 0.5, 0.8, and 0.9.
 Balanced adaptation then runs for 1{,}000 updates.
 During that stream the study records the online code length of each stratum before the weight update, over 256{,}000 online examples.
@@ -42,7 +42,7 @@ We do not describe this study as having passed the strict retention gate.
 \subsection{Online description length on calibrated causal transformers}
 \label{sec:exp11_mdl}
 % Provenance: experiments/archive/11_transformer_calibrated_pretraining_horizon/RESULTS_transformer_calibrated.md
-In \texttt{experiments/archive/11\_transformer\_calibrated\_pretraining\_horizon/}, causal autoregressive transformers are pretrained for $T_{\text{pre}}=300$ updates before 1{,}000 updates of balanced adaptation, measuring online prequential description length along the stream.
+In Study~11 (calibrated transformers), causal autoregressive transformers are pretrained for $T_{\text{pre}}=300$ updates before 1{,}000 updates of balanced adaptation, measuring online prequential description length along the stream.
 Adding probed starting difficulty (\texttt{stable\_difficulty} versus \texttt{stable\_base}) cuts joint held-out prequential adaptation MDL root mean squared error from 0.1626 to 0.1320 bits per item across held-out widths and mixtures.
 The relative reduction is 18.84\% [5.88, 34.16], which exceeds the prespecified 10\% threshold with a strictly positive lower bound; the predictive online MDL gate is supported.
 The online-code reversal gate is not established on these transformers: after mixture 0.1 the pure two-carry cell costs 0.0666 [0.0606, 0.0715] extra bits per item, but after mixture 0.9 the reverse gap is $-0.0006$ [$-0.0075$, $0.0056$] bits per item.

@@ -16,7 +16,7 @@ Swapped operand pairs never cross a split.
 \paragraph{Networks and optimization.}
 The networks have two hidden rectified layers.
 Widths 32, 64, 96, 128, and 384 have 4{,}328, 10{,}664, 19{,}048, 29{,}480, and 186{,}664 parameters in the later studies.
-\texttt{experiments/archive/02\_heldout\_exposure\_difficulty\_laws/} and \texttt{experiments/archive/03\_answer\_matched\_alignment/} use width 256 (91{,}688 parameters) in place of width 384.
+Study~02 (held-out difficulty laws) and Study~03 (answer-matched) use width 256 (91{,}688 parameters) in place of width 384.
 Optimization is AdamW with learning rate $10^{-3}$, weight decay $10^{-4}$, and 256 examples per update, except where a protocol states a different budget.
 Seeds are the resampling unit.
 Eight seeds are paired across mixtures inside a study.
@@ -70,11 +70,11 @@ Per-width means that were not given a fresh bootstrap are labeled as eight-seed 
 \begin{table}[t]
 \centering
 \small
-\caption{\textbf{Prespecified gates both pass and fail.} Each row is one frozen decision from the named study under \texttt{experiments/archive/}.
+\caption{\textbf{Prespecified gates both pass and fail.} Each row is one frozen decision from the named study.
 Estimates use the published rounding in that study's results file.
 Intervals are eight-seed block bootstraps with p-val=n/a.
 A supported ranking does not imply that every width has a 10-point gap.
-Full folder names and sources are in Appendix~\ref{app:gates}.}
+Study names and source files are in Appendix~\ref{app:gates}.}
 \label{tab:gates}
 \begin{tabular}{@{}p{0.20\textwidth}p{0.32\textwidth}p{0.27\textwidth}p{0.10\textwidth}@{}}
 \toprule

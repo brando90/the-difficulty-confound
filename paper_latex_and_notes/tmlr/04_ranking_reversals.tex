@@ -5,7 +5,7 @@
 \subsection{A large exposure effect that misses retention}
 \label{sec:exp01}
 % Provenance: experiments/archive/01_fixed_width_addition_exposure/RESULTS_addition_exposure.md
-In \texttt{experiments/archive/01\_fixed\_width\_addition\_exposure/}, one 29{,}480-parameter network is trained from scratch for 3{,}000 updates on 16{,}000 pairs.
+In Study~01 (fixed-width exposure), one 29{,}480-parameter network is trained from scratch for 3{,}000 updates on 16{,}000 pairs.
 The fixed test set has 1{,}000 pairs in each carry-chain length, evaluated under eight seeds (8{,}000 predictions per cell, not 8{,}000 independent items).
 With 97\% no-carry training, no-carry accuracy is 100.00\% [100.00, 100.00] and length-three-carry accuracy is 9.60\% [7.85, 11.22].
 With 97\% length-three-carry training, those same groups score 6.84\% [5.79, 7.79] and 100.00\% [100.00, 100.00].
@@ -23,7 +23,7 @@ The extreme mixtures also change digit and answer frequencies, so the contrast i
 \subsection{Answer matching preserves the reversal}
 \label{sec:exp03}
 % Provenance: experiments/archive/03_answer_matched_alignment/RESULTS_matched_alignment.md
-\texttt{experiments/archive/03\_answer\_matched\_alignment/} gives every intervention exactly 40 training pairs for each of 117 sums (4{,}680 pairs).
+Study~03 (answer-matched) gives every intervention exactly 40 training pairs for each of 117 sums (4{,}680 pairs).
 The two evaluation strata have identical answer histograms, with 936 fixed items each.
 After 500 shared balanced warmup updates, a 90\% no-carry intervention favors no-carry items by 25.30 [23.14, 27.26] percentage points at 3{,}000 updates.
 A 90\% two-carry intervention favors two-carry items by 24.58 [22.88, 26.19] points.
@@ -40,21 +40,55 @@ Answer matching does not isolate carrying from the input digits.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{../../experiments/archive/03_answer_matched_alignment/expt_v1/results/alignment_accuracy.png}
-\caption{\textbf{Answer-matched exposure reverses which stratum is more accurate.} Accuracy of no-carry and two-carry items against the two-carry training fraction, for \texttt{experiments/archive/03\_answer\_matched\_alignment/}.
+\caption{\textbf{Answer-matched exposure reverses which stratum is more accurate.} Accuracy of no-carry and two-carry items against the two-carry training fraction, for Study~03 (answer-matched).
 Shading in the source figure is the paired-seed interval.
 Eight seeds, 936 fixed items per stratum, p-val=n/a.
 The same items change rank as the mixture changes.}
 \label{fig:alignment}
 \end{figure}
 
+\subsection{Width and training budget in the answer-matched reversal (exploratory)}
+\label{sec:exp34}
+% Provenance: experiments/34_width_vs_budget_reversal_trajectory_start_20Dec2026/results.md, summary34.json, extra34.json, bits_seed_counts34.csv, mac_replay/ (exploratory follow-up to Exp 32; no frozen gate is re-decided).
+This subsection is an exploratory follow-up chosen after the frozen studies; it re-decides no frozen gate.
+The width shrinkage above is measured at one budget, 3{,}000 updates.
+The analysis asks whether the largest-width shortfall is a capacity effect or a training-budget effect.
+It replays Study~03 (answer-matched) with the same eight seeds, five widths, and items, and continues training to 30{,}000 updates, evaluating 21 checkpoints from step 10 to 30{,}000.
+At the frozen checkpoints (300, 1{,}000, and 3{,}000), all 240 replayed cells match the committed Study~03 test predictions item by item on the analysis machine (PyTorch 2.15.0, x86 CPU), and the width-averaged leads at 3{,}000 are recovered (25.30 and 24.58 points).
+Under readings stated before any new checkpoint was evaluated, the result is the protocol's \textsc{mixed / boundary} reading: the smallest width passes at 3{,}000 updates but fails at 30{,}000, which a pure capacity account does not predict, and the largest width passes at no checkpoint, which a pure budget account does not predict.
+
+At widths 32--128, the per-width 10-point gate (an exploratory adaptation of the frozen thresholds, which the frozen gate applies only to width-averaged leads: both seed-mean leads at least 10 points, both seed-block bootstrap lower bounds above 0) passes only inside a finite window, and that window starts and ends earlier as width grows: steps 450--15{,}000 at width 32, 200--6{,}500 at width 64, 150--3{,}000 at width 96, and 75--2{,}000 at width 128.
+The peak step also falls with width: 2{,}000, 1{,}000, 650, 450, and 100 at widths 32, 64, 96, 128, and 256, as does the peak of the mean of the two leads: 68.9, 63.8, 51.8, 39.3, and 8.8 points.
+Width 128 is already below the bar at the frozen budget of 3{,}000 updates (8.60 and 8.27 points).
+By 30{,}000 updates every width is below 10 points; width 32 is at 8.91 [7.85, 9.98] and 8.04 [6.38, 9.59] points.
+The frozen width-averaged gate of Study~03, applied at each checkpoint, passes from step 150 through step 6{,}500 and fails from step 10{,}000 onward (10{,}000: 8.64 [7.08, 10.19] and 7.40 [6.41, 8.38] points).
+
+No measured budget, from 10 to 30{,}000 updates at the constant learning rate, rescues the largest width.
+Width 256 never passes the per-width gate at any of the 21 checkpoints.
+The mean of its two leads peaks at step 100 (8.81 points), where the leads are 9.07 [7.60, 10.36] and 8.56 [6.84, 10.26] points; they then decay to 1.10 and 0.36 points at 30{,}000.
+This peak is descriptive: the intervals include 10, and the peak step was chosen after seeing the curve.
+
+The direction of the reversal persists after its size falls below 10 points.
+From step 50 through step 30{,}000, both accuracy leads have lower bounds above 0 at every checkpoint and every width; at 30{,}000 updates this includes width 256 (1.10 [0.40, 1.96] and 0.36 [0.20, 0.52] points), and the width-averaged leads are 5.46 [4.41, 6.50] and 4.59 [4.03, 5.15] points.
+From step 75 through step 30{,}000, all eight seeds are positive on both bits-per-answer contrasts at every width.
+In this study, a reversal of at least 10 points occurs only inside a finite window of training at widths 32--128, and at no measured budget at width 256, while a smaller reversal in the same direction persists through 30{,}000 updates.
+Within 30{,}000 updates, the trajectories establish neither convergence of the lead to zero nor a hard capacity ceiling; longer runs were not tested.
+
+This analysis covers one study, one optimizer with a constant learning rate (no schedule was tested), and feedforward networks only; Studies~04 and~06 and the transformer studies were not re-run.
+The checkpoints form a fixed grid, so peak steps are descriptive, and the pointwise intervals do not account for scanning 21 correlated checkpoints.
+It reuses the Study~03 seeds and items, so it is not an independent replication.
+A rerun of the same script on an Apple M1 Max (PyTorch 2.7.0, arm64) did not reproduce the frozen predictions: 2{,}544 prediction mismatches in 158 of the 240 frozen cells, with a maximum bits difference of 12.25.
+This divergence is larger than the $10^{-5}$-bit replay differences in Section~\ref{sec:limitations}, which left greedy predictions unchanged.
+The rerun nevertheless gives the same mixed reading, the same passing windows, and the same peak steps; its leads differ by up to a few points.
+
 \subsection{The reversal survives matched carry rates}
 \label{sec:exp06}
 % Provenance: experiments/archive/06_compositional_carry_marginal_matched/RESULTS_compositional.md
 % and expt_v1/results/prediction_comparisons.csv for the repair row.
-\texttt{experiments/archive/04\_monotone\_ridge\_heldout\_addition/} repeats the answer-matched reversal on fresh items, seeds, and widths.
+Study~04 (answer-matched replication) repeats the answer-matched reversal on fresh items, seeds, and widths.
 The endpoint leads are 24.07 [22.80, 25.46] and 24.48 [22.77, 26.06] percentage points, and the ranking gate is supported.
 At width 384 the leads are 0.55 and 0.24 points, still positive and far below the pooled 10-point bar.
-\texttt{experiments/archive/06\_compositional\_carry\_marginal\_matched/} then matches both the answer histogram and the per-column carry rates.
+Study~06 (carry-rate matched) then matches both the answer histogram and the per-column carry rates.
 Every mixture has exactly 3{,}600/7{,}200 ones-column carries and 3{,}600/7{,}200 tens-column carries.
 Endpoint input-digit total variation falls from a mean of 0.443 (maximum 0.656) in the previous answer-matched studies to a mean of 0.0398 (range 0.0049 to 0.0972).
 The contrast is between isolated single carries, ones-only or tens-only, and a cascading two-carry cell.
@@ -70,7 +104,7 @@ It also does not make the reversal the same size at every width: width 384 leads
 \subsection{Reversal on calibrated causal transformers}
 \label{sec:exp11_ranking}
 % Provenance: experiments/archive/11_transformer_calibrated_pretraining_horizon/RESULTS_transformer_calibrated.md
-\texttt{experiments/archive/11\_transformer\_calibrated\_pretraining\_horizon/} tests whether pure compositional carry reversal replicates on causal autoregressive transformers when pretraining is calibrated to $T_{\text{pre}}=300$ updates across 200 checkpoints and five widths ($d_{\text{model}} \in \{32, 64, 96, 128, 384\}$).
+Study~11 (calibrated transformers) tests whether pure compositional carry reversal replicates on causal autoregressive transformers when pretraining is calibrated to $T_{\text{pre}}=300$ updates across 200 checkpoints and five widths ($d_{\text{model}} \in \{32, 64, 96, 128, 384\}$).
 At a 10\% compositional pretraining mixture ($q_{\text{pre}}=0.10$), isolated single carries lead cascading two carries by 15.67 [12.13, 19.10] percentage points (83.99\% vs 68.32\%).
 At a 90\% compositional mixture ($q_{\text{pre}}=0.90$), cascading two carries lead isolated single carries by 15.70 [12.89, 18.17] percentage points.
 % Provenance: the archived Exp 11 results store this contrast (intervention_summary.json, pure_high) but not the per-cell accuracies at q_pre=0.90, so none are printed.

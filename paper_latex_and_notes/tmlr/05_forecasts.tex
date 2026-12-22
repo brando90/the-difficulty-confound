@@ -8,7 +8,7 @@
 % experiments/archive/04_monotone_ridge_heldout_addition/RESULTS_stable.md
 % experiments/archive/06_compositional_carry_marginal_matched/results.md
 % experiments/archive/06_compositional_carry_marginal_matched/expt_v1/results/prediction_comparisons.csv
-\texttt{experiments/archive/02\_heldout\_exposure\_difficulty\_laws/} fits an additive resource law on widths 32, 64, and 128 and on three training fractions, then scores widths 96 and 256 and two held-out fractions.
+Study~02 (held-out difficulty laws) fits an additive resource law on widths 32, 64, and 128 and on three training fractions, then scores widths 96 and 256 and two held-out fractions.
 There are 384 joint targets, 48 per seed.
 Adding log exposure and probed starting loss reduces joint RMSE by 6.80\% [$-3.52$, $14.80$], from 1.2969 [1.2015, 1.3780] to 1.2087 [1.0941, 1.3590] bits per answer.
 The primary gate required 10\%, a positive lower endpoint, and improvement at both held-out widths.
@@ -21,7 +21,7 @@ A companion grid of 24 mathematics observations, four model sizes at a fixed tok
 Adding the proxy changes joint error by $-1.14\%$ [$-9.58$, $0.57$], a descriptive interval over four size blocks.
 That companion does not validate the addition result on language models, and the addition result does not replace it.
 
-\texttt{experiments/archive/03\_answer\_matched\_alignment/} changes the functional form to Equation~\eqref{eq:legacy} and the forecast fails.
+Study~03 (answer-matched) changes the functional form to Equation~\eqref{eq:legacy} and the forecast fails.
 Joint RMSE rises from 0.4727 [0.3212, 0.5990] to 292.7941 [0.3588, 507.0797] bits per answer, a relative reduction of $-61835.64\%$ [$-140226.76$, $27.71$].
 The feature-value gate is not established.
 One seed, whose starting-loss exponent is $-7.1966$, contributes 99.9677\% of the joint squared error.
@@ -31,7 +31,7 @@ A negative exponent treats a better starting point as a reason to predict a wors
 This diagnosis was written after the failure.
 It does not drop the seed or change the gate.
 
-\texttt{experiments/archive/04\_monotone\_ridge\_heldout\_addition/} freezes the slope constraints before collecting 200 fresh trajectories.
+Study~04 (answer-matched replication) freezes the slope constraints before collecting 200 fresh trajectories.
 The unconstrained difficulty law still diverges: joint RMSE is 1935297769746.72 bits per answer, with interval [619.43, 3352033360529.69].
 The constrained difficulty law brings that RMSE to 0.4835 [0.3760, 0.5780], a 100.00\% [99.90, 100.00] reduction, with 0/192 invalid forecasts.
 The repair gate is supported.
@@ -41,7 +41,7 @@ The feature-value gate is not established.
 Every starting checkpoint in that study shares one balanced 500-update warmup, so starting loss is nearly redundant with width and carry group.
 Mean bias remains about $-0.16$ bits for both constrained laws (forecasts near 0.39 against an observed mean of 0.5537).
 
-\texttt{experiments/archive/06\_compositional\_carry\_marginal\_matched/} returns to a shared warmup after the carry-rate control.
+Study~06 (carry-rate matched) returns to a shared warmup after the carry-rate control.
 The probe reduces joint RMSE from 0.4881 [0.4408, 0.5454] to 0.4786 [0.4417, 0.5292], a 1.94\% [$-3.10$, $6.50$] change.
 The feature-value gate is not established.
 The committed comparison file also records the repair contrast against the unconstrained difficulty law as 24.19\% [$-1.83$, $40.28$].
@@ -56,7 +56,7 @@ The joint 1.94\% figure hides a large deterioration at that width.
 % Unrounded joint RMSE from expt_v1/results/prediction_metrics.csv:
 % stable_base 0.1902375174189841, stable_difficulty 0.10044724309544169, relative reduction 47.1990%.
 % legacy_difficulty to stable_difficulty is -0.8171%.
-\texttt{experiments/archive/05\_pretraining\_history\_and\_retention/} pretrains each checkpoint for 1{,}500 updates on its own carry mixture, then continues for up to 1{,}000 balanced updates.
+Study~05 (pretraining history) pretrains each checkpoint for 1{,}500 updates on its own carry mixture, then continues for up to 1{,}000 balanced updates.
 Fit mixtures are 0.1, 0.5, and 0.9 at widths 32, 64, and 128.
 Held-out mixtures are 0.2 and 0.8 at widths 96 and 384.
 The joint score has 192 targets.

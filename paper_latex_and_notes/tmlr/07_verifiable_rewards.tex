@@ -8,7 +8,7 @@
 % Width 96: 0.14585694376977995 to 0.07503033003692347 (48.55896%).
 % Width 384: 0.19711914634088015 to 0.2738201230104585 (-38.91097%).
 
-\texttt{experiments/archive/08\_rlvr\_verifiable\_reward\_utility\_laws/} uses the same family of pretrained checkpoints and replaces the balanced supervised stage with a reward.
+Study~08 (verifiable reward) uses the same family of pretrained checkpoints and replaces the balanced supervised stage with a reward.
 The reward is 1 when all four sampled digits equal the integer sum, and 0 otherwise.
 Each prompt draws a group of 16 completions.
 The advantage is the leave-one-out group-relative form in the protocol.
@@ -63,7 +63,7 @@ The loss law and the utility law therefore disagree: the multiplicative loss law
 % Gate 4: 0.2985763888888889 [0.2674652777777778, 0.3258684895833333] and 0.34487847222222223 [0.3168229166666666, 0.37088541666666663].
 % Gate 5: recovery 0.7765612482356081 [0.7293652638921181, 0.8220793548141668]; control 0.05923611111111111 [0.048715277777777774, 0.07013932291666665].
 
-\texttt{experiments/archive/09\_headroom\_bounded\_rlvr\_utility\_law/} is the prespecified repair of that additive failure, on fresh seeds.
+Study~09 (headroom bound) is the prespecified repair of that additive failure, on fresh seeds.
 Remaining headroom scales a recovered fraction:
 \begin{equation}
 \label{eq:headroom}
@@ -86,7 +86,7 @@ Gate 2 asks whether probe features still help inside the bound.
 Gate 2 is not established.
 On the same 192 targets, error moves from 4.63 [3.85, 5.32] to 4.26 [3.51, 4.91] percentage points.
 The relative reduction is 8.10\% [2.52, 14.39], below the protocol's 10\% line.
-A group-size comparison in the same folder is not established, at 0.96\% [0.44, 1.54] on 864 targets.
+A group-size comparison in the same study is not established, at 0.96\% [0.44, 1.54] on 864 targets.
 The fresh-seed reversal gate is supported.
 At mixture 0.1, the compositional stratum gains 29.86 [26.75, 32.59] points more than the isolated-carry stratum.
 At mixture 0.9, the isolated-carry stratum gains 34.49 [31.68, 37.09] points more.
