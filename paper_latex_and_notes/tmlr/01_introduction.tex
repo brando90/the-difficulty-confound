@@ -38,19 +38,19 @@ Forecasts use a constrained monotone ridge on log loss, fit on calibration outco
 One study scores an online description length along the adaptation stream \citep{rissanen1978modeling,voita2020information}.
 One study replaces supervised updates with a 0/1 exact-sum reward and a leave-one-out group-relative update \citep{shao2024deepseekmath}.
 Study~09 (headroom bound) keeps that reward and caps the utility forecast by remaining headroom.
-Table~\ref{tab:gates} states every prespecified decision, including the ones that fail.
+Table~\ref{tab:gates} summarizes key prespecified decisions, including the ones that fail.
 
 % paragraph 5: evaluation. Supported results and failed gates, one claim per sentence.
 Answer-matched exposure reverses the no-carry versus two-carry ranking in sign at every tested width, with pooled endpoint leads of 25.30 [23.14, 27.26] and 24.58 [22.88, 26.19] percentage points.
 Those pooled leads are concentrated in small networks: across the four feedforward reversal studies, the largest-width eight-seed mean lead falls to 0.24--7.51 points, below the prespecified 10-point pooled threshold.
-An exploratory trace of the answer-matched Study~03 from step 10 to 30{,}000 (Section~\ref{sec:exp34}) shows that the 10-point reversal at widths 32--128 holds only inside a finite training window that moves earlier as width grows, that width 256 reaches 10 points at none of 21 checkpoints, and that a smaller lead in the same direction remains at 30{,}000 updates.
+An exploratory trace of the answer-matched Study~03 from step 10 to 30{,}000 (Section~\ref{sec:exp34}) shows that the 10-point reversal at widths 32--128 holds only inside a finite training window that moves earlier as width grows, that width 256 reaches 10 points at none of the 21 measured checkpoints, and that a smaller lead in the same direction remains at 30{,}000 updates.
 After heterogeneous pretraining, adding the starting-loss probe cuts joint held-out root mean squared error by 47.20\% [42.88, 53.08].
 With per-column carry rates matched, the same comparison cuts loss error by 36.22\% [32.45, 40.51] and online description-length error by 56.93\% [55.01, 58.67].
 A verifiable-reward stage cuts post-training loss error by 39.87\% [36.20, 50.17], and the accuracy gain itself reverses with history.
 The failures are part of the same record.
 The first balanced-exposure study recovers most of a long-carry gap and still misses its retention gate, because no-carry accuracy falls by 6.08 points.
 A later remediation pool recovers its gap and still misses an 85\% accuracy line, at 81.09\% [79.51, 82.88].
-An additive utility law worsens pooled held-out error by 15.78\%, with interval [$-35.91$, $3.15$].
+An additive utility law raises pooled held-out root mean squared error (RMSE) from 17.34 to 20.08 points (relative reduction $-15.78\%$ [$-35.91$, $3.15$]).
 The headroom bound in Study~09 (headroom bound) is supported, with relative root mean squared error reduction 73.72\% [70.43, 77.26].
 Probe features inside the bound are not established, at 8.10\% [2.52, 14.39].
 Every interval above is a percentile interval over eight seed blocks, and the decision rule uses the interval rather than a separate test (p-val=n/a), except for one auxiliary sign-flip test named in Section~\ref{sec:ranking}.
@@ -65,5 +65,5 @@ We do not claim that these networks implement one shared internal algorithm.
 \item The reversal also appears in online description length and in verifiable-reward improvement, beside prespecified gates that fail.
 \item A headroom bound repairs the failed additive utility law on fresh seeds.
 \item Probe features inside that bound stay below the prespecified 10\% line.
-\item On causal autoregressive transformers under calibrated horizons, the pure compositional reversal gate passes when pooled over all five widths (15.67 and 15.70 points, a positive point at each width), and probed starting difficulty cuts held-out prequential description-length error by 18.84\% [5.88, 34.16]; the online-code reversal and the remediation gate are not established on these transformers, and a 1{,}500-update horizon saturates widths 64--384 at ceiling.
+\item On causal autoregressive transformers under calibrated horizons, the pure compositional reversal gate passes when pooled over all five widths (15.67 and 15.70 points, a positive point at each width), and probed starting difficulty cuts held-out prequential description-length error by 18.84\% [5.88, 34.16]; the online-code reversal and the remediation gate are not established on these transformers, and a 1{,}500-update horizon leaves near-ceiling target accuracy at widths 64--384.
 \end{itemize}

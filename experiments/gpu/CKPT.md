@@ -40,8 +40,8 @@ The pilot left two open readings: the GSM8K sign of E − H changes with the lea
 
 ## Freeze
 
-- Freeze commit: `<sha>` (date, time). No GPU run existed before it.
-- Data: `manifest.json` SHA-256 `<...>`; pool and evaluation counts; g3 complexity values K (median held-out solution tokens) L1 `<>`, L2 `<>`, L3 `<>`.
+- Freeze receipt: pre-registration dated 10-18-2026 23:58 PT; pilot run commit `d4fd7f93` has the freeze's `experiments/gpu` tree `15f99df5`. The original freeze commit SHA is not recorded in this checkpoint.
+- Data: run-host `manifest.json` SHA-256 `168634321ec11542e615975b5d570683709a57d87e707a7af82e4929103ed997`; pool and evaluation counts and g3 complexity values K remain in that manifest rather than being invented here.
 
 ## Pilot disclosure
 
@@ -62,14 +62,18 @@ The pilot left two open readings: the GSM8K sign of E − H changes with the lea
 
 ## Tiers
 
-- `<date time>` seed-0 first look / main / scale: submitted (job ids or SNAP host and GPUs), finished, failures and what was done about each.
+- See the dated tier entries below; `g2`/`g3` main tiers remain unrun.
 - 10-20-2026 19:57 `seeds3`: submitted on Sherlock (array 48737606, report 48737607, H100, from `$SCRATCH/tdc_g1s3`, code `2eb4c447`). Finished 10-21-2026 06:47, 16/16 exit 0, 2.04 H100-hours (sacct). Results: `g1_.../results_3seed/` (README has the as-run tables). **Grader gate FAILED** (new base - pilot base: GSM8K +1.52, CI [0.00, 3.03]; MATH-500 +1.80, CI [-0.60, 4.20]; cap 1.5). Per the pre-registration only the re-graded results (pilot engine, saved weights) are read: re-grade array 48805697, report 48805698, submitted 10-21-2026 07:09 (`seeds3/regrade.sbatch`, `regrade_report.sh`, `submit_regrade.sh`). No as-run number is read as a verdict. Format-only arm F did not work problems out (11 mean tokens, GSM8K 8.4-8.9%).
 
-## Analysis
-
-- `<date time>` analyze.py and verify.py for g1, g2, g3: verdicts, VERIFY PASS/FAIL.
-
-**TLDR-end:** [tdc: GPU plans CKPT] Log for the GPU plans: CPU smoke and planted-effect tests passed on 10-18-2026; the freeze, pilot disclosure, tiers and verification are filled in as they happen.
 - 10-22-2026 02:50 `seeds3` re-grade: 16/16 re-graded with the pilot engine (arrays 48812674, 48821682, 48901686, report 48901689; 1.63 H100-hours, sacct). Readout (`results_3seed/regrade/`, `README_regrade.md`): E-H GSM8K -0.94 [-2.98, 1.09] at 5e-6 and +1.87 [0.03, 3.69] at 2e-5; interaction +2.81 [0.66, 5.03]. Verdicts: sign flip LR-DEPENDENT, SIGN NOT ESTABLISHED; P1 (E-H >= 3 at 5e-6) NOT SUPPORTED; H beats F YES. Re-graded base vs pilot base: GSM8K -0.61 (pass), MATH-500 +1.6 (cap 1.5, 0.1 over). F collapsed to bare answers, so it is not a clean format control.
 
 - 11-29-2026 21:20 seed-0 first look (`TIER=main SEEDS=0`, intended `PLANS=g1,g2,g3`): Sherlock prep 54140285 + array 54140287_[0-16%8], code `a119c5d9`, H100 80 GB, venv python 3.12.1 + torch 2.6.0+cu124. Tasks 0-5 (g1: E, H, M, N, Hrep, base) COMPLETED 11-30-2026 01:04-02:27, 3.72 H100-hours; tasks 6-16 FAILED with `index N outside 0..5` because `--export=...,PLANS=g1,g2,g3` was split at its commas (no GPU work lost; README dispatch fixed 12-02-2026). 12-02-2026: harvested read-only and analysed in `../28_gpu_g1_main_seed0_harvest_start_02Dec2026/` (preview, no gates): E − H GSM8K −1.29 [−4.25, 1.59], H − E MATH-500 L4-5 +2.29 [−2.29, 6.87], H − Hrep +10.61 [7.66, 13.50]; VERIFY PASS. g2/g3 seed 0 still to run (relaunch steps in Exp 28 CKPT).
+- 12-13-2026 22:25 PST `g1` main-tier seeds 1–2: **NOT launched**; no GPU on skampere1/2/3 passed `snap.sh`'s free rule (at most 2 GB used, at most 10% utilisation, at least 30 GB free). The recipe and approximately 7.2 H100-hour estimate are in `../33_overnight_g1_seeds12_and_paper_arxiv_edits_start_13Dec2026/CKPT_exp33.md`.
+- 12-20-2026 22:36 CT: read-only recheck found all 24 GPUs on skampere1/2/3 busy; no GPU used and no launch.
+
+## Analysis
+
+- `g1` seeds3 re-grade (10-22-2026) and main-tier seed-0 first look (12-02-2026) are analyzed in `g1_hard_to_easy_putnam_style_vs_gsm8k/results_3seed/README_regrade.md` and `../28_gpu_g1_main_seed0_harvest_start_02Dec2026/results.md`; both record VERIFY PASS. `g2`/`g3` main analyses have not run.
+
+
+**TLDR-end:** [tdc: GPU plans CKPT] Current through 12-23-2026: the `g1` pilot, seeds3 re-grade, and main-tier seed-0 no-gate preview are complete with recorded analyses; `g1` seeds 1–2 and the `g2`/`g3` main tiers were not launched after documented free-GPU checks. Freeze and manifest details and every failed or moved-aside run remain logged above.

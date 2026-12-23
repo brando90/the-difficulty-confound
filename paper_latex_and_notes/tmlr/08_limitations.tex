@@ -8,7 +8,9 @@ Study~02 (held-out difficulty laws) states that limit in its own report, and the
 The grid has 24 observations, a breadth proxy, and no measured starting difficulty.
 
 % Source: experiments/32_main_hypothesis_pooled_verdict_start_13Dec2026/results.md, recompute32.json, and bits_reversal32.json (exploratory width analysis, chosen after the frozen studies).
-The ranking gates are pooled over widths. Each frozen gate still passes: it requires a pooled lead of at least 10 points and a positive point at every width. The width analysis below was chosen after those studies, and it shows that the pooled lead hides a strong width dependence.
+The ranking gates are pooled over widths.
+Each frozen gate still passes: it requires a pooled lead of at least 10 points and a positive point at every width.
+The width analysis below was chosen after those studies, and it shows that the pooled lead hides a strong width dependence.
 In the four feedforward reversal studies (Studies~03--06), the least-squares slope of the accuracy lead on $\log_2$ width is roughly $-12$ to $-22$ points per doubling under each study's fixed checkpoint budget (3{,}000 updates in Studies~03, 04, and 06; 1{,}500 pretraining updates in Study~05, whose lead first rises from width 32 to 64 and then falls).
 At the largest width the lead is below 10 points in all four: answer-matched leads in Study~03 are 2.30 [1.50, 3.22] and 1.46 [1.08, 1.79] points at width 256; the replication in Study~04 gives 0.55 [0.28, 0.81] and 0.24 [0.11, 0.39] points at width 384 (exactly zero on 1 of 8 and 2 of 8 seeds, which are perfect on both strata); the pretraining-history Study~05 gives 7.04 and 7.51 points at width 384 (eight-seed means); and the carry-rate Study~06 gives 7.04 and 3.01 points on its pure contrast, the cited gate, at width 384 (eight-seed means; 7.02 [6.30, 7.77] and 3.13 [2.65, 3.65] on the full-stratum contrast).
 In the three 3{,}000-update studies where per-width log-loss leads were recomputed (Studies~03 and~04, and full-stratum Study~06), log-loss leads stay positive on all eight seeds at the largest width but shrink by 86\% to 99.7\% from width 32.
@@ -16,7 +18,7 @@ The training-history effect we measure is therefore a finite-capacity, finite-bu
 % Source: experiments/34_width_vs_budget_reversal_trajectory_start_20Dec2026/results.md (exploratory trajectory analysis of Study 03).
 The budget matters as well as the width.
 An exploratory trajectory analysis of Study~03 from step 10 to 30{,}000 updates (Section~\ref{sec:exp34}) finds that widths 32--128 pass an exploratory per-width 10-point gate only inside finite windows that move earlier with width (450--15{,}000, 200--6{,}500, 150--3{,}000, and 75--2{,}000), and that every width is below 10 points by 30{,}000 updates.
-Longer training at the constant learning rate does not bring width 256 over the bar: it never passes, and the mean of its two leads has a descriptive peak of 8.81 points at step 100, where the leads are 9.07 [7.60, 10.36] and 8.56 [6.84, 10.26] points.
+Longer training at the constant learning rate does not bring width 256 over the bar at any of the 21 measured checkpoints, and the mean of its two leads has a descriptive peak of 8.81 points at step 100, where the leads are 9.07 [7.60, 10.36] and 8.56 [6.84, 10.26] points.
 The direction of the reversal is more stable than its size: at 30{,}000 updates both accuracy leads have lower bounds above 0 at every width.
 In this exploratory trace of Study~03, the 10-point reversal should therefore be read as specific to small widths and to a finite range of training budgets.
 Exact replay of that trajectory analysis also depends on the platform: the analysis machine reproduced the frozen Study~03 predictions exactly, while an Apple arm64 rerun under PyTorch 2.7.0 did not (2{,}544 prediction mismatches in 158 of 240 frozen cells), though it reached the same qualitative reading.
@@ -41,13 +43,15 @@ A group-size comparison in the same study is not established, at 0.96\% [0.44, 1
 Supported replications in that study leave those two gates not established.
 Near-ceiling widths shrink the accuracy reversal to a fraction of a point in one answer-matched replication.
 A supported pooled gate can coexist with a small effect at large width.
+% Provenance: experiments/archive/10_autoregressive_transformer_replication/expt_v1/results/intervention_summary.json and retention_summary.json (full-stratum and pure contrasts, target accuracy, and recovery).
 Study~10 (causal transformers) evaluates causal autoregressive transformers (2 layers, 4 attention heads, generating sum digits token-by-token).
 No pooled gate is established there: the pure compositional reversal is 2.84 [2.01, 3.86] and 0.87 [0.62, 1.17] points against a 10-point line.
-Eight-seed means at width 32 show a reversal, 11.76 points after mixture 0.1 but only 2.38 points after mixture 0.9, and remediation (93.19\% recovery; $+0.23$ points retention); these are not gate decisions.
-However, transformers exhibit far greater sample-efficiency on arithmetic than the feedforward networks: after 1{,}500 pretraining updates, widths 64, 96, 128, and 384 saturate at ceiling accuracy ($>99.8\%$ to $100.0\%$, loss $<0.005$ bits) across both carry strata, leaving virtually zero residual error to predict.
+Descriptive full-stratum eight-seed means at width 32 are 11.76 points after mixture 0.1 and 2.38 points after mixture 0.9, with 93.19\% recovery and $+0.23$ points retention; the corresponding pure-compositional values are 8.65 and 2.29 points and 94.52\% recovery.
+Positive point estimates occur at other widths too, but these descriptive values are not gate decisions.
+Transformers nevertheless exhibit far greater sample-efficiency on arithmetic than the feedforward networks: after 1{,}500 pretraining updates, target accuracy at widths 64, 96, 128, and 384 is 98.32\% to 99.18\% full-stratum and 98.35\% to 99.10\% pure, while control accuracy is 100\%, leaving little residual error to predict.
 Pooled held-out loss reduction (0.05\% [0.03, 2.84]) and prequential MDL reduction (3.77\% [1.21, 6.93]) remain below the 10\% gate, leaving all five prospective gates not established under the frozen criteria.
-Transformers shift the saturation boundary, demonstrating that difficulty scaling laws require earlier checkpointing horizons or longer digit sequences to measure sub-ceiling dynamics.
-Study~11 (calibrated transformers) directly addresses that saturation boundary by calibrating the pretraining horizon to $T_{\text{pre}}=300$ updates.
+Transformers shift the near-ceiling boundary, motivating earlier checkpointing horizons or longer digit sequences to measure sub-ceiling dynamics.
+Study~11 (calibrated transformers) directly addresses that near-ceiling boundary by calibrating the pretraining horizon to $T_{\text{pre}}=300$ updates.
 Active headroom is restored across all five model widths ($d_{\text{model}} \in \{32, 64, 96, 128, 384\}$).
 The pure compositional reversal gate is supported on the pooled leads, 15.67 [12.13, 19.10] points at $q_{\text{pre}}=0.10$ and 15.70 [12.89, 18.17] points at $q_{\text{pre}}=0.90$, and the point estimate is positive at each of the five widths.
 Prequential online MDL prediction is supported: probed starting difficulty cuts held-out online adaptation MDL root mean squared error by 18.84\% [5.88, 34.16].

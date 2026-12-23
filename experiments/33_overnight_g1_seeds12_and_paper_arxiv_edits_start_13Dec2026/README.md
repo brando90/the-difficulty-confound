@@ -4,4 +4,4 @@
 
 **TLDR:** No new results. Logs the overnight attempt to launch the g1 main-tier seeds 1-2 (no free SNAP GPU, not launched) and the paper edits that bring the TMLR draft in line with Exp 32 (width caveat, pooled-versus-per-width wording, archive 10/11 sentence, verified citations). Details, QA and the open items before an arXiv post: [CKPT_exp33.md](CKPT_exp33.md).
 
-**TLDR-end:** [the-difficulty-confound: Exp 33] g1 seeds 1-2 not launched (SNAP full); paper edits committed after Cursor + Gemini round 1; PDF and round 2 review pending.
+**TLDR-end:** [the-difficulty-confound: Exp 33] g1 seeds 1-2 not launched (SNAP full); paper edits committed after Cursor + Gemini round 1; tracked PDF rebuilt 12-23-2026; the 12-13 round-2 Cursor review remains not run.

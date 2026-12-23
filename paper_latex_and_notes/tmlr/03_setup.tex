@@ -64,7 +64,7 @@ They do not cover other tasks or optimizers.
 Where the protocol decides by the interval and a practical threshold, we report p-val=n/a.
 The practical thresholds are project choices frozen in the protocols: usually a 10\% relative RMSE reduction, or a 10 percentage-point accuracy lead, together with a positive lower endpoint and a required pattern across widths.
 They are not literature standards.
-Table~\ref{tab:gates} lists the decision for every frozen gate we rely on.
+Table~\ref{tab:gates} lists the frozen gates summarized in this draft.
 Per-width means that were not given a fresh bootstrap are labeled as eight-seed means.
 
 \begin{table}[t]
@@ -97,12 +97,12 @@ Study & Decision & Estimate & Status \\
 08 verifiable reward & Additive utility law & $-15.78\%$ [$-35.91$, $3.15$] & Not established \\
 09 headroom bound & Headroom-bounded repair & 73.72\% [70.43, 77.26] & Supported \\
 09 headroom bound & Probe features inside the bound & 8.10\% [2.52, 14.39] & Not established \\
-10 causal transformer & Held-out loss reduction (ceiling saturation) & 0.05\% [0.03, 2.84] & Not established \\
+10 causal transformer & Held-out loss reduction (near-ceiling accuracy) & 0.05\% [0.03, 2.84] & Not established \\
 10 causal transformer & Pure compositional reversal & 2.84 and 0.87 points & Not established \\
 10 causal transformer & Remediation and retention & 95.10\% recovery; gap 2.84 [2.01, 3.86] & Not established \\
 11 calibrated transformer & Pure compositional reversal & 15.67 and 15.70 points & Supported \\
 11 calibrated transformer & Online-code reversal & 0.0666 and $-0.0006$ bits per item & Not established \\
-11 calibrated transformer & Prequential online MDL law & 18.84\% [5.88, 34.16] & Supported \\
+11 calibrated transformer & Prequential online minimum description length (MDL) law & 18.84\% [5.88, 34.16] & Supported \\
 11 calibrated transformer & Conditional loss law & 0.99\% [$-11.40$, $5.66$] & Not established \\
 11 calibrated transformer & Remediation and retention & 201.55\% recovery; gap 15.67 [12.13, 19.10] & Not established \\
 \bottomrule

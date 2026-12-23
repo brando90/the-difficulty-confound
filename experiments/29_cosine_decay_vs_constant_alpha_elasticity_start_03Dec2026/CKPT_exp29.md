@@ -10,3 +10,7 @@
 - **Verdicts:** G1 SUPPORTED, G2 SUPPORTED, G3 NOT_ESTABLISHED, G4 NOT_SUPPORTED, G5 SUPPORTED (see [results.md](results.md)); G3 and G4 are prediction misses.
 - **Re-run the report (CPU):** `CUDA_VISIBLE_DEVICES= python3 expt_v1/report29.py`; verify with `python3 expt_v1/verify29.py`.
 - **Next:** Experiment 30 (real-LLM g2/g3) is planned, not started.
+
+## Log
+
+- 12-23-2026 12:34 CST -- Restored `expt_v1/results/metrics.csv` and `per_position.csv` from the original `skampere1` run directory after independent SHA-256 checks matched `ARTIFACT_SHA256.json`; the four larger NPZ raw artifacts remain external at `/lfs/skampere1/0/brando9/at3790/dc/experiments/29_cosine_decay_vs_constant_alpha_elasticity_start_03Dec2026/expt_v1/results/` with matching hashes. No protocol, analysis, or result file changed.

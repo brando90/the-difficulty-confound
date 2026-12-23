@@ -1,24 +1,24 @@
 % !TEX root = main.tex
 \begin{abstract}
 % CS197 move 1: problem motivation (failure mode) -- a score confounds task demand with practice.
-A measured score confounds what a task demands with what a learner has practiced.
+A measured score confounds task demand with practiced history.
 % CS197 move 3: contribution (bit flip) -- changing the training mixture reverses the ranking.
-On exact addition of two three-digit integers, changing only the training mixture reverses which items look harder, with the test items, checker, and algorithm fixed.
+On exact three-digit addition, changing only the training mixture reverses item difficulty with test items, checker, and algorithm fixed.
 % CS197 move 5a: evaluation (ranking) -- answer-matched reversal, eight seeds, fixed items. Source: experiments/archive/03_answer_matched_alignment/RESULTS_matched_alignment.md.
 Answer-matched training gives width-averaged no-carry and two-carry leads of 25.30 [23.14, 27.26] and 24.58 [22.88, 26.19] points.
 % Width and budget caveat. Sources: experiments/32_main_hypothesis_pooled_verdict_start_13Dec2026/results.md and experiments/34_width_vs_budget_reversal_trajectory_start_20Dec2026/results.md (exploratory, not frozen gates).
-They concentrate in small networks: at the largest width of each feedforward reversal study, the lead is 0.24--7.51 points, below the pooled 10-point threshold.
-An exploratory trace of one study finds the 10-point lead only in a finite window at widths 32--128 and at no checkpoint at width 256; a smaller positive lead persists.
+Leads are smaller at large widths: at each feedforward study's largest width, they are 0.24--7.51 points, below the pooled 10-point threshold.
+An exploratory trace finds the 10-point lead only in finite windows at widths 32--128 and at none of the 21 measured checkpoints at width 256; a smaller positive lead persists.
 % CS197 move 5b: evaluation (probe needs heterogeneous history).
 A starting-loss probe cuts held-out loss error by 47.20\% [42.88, 53.08] after heterogeneous pretraining and 36.22\% [32.45, 40.51] with carry rates matched, but only 3.48\% [1.12, 6.24] under one shared warmup, below a 10\% line.
 % CS197 move 5c: evaluation (failed gates, equal prominence).
-In the feedforward studies, online code length and verifiable-reward gains reverse with history as well.
-Frozen gates still fail: the first study drops control accuracy by 6.08 points, remediation reaches 81.09\% [79.51, 82.88] against an 85\% line, and an additive utility law worsens pooled error by 15.78\%, with interval [$-35.91$, $3.15$].
+Feedforward online-code length and verifiable-reward gains reverse with history; frozen gates miss their lines: the first study's control accuracy drops 6.08 points, and remediation reaches 81.09\% [79.51, 82.88] against an 85\% line.
+An additive utility law raises pooled root mean squared error (RMSE) from 17.34 to 20.08 points (relative reduction $-15.78\%$ [$-35.91$, $3.15$]).
 % CS197 move 5d: evaluation (headroom repair supported; probe inside the bound not established).
-A headroom bound is supported, with 73.72\% [70.43, 77.26] relative reduction in joint error, but probe features inside that bound are not established, at 8.10\% [2.52, 14.39].
-% Transformers.
-On autoregressive transformers, widths 64--384 saturate at ceiling after 1{,}500 pretraining updates and none of five gates is established.
-Calibrating pretraining to 300 updates restores headroom: the pure compositional reversal passes pooled over five widths (15.67 and 15.70 points), while the online-code reversal and remediation gates do not.
+A headroom bound is supported (73.72\% [70.43, 77.26] relative reduction in joint error), but probe features inside it are not established (8.10\% [2.52, 14.39]).
+% Transformers. Sources: experiments/archive/10_autoregressive_transformer_replication/expt_v1/results/intervention_summary.json and retention_summary.json; near-ceiling wording is descriptive, not a frozen gate.
+At widths 64--384, autoregressive transformers approach ceiling after 1{,}500 pretraining updates; none of the five gates is established.
+Calibrating pretraining to 300 updates restores headroom: pooled pure compositional reversal passes over five widths (15.67 and 15.70 points), but online-code reversal and remediation do not.
 % CS197 move 6: implication (scope).
 Results cover this task and these networks, not language models or public benchmarks.
 \end{abstract}

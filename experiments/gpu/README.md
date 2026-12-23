@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/the-difficulty-confound/blob/main/experiments/gpu/README.md>
 
-Status: three pre-registered plans, written 10-18-2026, ready to dispatch, not run. Tests done and gaps: Section "Checks and gaps".
+Status: three pre-registered plans, written 10-18-2026. The `g1` pilot and 3-seed re-grade are complete; the `g1` main-tier seed-0 first look ran on 11-30-2026 and was analyzed in Experiment 28 as a no-gate preview. `g1` seeds 1–2 and the `g2`/`g3` main tiers remain unrun. Tests done and gaps: Section "Checks and gaps".
 
 - **g1 hard-to-easy:** does training only on Putnam-style olympiad maths also cover GSM8K, or does each end need its own data? Easy-only, hard-only, mixed, web and repeated-hard arms at matched tokens. Pilot ~1.6 A100-hours, main ~10.4.
 - **g2 cross-domain:** does hard maths buy any poetry? Adds a poetry-only arm and measures how much of its gain on unseen poems hard maths transfers (predicted ≤ 10%, and no more than easy maths). Pilot ~0.4, main ~8.4.
@@ -94,17 +94,18 @@ There is no Slurm partition for this group on SNAP; the launcher runs on one GPU
 
 ```bash
 # log in once to skampere1 (or skampere2; mercury1/2 only for the 0.5B tiers). Never retry a failed login in a loop.
-mkdir -p /dfs/scratch0/$USER/tdc_gpu && cd /dfs/scratch0/$USER/tdc_gpu
+BASE=/lfs/$(hostname -s)/0/$USER/tdc_gpu
+mkdir -p "$BASE" && cd "$BASE"
 git clone https://github.com/brando90/the-difficulty-confound.git && cd the-difficulty-confound
 git checkout --detach <sha>
-MODE=prep TDC_COMMIT=<sha> bash experiments/gpu/launch/snap.sh $(hostname -s)
-TDC_COMMIT=<sha> TIER=pilot PLANS=g1,g2,g3 bash experiments/gpu/launch/snap.sh $(hostname -s)
+MODE=prep TDC_COMMIT=<sha> BASE="$BASE" bash experiments/gpu/launch/snap.sh $(hostname -s)
+TDC_COMMIT=<sha> TIER=pilot PLANS=g1,g2,g3 BASE="$BASE" bash experiments/gpu/launch/snap.sh $(hostname -s)
 tmux attach -t tdc_gpu      # watch; detach with Ctrl-b d
 # after the disclosure commit:
-TDC_COMMIT=<sha2> TIER=main PLANS=g1,g2,g3 bash experiments/gpu/launch/snap.sh $(hostname -s)
+TDC_COMMIT=<sha2> TIER=main PLANS=g1,g2,g3 BASE="$BASE" bash experiments/gpu/launch/snap.sh $(hostname -s)
 ```
 
-To split one tier across two nodes, give each a range of registry indices: `... snap.sh skampere1 0 24` and `... snap.sh skampere2 25 48` (both with `BASE` on the shared `/dfs` path so they share one output folder). The claim folder stops two nodes from training the same run.
+To split one tier across two nodes, give each a range of registry indices: `... snap.sh skampere1 0 24` and `... snap.sh skampere2 25 48`, with the same `BASE` on a shared filesystem that has free space. The claim folder stops two nodes from training the same run. `/dfs/scratch0` was full on 12-13-2026, so the single-node commands above use node-local `/lfs`; node-local `/lfs` cannot share claims across nodes.
 
 ### Codex or another agent
 
@@ -145,11 +146,11 @@ Licences: Qwen2.5 models Apache-2.0; NuminaMath-CoT Apache-2.0; FineWeb-Edu ODC-
 
 - **Planted-effect test** (`common/smoke_test.sh` stage 3): fake runs with known answers; all three analyses recover them and `verify.py` prints `VERIFY PASS` for g1, g2 and g3.
 - **CPU smoke test** (tiny random Qwen2 model, toy data): data prep, training and every evaluation passed for one-, two- and three-pool mixtures.
-- **Not yet smoke-tested on CPU:** the base-model evaluation, the poetry pool, the web-only arm and the repeated-hard pool. The GPU pilot exercises all four; `common/smoke_test.sh` stage 2 runs them on any free CPU. Details in `CKPT.md`.
-- **Nothing has run on a GPU.** Costs are estimates at 35% utilisation; the pilot measures real throughput.
+- **Not yet smoke-tested on CPU as a complete four-case suite:** the base-model evaluation, the poetry pool, the web-only arm and the repeated-hard pool. Actual GPU coverage and remaining gaps are logged in `CKPT.md`; `common/smoke_test.sh` stage 2 runs them on any free CPU.
+- **GPU work has run:** the `g1` pilot (10-19-2026), `g1` seeds3 and re-grade (10-20 to 10-22-2026), and `g1` main-tier seed 0 (11-30-2026, analyzed 12-02-2026). Costs are estimates at 35% utilisation; `g1` seeds 1–2 and the `g2`/`g3` main tiers remain unrun.
 
 ## Relation to the CPU experiments
 
 The synthetic counterparts run on CPU: Exp 13-small measured the within-family elasticity ratio (E = 0.80), and Exp 17 has hard-to-easy and disjoint-support arms on HMM concepts. g1 and g2 are the real-model versions of those arms, and g3 is the real-model version of Exp 13's ratio. Where a synthetic and a GPU result disagree, the report says so; neither overrides the other.
 
-**TLDR-end:** [tdc: GPU plans] Three pre-registered, dispatch-ready GPU plans on Qwen2.5-0.5B/1.5B (hard-to-easy Putnam-style→GSM8K, cross-domain maths→poetry, and the LLM counterpart of Exp 13's elasticity ratio) sharing one run registry: pilot ~2 A100-hours, main ~24 for all three, with Sherlock and SNAP launchers, analysis scripts and independent verification, tested on CPU and on planted fake runs.
+**TLDR-end:** [tdc: GPU plans] Three pre-registered GPU plans on Qwen2.5-0.5B/1.5B share one run registry, launchers, analysis scripts and independent verification. The `g1` pilot, 3-seed re-grade and main-tier seed-0 no-gate preview are complete; `g1` seeds 1–2 and the `g2`/`g3` main tiers remain unrun. SNAP commands use an explicit `/lfs` `BASE` because `/dfs/scratch0` was full.

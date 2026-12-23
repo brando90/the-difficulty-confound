@@ -55,7 +55,7 @@ The width shrinkage above is measured at one budget, 3{,}000 updates.
 The analysis asks whether the largest-width shortfall is a capacity effect or a training-budget effect.
 It replays Study~03 (answer-matched) with the same eight seeds, five widths, and items, and continues training to 30{,}000 updates, evaluating 21 checkpoints from step 10 to 30{,}000.
 At the frozen checkpoints (300, 1{,}000, and 3{,}000), all 240 replayed cells match the committed Study~03 test predictions item by item on the analysis machine (PyTorch 2.15.0, x86 CPU), and the width-averaged leads at 3{,}000 are recovered (25.30 and 24.58 points).
-Under readings stated before any new checkpoint was evaluated, the result is the protocol's \textsc{mixed / boundary} reading: the smallest width passes at 3{,}000 updates but fails at 30{,}000, which a pure capacity account does not predict, and the largest width passes at no checkpoint, which a pure budget account does not predict.
+Under readings stated before any new checkpoint was evaluated, the result is the protocol's \textsc{mixed / boundary} reading: the smallest width passes at 3{,}000 updates but fails at 30{,}000, which a pure capacity account does not predict, and the largest width passes at none of the 21 measured checkpoints, which a pure budget account does not predict.
 
 At widths 32--128, the per-width 10-point gate (an exploratory adaptation of the frozen thresholds, which the frozen gate applies only to width-averaged leads: both seed-mean leads at least 10 points, both seed-block bootstrap lower bounds above 0) passes only inside a finite window, and that window starts and ends earlier as width grows: steps 450--15{,}000 at width 32, 200--6{,}500 at width 64, 150--3{,}000 at width 96, and 75--2{,}000 at width 128.
 The peak step also falls with width: 2{,}000, 1{,}000, 650, 450, and 100 at widths 32, 64, 96, 128, and 256, as does the peak of the mean of the two leads: 68.9, 63.8, 51.8, 39.3, and 8.8 points.
@@ -71,7 +71,7 @@ This peak is descriptive: the intervals include 10, and the peak step was chosen
 The direction of the reversal persists after its size falls below 10 points.
 From step 50 through step 30{,}000, both accuracy leads have lower bounds above 0 at every checkpoint and every width; at 30{,}000 updates this includes width 256 (1.10 [0.40, 1.96] and 0.36 [0.20, 0.52] points), and the width-averaged leads are 5.46 [4.41, 6.50] and 4.59 [4.03, 5.15] points.
 From step 75 through step 30{,}000, all eight seeds are positive on both bits-per-answer contrasts at every width.
-In this study, a reversal of at least 10 points occurs only inside a finite window of training at widths 32--128, and at no measured budget at width 256, while a smaller reversal in the same direction persists through 30{,}000 updates.
+In this study, a reversal of at least 10 points occurs only inside a finite window of training at widths 32--128, and at none of the 21 measured checkpoints at width 256, while a smaller reversal in the same direction persists through 30{,}000 updates.
 Within 30{,}000 updates, the trajectories establish neither convergence of the lead to zero nor a hard capacity ceiling; longer runs were not tested.
 
 This analysis covers one study, one optimizer with a constant learning rate (no schedule was tested), and feedforward networks only; Studies~04 and~06 and the transformer studies were not re-run.
