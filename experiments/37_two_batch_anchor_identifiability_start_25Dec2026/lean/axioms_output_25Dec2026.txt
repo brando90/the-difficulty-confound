@@ -1,0 +1,3 @@
+'IdentifiabilityLaw.T6a_sensitivity_ratio' depends on axioms: [propext, Quot.sound]
+'IdentifiabilityLaw.T6b_inverse_elasticity_amplification' depends on axioms: [propext, Quot.sound]
+'IdentifiabilityLaw.T7_two_point_unique_identification' depends on axioms: [propext, Quot.sound]

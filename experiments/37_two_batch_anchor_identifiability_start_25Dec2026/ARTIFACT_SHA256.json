@@ -1,0 +1,11 @@
+{
+  "PROTOCOL.md": "d995505de3b7a939b708ea7c3f234f90f93708b72dca22e359eac1dae9855b32",
+  "README.md": "1edd0115fbd86cf99146422f9adcd5100b5eee627f1baafae7f5e1196fd54d26",
+  "analyze37.py": "3dabdecc6e90322a3f3afd690d622a28cb3e53b0ba45a441d8cce49cc733188e",
+  "lean/IdentifiabilityLaw.lean": "ae993e8e5c9c0534ceb6e67848e38b7af26bcb9c6207e9d8b16d2ebe3342de4a",
+  "lean/axioms_output_25Dec2026.txt": "fa68de050eee8d6917c4ec7d1df0de48045f09d2312493b41b2b25d465acb056",
+  "results.md": "973fa0f611d33be68b2e28404361b486c74942fa46d63efd75b9ec313e11c911",
+  "summary37.json": "829c155da8a3b70d114da5cf394bc9318f019c869202b095e90caac5ba60ed0d",
+  "tests/test_identifiability_law.py": "319a335f62d26ffb32a220cc936a0527d531437fbeb1650361a37e6ef1fa3184",
+  "verify37.py": "e3675272a262d55e3ad67e06f8c5eb53e56def65ddf7fc4c64d518b2d4717a50"
+}
