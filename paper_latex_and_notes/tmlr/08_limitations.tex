@@ -21,7 +21,8 @@ An exploratory trajectory analysis of Study~03 from step 10 to 30{,}000 updates 
 Longer training at the constant learning rate does not bring width 256 over the bar at any of the 21 measured checkpoints, and the mean of its two leads has a descriptive peak of 8.81 points at step 100, where the leads are 9.07 [7.60, 10.36] and 8.56 [6.84, 10.26] points.
 The direction of the reversal is more stable than its size: at 30{,}000 updates both accuracy leads have lower bounds above 0 at every width.
 In this exploratory trace of Study~03, the 10-point reversal should therefore be read as specific to small widths and to a finite range of training budgets.
-Exact replay of that trajectory analysis also depends on the platform: the analysis machine reproduced the frozen Study~03 predictions exactly, while an Apple arm64 rerun under PyTorch 2.7.0 did not (2{,}544 prediction mismatches in 158 of 240 frozen cells), though it reached the same qualitative reading.
+By contrast, the pre-registered follow-up in Experiment~35 shows that on carry-marginal-matched MLPs (Study~06) and causal autoregressive transformers (Studies~10--11), even width 384 clears the 10-point bar early (peaking at step 100 at 24.26 and 57.32 mean points, respectively), so the largest-width shortfall at later checkpoints reflects a width-shifted finite training window rather than a universal capacity ceiling.
+Exact replay of the Experiment~34 trajectory analysis also depends on the platform: the analysis machine reproduced the frozen Study~03 predictions exactly, while an Apple arm64 rerun under PyTorch 2.7.0 did not (2{,}544 prediction mismatches in 158 of 240 frozen cells), though it reached the same qualitative reading.
 
 The interventions identify specified training distributions.
 Where digit marginals and answer histograms are unmatched, carrying is not an isolated cause.

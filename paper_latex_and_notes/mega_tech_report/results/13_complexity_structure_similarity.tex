@@ -1,0 +1,14 @@
+%% title: Complexity vs. Alignment, Real-Data Shared Structure, and Similarity Cliff (Exps 11--24) (11-19-2026)
+%% result-date: 11-19-2026
+%% result-time: 11:11
+%% experiment: 11_dfa_exact_complexity_vs_alignment .. 24_similarity_alignment_complexity
+%% headline: Exact K costs data (Exp 13-GPU complexity multiplier 7.57, Tobit E=1.09); real-data shared structure drives CIFAR-100 ViT transfer (+0.491 vs -0.002 shuffled, R2 diff +0.214); similarity cliff keeps E near 1.
+
+\subsection*{Bottom line}
+Crossing exactly computable complexity $K$ (Hopcroft minimal deterministic finite automata, shortest domain-specific-language programs, and hidden Markov models with exact Bayes floor) with hand-set target share $\alpha$ shows that complexity is real and neither dial trivially dominates. On GINC-style hidden Markov models across 3M/25M/85M transformers (Exp~13-GPU, 360 runs), complexity multiplies the data bill by $7.57\,[7.16, 8.39]$ (G1 \texttt{SUPPORTED}), bigger models pay less for complexity ($M_K(L)/M_K(S)=0.386\,[0.33, 0.493]$, G6 \texttt{SUPPORTED}), and censoring-aware Tobit reanalysis gives $E = e_\alpha / e_K = 1.09\,[1.06, 1.12]$. On real data (Exp~22/22b, CIFAR-100 Vision Transformer, 10 splits, 80 runs on FarmShare L40S), shuffled class hierarchies transfer $-0.002\,[-0.015, 0.010]$ (P1 \texttt{SUPPORTED}), real hierarchies transfer $0.491\,[0.472, 0.509]$, shared structure outperforms gzip complexity by $\Delta R^2 = 0.214\,[0.141, 0.294]$ (P3 \texttt{SUPPORTED}), while margin rank correlation $\rho = 0.488\,[0.377, 0.595]$ misses the $0.6$ bar (P2 \texttt{NOT\_SUPPORTED}). In Exp~24 (918 runs to $2^{28}$ tokens), only near-copies (80\% shared rules) reduce $e_\alpha$ ($0.188$ vs $0.514$--$0.564$), and they cut $e_K$ proportionally ($0.203$ vs $0.465$--$0.598$), leaving $E \in [0.872, 1.10]$ across all similarities (G4 \texttt{SUPPORTED}; G1, G2, G3, G5 \texttt{NOT\_ESTABLISHED}).
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Task2Vec norms do not track exact $K$ (Exp~14, G1--G5 \texttt{NOT\_ESTABLISHED}), and measured $\hat{\alpha}$ fails to recover true $\alpha$ reliably within complexity levels (Exp~15, G1 \texttt{NOT\_ESTABLISHED}).
+  \item Exp~13--24 use from-scratch small transformers (3M--85M) and ViTs on synthetic languages and CIFAR-100 / 20 Newsgroups, not pretrained large language models.
+\end{itemize}

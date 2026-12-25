@@ -1,0 +1,13 @@
+%% title: IRT Difficulty Non-Invariance, Pooled Verdict, and Width-Budget Boundary (Exps 31, 32, 34) (12-20-2026)
+%% result-date: 12-20-2026
+%% result-time: 23:28
+%% experiment: 31_irt_difficulty_invariance .. 34_width_vs_budget_reversal_trajectory
+%% headline: Rasch difficulty fails to transfer across mixtures (CE gap 0.467/0.300 nats, G7 fails on 65 WILD LLMs 2/26); Exp 32/34 reveal the 10-pp addition reversal is a finite-window small-width effect (width 256 peaks at 8.81 pp, step 100).
+
+\subsection*{Bottom line}
+Experiment~31 formalizes exposure non-identifiability in Lean~4 (\texttt{DifficultyInvariance.lean}, zero \texttt{sorry}) and fits marginal maximum-likelihood Rasch (1PL IRT) models across archived addition mixtures: cross-mixture difficulty transfer incurs held-out cross-entropy gaps of $0.467\,[0.432, 0.502]$ nats (D1, Study~03; Brier/RPS $0.125$, TVD $0.154$, Spearman $-0.720$ vs $0.919$ ceiling) and $0.300\,[0.265, 0.335]$ nats (D2, Study~06; Brier/RPS $0.082$, TVD $0.103$, Spearman $-0.343$ vs $0.831$ ceiling). A stratum-specific shift removes $95.4\%$ (D1) and $88.0\%$ (D2) of the gap (G4b \texttt{SUPPORTED}), yet within-stratum item variance fails G3b ($0.604$ and $0.409$ vs $<0.25$). On 65 real LLMs across 26 WILD matrices (E3), family-specific difficulty gate G7 fails ($2/26$ Holm-significant vs 9 bar, median $T=0.0215$; only 2 eligible families, Qwen and Yi). Experiment~32 independently recomputes Studies~03--06 to $10^{-9}$ and exposes an exploratory capacity caveat: at each study's largest width (256/384), accuracy leads drop to $0.24$--$7.51$ pp. Experiment~34 replays Study~03 from step 10 to 30,000 ($240/240$ frozen cells exact on x86) and returns \texttt{MIXED / BOUNDARY}: widths 32--128 pass the 10-pp gate only in finite windows moving earlier with width (peak steps $2{,}000, 1{,}000, 650, 450, 100$), width 256 never reaches 10 pp (peak mean $8.81$ pp at step 100), and smaller positive leads persist at 30,000 updates ($5.46 / 4.59$ pp pooled).
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Additive audit notes (\texttt{HOW\_TO\_READ\_RESULTS.md}) added on 12-25-2026 for Exps~31, 32, and 34 preserve 100\% of pinned \texttt{ARTIFACT\_SHA256.json} hashes (Exp~32 per-width check \texttt{50/50} $>0$; Exp~34 RNG seed diff $0.2804$ pp, zero verdict flips; Exp~31 G6a exact-\texttt{Fraction} pytest 4/4 pass).
+\end{itemize}

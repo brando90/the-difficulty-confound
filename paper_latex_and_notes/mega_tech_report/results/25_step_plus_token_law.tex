@@ -1,0 +1,14 @@
+%% title: Step-Plus-Token Dilution Law Across Batch Sizes and Schedules (Exps 25, 26, 27, 29) (12-03-2026)
+%% result-date: 12-03-2026
+%% result-time: 19:47
+%% experiment: 25_alpha_elasticity_diagnosis .. 29_cosine_decay_vs_constant_alpha_elasticity_start_03Dec2026
+%% headline: Step-plus-token law explains dilution elasticity near 0.5 (90--93 pct step floor at alpha=1); Exp 26 passes 5/5 gates (29.9 pct held-out B RMSE cut); Exp 29 confirms G1/G2/G5 (42.8 pct cosine RMSE cut) with G3/G4 misses.
+
+\subsection*{Bottom line}
+Across 3,792 replay-verified transformer runs (Exp~25: 2,880 runs; Exp~26: 552 runs; Exp~29: 360 runs on SNAP A100/H200 GPUs), we diagnose why disjoint distractors yield target-share elasticity $e_\alpha \approx 0.5$ rather than $1.0$: even zero-gradient masked distractors give $e_\alpha(\text{masked}) = 0.438\,[0.391, 0.458]$ (Exp~25, G2--G5 \texttt{SUPPORTED}, G1 \texttt{NOT\_ESTABLISHED}), and exploratory reanalysis (Exp~27) shows $93.2\%\,[91.9\%, 94.2\%]$ (`hmm`) and $90.5\%\,[89.6\%, 92.4\%]$ (`masked`) of the $\alpha=1$ token bill is a fixed optimizer step floor $T_0 = S_0 L B$. Prospective batch-size testing (Exp~26, $B \in \{16, 64, 128\}$) supports all 5 gates: $e_B(\alpha=1) = 0.619\,[0.576, 0.673]$ (G1), $e_\alpha(B=16) - e_\alpha(B=128) = 0.310\,[0.189, 0.445]$ (`hmm`, G2) and $0.233\,[0.0844, 0.290]$ (`masked`, G4), zero-shot step-law RMSE reduction on held-out batch sizes $= 29.9\%\,[4.9\%, 43.9\%]$ (G3), and extended LR tuning $+0.150\,[0.0841, 0.231]$ over fixed $4\times$ (G5, prediction miss). Under cosine decay (Exp~29, 360 shards), G1 ($0.590\,[0.553, 0.653]$), G2 ($0.108\,[0.0581, 0.162]$), and G5 ($42.8\%\,[38.9\%, 49.8\%]$ held-out $B=16$ RMSE cut) are \texttt{SUPPORTED}, while schedule-equivalence gates G3 ($+0.106\,[0.0456, 0.161]$) and G4 ($-0.234\,[-0.275, -0.165]$) are \texttt{NOT\_ESTABLISHED} and \texttt{NOT\_SUPPORTED} (both prediction misses).
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Synthetic hidden Markov model targets with small decoder-only transformers (3.2M and 25.2M non-embedding parameters); real-LLM validation is separate (Exp~30 / \texttt{g3}).
+  \item Exp~26 raised its runtime card-hour cap from 24 to 40 GPU-h (25.46 physical card-hours used); Exp~29 had 7/144 left-censored cosine cells at $2^{20}$.
+\end{itemize}

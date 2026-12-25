@@ -1,0 +1,50 @@
+{
+  "note": "Reference parity compares Exp 35 (CUDA torch 2.5.1+cu124, distinct per-width minibatch seed offset seed+30000+round(q*1000)+width) against frozen Studies 06 and 11.",
+  "arm_A_study06_step3000": {
+    "ref_step": 3000,
+    "frozen_pp": [
+      22.35,
+      17.74
+    ],
+    "exp35_pp": [
+      22.194444444444443,
+      17.4375
+    ]
+  },
+  "arm_B_study11_step300": {
+    "ref_step": 300,
+    "frozen_pp": [
+      15.67,
+      15.7
+    ],
+    "exp35_pp": [
+      15.243055555555557,
+      15.180555555555555
+    ]
+  },
+  "arm_B_study10_step1500_pooled": {
+    "pure_low": [
+      4.0625,
+      1.4722222222222225,
+      7.427083333333332
+    ],
+    "pure_high": [
+      0.8489583333333339,
+      0.47916666666666785,
+      1.274305555555556
+    ],
+    "bits_low": [
+      0.20085826189442743,
+      0.10315267218302324,
+      0.3264454565169217
+    ],
+    "bits_high": [
+      0.03894900006853277,
+      0.02460781256390874,
+      0.05564301700382194
+    ],
+    "positive_all_widths": true,
+    "pooled_gate_pass": false,
+    "align_pp": 2.455729166666667
+  }
+}

@@ -1,0 +1,14 @@
+%% title: Carry-Matched MLP and Causal Transformer Width-Budget Trajectories (Exp 35) (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 15:05
+%% experiment: 35_carry_matched_and_transformer_width_budget_trajectories_start_25Dec2026
+%% headline: All 4 pre-registered gates SUPPORTED: transformer peak reversal stays near 57 pp up to width 384 while peak step shifts earlier (rho=-0.975), unifying Studies 10 and 11; carry-matched MLPs shift strictly (rho=-1.000) with width 384 clearing 10 pp at step 100.
+
+\subsection*{Bottom line}
+Experiment~35 (frozen at \texttt{2a293902} before training; 160 trajectories across 8 paired seeds $\times$ 5 widths $\times$ 2 mixtures on 4 RTX~A4000 GPUs, \texttt{VERIFY35 PASS}, 125/125 cells to $10^{-9}$) supports all four pre-registered gates (G1--G4). On causal autoregressive transformers (Arm~B, Studies~10--11 setup), peak pure compositional alignment does not shrink with width ($45.36, 52.85, 57.62, 57.55, 57.32$ pp across $d_{\text{model}}=32$--$384$; width~384 peaks at step~100 with $46.44\,[39.73, 54.13]$ / $68.20\,[59.42, 76.43]$ pp, G2 \texttt{SUPPORTED}), while peak step shifts monotonically earlier ($450, 200, 150, 150, 100$; Spearman $\rho=-0.975$). The pooled gate passes at step~300 ($15.24/15.18$ pp, matching Study~11) and fails by step~1{,}500 ($4.06/0.85$ pp, explaining Study~10's near-ceiling null; G1 \texttt{SUPPORTED}). On carry-marginal-matched MLPs (Arm~A, Study~06 setup), peak step shifts strictly monotonically ($3{,}000, 1{,}500, 1{,}000, 500, 100$; $\rho=-1.000$), width~384 clears 10~pp at steps 50--300 ($25.08/23.45$ pp at step~100), and pooled alignment drops $+16.62\,[+14.20, +18.74]$ pp from step~3{,}000 ($22.19/17.44$ pp) to step~15{,}000 ($4.47/1.92$ pp; G3 \texttt{SUPPORTED}). Both arms retain strictly positive accuracy and bits leads at their final steps (G4 \texttt{SUPPORTED}).
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item CUDA \texttt{torch 2.5.1+cu124} execution and a distinct per-width minibatch seed offset (\texttt{seed+30000+round(q*1000)+width}) yield $0.2$--$0.5$ pp parity deltas vs original Study~06/11 runs (\texttt{repro\_check35.json}); all gate verdicts match.
+  \item Scope remains controlled 3-digit addition; real-LLM main-tier runs (\texttt{g1}/\texttt{g2}/\texttt{g3}, Exp~30) are queued on Sherlock (\texttt{57067274}, \texttt{57067278}).
+\end{itemize}

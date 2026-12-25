@@ -74,12 +74,16 @@ From step 75 through step 30{,}000, all eight seeds are positive on both bits-pe
 In this study, a reversal of at least 10 points occurs only inside a finite window of training at widths 32--128, and at none of the 21 measured checkpoints at width 256, while a smaller reversal in the same direction persists through 30{,}000 updates.
 Within 30{,}000 updates, the trajectories establish neither convergence of the lead to zero nor a hard capacity ceiling; longer runs were not tested.
 
-This analysis covers one study, one optimizer with a constant learning rate (no schedule was tested), and feedforward networks only; Studies~04 and~06 and the transformer studies were not re-run.
-The checkpoints form a fixed grid, so peak steps are descriptive, and the pointwise intervals do not account for scanning 21 correlated checkpoints.
+This analysis covers one study, one optimizer with a constant learning rate (no schedule was tested), and feedforward networks only; Studies~04 and~06 and the transformer studies were not re-run in that trace.
+The checkpoints form a fixed grid (21 checkpoints), so peak steps are descriptive, and the pointwise intervals do not account for scanning 21 correlated checkpoints.
 It reuses the Study~03 seeds and items, so it is not an independent replication.
 A rerun of the same script on an Apple M1 Max (PyTorch 2.7.0, arm64) did not reproduce the frozen predictions: 2{,}544 prediction mismatches in 158 of the 240 frozen cells, with a maximum bits difference of 12.25.
 This divergence is larger than the $10^{-5}$-bit replay differences in Section~\ref{sec:limitations}, which left greedy predictions unchanged.
 The rerun nevertheless gives the same mixed reading, the same passing windows, and the same peak steps; its leads differ by up to a few points.
+
+A separate pre-registered follow-up (Experiment~35; 13 MLP checkpoints and 12 transformer checkpoints) extends dense width-by-budget trajectories to carry-marginal-matched feedforward networks (Study~06, widths 32--384, steps 50--15{,}000) and causal autoregressive transformers (Studies~10--11, widths 32--384, steps 50--3{,}000), with all four gates supported (\texttt{VERIFY35 PASS}).
+On carry-marginal-matched MLPs, peak step moves strictly earlier with width (3{,}000, 1{,}500, 1{,}000, 500, and 100; Spearman $\rho = -1.000$), and unlike Study~03's width 256, carry-matched width 384 clears the 10-point bar at steps 50--300, peaking at step 100 with 25.08 [21.56, 28.54] and 23.45 [20.91, 25.83] points before pooled alignment drops from 22.19/17.44 at step 3{,}000 to 4.47/1.92 at step 15{,}000.
+On causal autoregressive transformers, peak mean alignment does not shrink with width (45.36, 52.85, 57.62, 57.55, and 57.32 points across widths 32--384; width 384 peaks at step 100 with 46.44 [39.73, 54.13] and 68.20 [59.42, 76.43] points), while peak step shifts monotonically earlier (450, 200, 150, 150, and 100; Spearman $\rho = -0.975$); the pooled gate passes at step 300 (15.24/15.18 points, matching Study~11) and fails by step 1{,}500 (4.06/0.85 points, explaining Study~10's near-ceiling null), with smaller positive accuracy and bits leads persisting at step 3{,}000 (1.60/0.45 points).
 
 \subsection{The reversal survives matched carry rates}
 \label{sec:exp06}
