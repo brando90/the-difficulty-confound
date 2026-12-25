@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Programmatic verification for paper_latex_and_notes/icml2027/00_main.tex & 00_main_icml2027.pdf.
 Checks:
-  1. Key reported numbers in 00_main.tex match committed JSON/CSV receipts (zero hardcoded values).
+  1. Dynamic receipt-backed verification of reported numbers across Tracks A, B, D, Exp 31, Exp 34, Exp 35, and Exp 36.
   2. Double-blind anonymity: zero self-identifying strings in PDF text before References.
   3. Strict ICML 8-page main body (References start on page <= 9).
 """
@@ -36,8 +36,7 @@ must_contain("Study 06 pure_high", f"{rc32['studies']['06']['stats']['pure_doubl
 
 s05 = json.load(open(ROOT / "experiments/archive/05_pretraining_history_and_retention/expt_v1/results/prediction_summary.json"))
 s05_row = next(c for c in s05["comparisons"] if c["axis"] == "joint" and c["baseline"] == "stable_base" and c["extended"] == "stable_difficulty")
-s05_gain = s05_row["relative_rmse_reduction"]
-must_contain("Study 05 probe RMSE cut", f"{s05_gain*100:.2f}\\%")
+must_contain("Study 05 probe RMSE cut", f"{s05_row['relative_rmse_reduction']*100:.2f}\\%")
 
 s09 = json.load(open(ROOT / "experiments/archive/09_headroom_bounded_rlvr_utility_law/expt_v1/results/gates.json"))
 must_contain("Study 09 headroom repair", f"{s09['gates']['gate1_structural_repair']['relative_rmse_reduction']['estimate']*100:.2f}\\%")
@@ -46,7 +45,16 @@ s11 = json.load(open(ROOT / "experiments/archive/11_transformer_calibrated_pretr
 must_contain("Study 11 pure_low", f"{s11['statistics']['pure_low']['estimate']*100:.2f}")
 must_contain("Study 11 pure_high", f"{s11['statistics']['pure_high']['estimate']*100:.2f}")
 
-# 2. Exp 35 receipts
+# 2. Exp 31 IRT receipts
+rc31 = json.load(open(ROOT / "experiments/31_irt_difficulty_invariance_across_training_histories_start_11Dec2026/independent_recompute/recompute_results.json"))
+must_contain("Exp 31 D1 CE gap", f"{rc31['D1_c3000']['G4a']['mean']:.3f}")
+must_contain("Exp 31 D2 CE gap", f"{rc31['D2_c3000']['G4a']['mean']:.3f}")
+must_contain("Exp 31 D1 same CE", f"{rc31['D1_c3000']['G4a']['mean_CE_same']:.3f}")
+must_contain("Exp 31 D1 cross CE", f"{rc31['D1_c3000']['G4a']['mean_CE_other']:.3f}")
+must_contain("Exp 31 D2 same CE", f"{rc31['D2_c3000']['G4a']['mean_CE_same']:.3f}")
+must_contain("Exp 31 D2 cross CE", f"{rc31['D2_c3000']['G4a']['mean_CE_other']:.3f}")
+
+# 3. Exp 35 receipts
 s35 = json.load(open(ROOT / "experiments/35_carry_matched_and_transformer_width_budget_trajectories_start_25Dec2026/summary35.json"))
 must_contain("Exp 35 Arm B step 300 pure_low", f"{s35['arms']['B']['pooled_by_step']['300']['pure_low'][0]:.2f}")
 must_contain("Exp 35 Arm B step 300 pure_high", f"{s35['arms']['B']['pooled_by_step']['300']['pure_high'][0]:.2f}")
@@ -54,16 +62,59 @@ must_contain("Exp 35 Arm B w384 peak align", f"{s35['arms']['B']['peak_info']['3
 must_contain("Exp 35 Arm A step 3000 pure_low", f"{s35['arms']['A']['pooled_by_step']['3000']['pure_low'][0]:.2f}")
 must_contain("Exp 35 Arm A step 15000 pure_low", f"{s35['arms']['A']['pooled_by_step']['15000']['pure_low'][0]:.2f}")
 
-# 3. Check PDF anonymity & strict 8-page main body
+# 4. Track B receipts (Exps 13-GPU, 22b, 26, 29, 36)
+d13_g = json.load(open(ROOT / "experiments/13_ginc_hmm_complexity_vs_alignment/expt_v1/results/gpu/gates.json"))
+must_contain("Exp 13-GPU G6 M_K(L)/M_K(S)", f"{d13_g['G6']['ratio_L_over_S']:.3f}")
+
+d22b = json.load(open(ROOT / "experiments/22b_vision_longer_more_splits/expt_v1/results_farmshare/analysis.json"))["by_arm"]["vision"]
+must_contain("Exp 22b shuffled transfer", f"{d22b['P1_shuffled_p0_transfer']['mean']:.3f}")
+must_contain("Exp 22b r2_diff", f"{d22b['P2_P3_real_p0']['r2_diff']:.3f}")
+must_contain("Exp 22b margin rho", f"{d22b['P2_P3_real_p0']['rho']:.3f}")
+
+d26 = json.load(open(ROOT / "experiments/26_batch_size_critical_batch_elasticity_start_01Dec2026/expt_v1/results/analysis.json"))
+must_contain("Exp 26 G1 e_B", f"{d26['gates']['G1']['value']:.3f}")
+must_contain("Exp 26 G2 delta_B hmm", f"{d26['gates']['G2']['value']:.3f}")
+must_contain("Exp 26 G3 RMSE cut", f"{d26['gates']['G3']['value']*100:.1f}\\%")
+must_contain("Exp 26 G4 delta_B masked", f"{d26['gates']['G4']['value']:.3f}")
+must_contain("Exp 26 G5 val-tuned LR shift", f"+{d26['gates']['G5']['value']:.3f}")
+
+d24 = json.load(open(ROOT / "experiments/24_similarity_alignment_complexity/expt_v1/results/gates.json"))
+must_contain("Exp 24 G3 RMSE worsening", f"{d24['detail']['G3']['reduction']*100:.1f}\\%")
+
+d29 = json.load(open(ROOT / "experiments/29_cosine_decay_vs_constant_alpha_elasticity_start_03Dec2026/expt_v1/results/analysis.json"))
+must_contain("Exp 29 G5 cosine RMSE cut", f"{d29['gates']['G5']['value']*100:.1f}\\%")
+must_contain("Exp 29 G3 diff B=128", f"+{d29['gates']['G3']['value']:.3f}")
+must_contain("Exp 29 G4 diff B=16", f"{d29['gates']['G4']['value']:.3f}")
+
+s36 = json.load(open(ROOT / "experiments/36_step_plus_token_dilution_theory_and_collapse_start_25Dec2026/summary36.json"))["collapse"]
+must_contain("Exp 36 held-out log-R2", f"{s36['out_of_sample_B16_B64_interior']['log_r2']:.3f}")
+must_contain("Exp 36 held-out log-RMSE", f"{s36['out_of_sample_B16_B64_interior']['log_rmse']:.3f}")
+must_contain("Exp 36 in-sample log-R2", f"{s36['in_sample_B128_interior']['log_r2']:.3f}")
+must_contain("Exp 36 all4 log-RMSE", f"{s36['out_of_sample_B16_B64_all4cells']['log_rmse']:.3f}")
+must_contain("Exp 36 all4 log-R2", f"{s36['out_of_sample_B16_B64_all4cells']['log_r2']:.3f}")
+must_contain("Exp 36 M|8 boundary log-R2", f"{s36['out_of_sample_B16_B64_M8_boundary']['log_r2']:.3f}")
+must_contain("Mandatory AI Disclosure Statement", "\\section*{AI Disclosure Statement}")
+
+# 5. Track D receipts (Exp 28)
+d28 = json.load(open(ROOT / "experiments/28_gpu_g1_main_seed0_harvest_start_02Dec2026/expt_v1/results/recompute28.json"))
+must_contain("Exp 28 A1 GSM8K E-H", f"{d28['gates_recomputed']['A1_easy_not_subsumed']['frozen_estimate_pts']:.2f}")
+must_contain("Exp 28 A2 MATH H-E", f"+{d28['gates_recomputed']['A2_hard_end_needs_hard_data']['frozen_estimate_pts']:.2f}")
+must_contain("Exp 28 H-web GSM8K", f"+{d28['descriptive']['H_minus_N_gsm8k']['estimate_pts']:.2f}")
+must_contain("Exp 28 A3b H-Hrep", f"+{d28['gates_recomputed']['A3b_repeated_hard_slice_forgets']['frozen_estimate_pts']:.2f}")
+
+# 6. Check PDF anonymity & strict 8-page main body
 if PDF.exists():
     txt = subprocess.check_output(["pdftotext", str(PDF), "-"], text=True)
-    pre_refs = txt.split("References\n")[0] if "References\n" in txt else txt
-    for bad in ["Brando", "Miranda", "Stanford", "STAIR", "brando90", "skampere", "Sherlock", "mercury2"]:
-        checked += 1
-        if re.search(rf"\b{re.escape(bad)}\b", pre_refs, re.IGNORECASE):
-            fails.append(f"ANONYMITY_LEAK before References: {bad!r}")
     pages = txt.split("\x0c")
     ref_page = next((i for i, pg in enumerate(pages, start=1) if "References\n" in pg), None)
+    # Check anonymity across all non-References pages (main body AND Appendix A)
+    non_ref_txt = txt.split("References\n")[0] if "References\n" in txt else txt
+    if "\nA. " in txt:
+        non_ref_txt += "\n" + txt.split("\nA. ", 1)[1]
+    for bad in ["Brando", "Miranda", "Stanford", "STAIR", "brando90", "skampere", "Sherlock", "mercury2"]:
+        checked += 1
+        if re.search(rf"\b{re.escape(bad)}\b", non_ref_txt, re.IGNORECASE):
+            fails.append(f"ANONYMITY_LEAK outside References: {bad!r}")
     checked += 1
     if ref_page is None:
         fails.append("Could not locate References page in PDF")

@@ -1,0 +1,15 @@
+{
+  "PROTOCOL.md": "f670d5eff047d20f1972dc671e230cc93c654efe49a4655a5c795b2d24e70695",
+  "README.md": "18a2b781ff7576aa08606f955baa17940d905d7ef51f8146693de63a811e62ab",
+  "analyze36.py": "f3d3628e64b9a1dbe57b4ce19622ed18da2aa646176b77081f596eb63607e542",
+  "exp36_irt_and_llm_boundaries.pdf": "af0ca66c7c5b8d7f940b4b76e0a1d912239bf8249a088c353bb9eba669a76100",
+  "exp36_irt_and_llm_boundaries.png": "8b91d1ed1860b27f648a15045ef47ee35bd4d2339675281b6abceae2b8b6b2d5",
+  "exp36_track_b_master_collapse_and_transfer.pdf": "77fcb937706ee68c4b025da56b2e84828ac91cce9fd977f9c8791a2c6d0adeda",
+  "exp36_track_b_master_collapse_and_transfer.png": "11c3fdc0e2473e5b32bd157a7fa0b6ce1e1a847a315b04759ffddb5c08ac37ac",
+  "lean/StepPlusTokenLaw.lean": "538bebadbc2b5d3a7e3f7c818e55a8cd1a14f8dd5560a866d6a5bb0bfb3cf224",
+  "lean/axioms_output_25Dec2026.txt": "bf459cfe51b17bd2ff60764952b8465da6d1a9774a9c2064a7859f4500bcb128",
+  "results.md": "cdc1f1bdc4a69ab2a1e045905f2fedc4b171e202fbec3b9a2c7d53e408b95b2a",
+  "summary36.json": "3665059c4bb12515ec969a6b733fd54ca59ca795953c18ce93e870b0416946ea",
+  "tests/test_step_plus_token_law.py": "20cf84f4e692601dcb8050f4d8ac099209295227f869dd2920ee6a5427cbb07a",
+  "verify36.py": "aa80f7a2cc909c70d608d5a5a5e8a21f1c21a3dfbc62e207ac00a98f15b69972"
+}

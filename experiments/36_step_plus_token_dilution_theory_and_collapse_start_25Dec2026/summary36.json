@@ -1,0 +1,82 @@
+{
+  "experiment": "36_step_plus_token_dilution_theory_and_collapse_start_25Dec2026",
+  "study_type": "machine_checked_lean4_theory_and_secondary_post_hoc_collapse",
+  "lean_theorems": [
+    "T1_elasticity_strict_unit_interval",
+    "T2_duality_conservation",
+    "T3a_batch_monotonicity",
+    "T3b_share_monotonicity",
+    "T4a_step_limited_regime",
+    "T4b_token_limited_regime",
+    "T4c_exact_crossover",
+    "T5a_universal_cost_collapse",
+    "T5b_universal_elasticity_collapse"
+  ],
+  "collapse": {
+    "interior_cells": [
+      "M|32",
+      "S|32",
+      "S|8"
+    ],
+    "boundary_cells_T1_at_floor": [
+      "M|8"
+    ],
+    "ci_note": "20,000-draw 3-seed block bootstrap conditional on fixed B=128-fitted (T0, T1) parameters; covers S (3.3M) and M (25.4M) models.",
+    "out_of_sample_B16_B64_interior": {
+      "n_obs": 168,
+      "n_seeds": 3,
+      "log_rmse": 0.4021961575349849,
+      "log_rmse_ci95": [
+        0.39564235963107625,
+        0.4105784048388156
+      ],
+      "log_r2": 0.8190945072500252,
+      "log_r2_ci95": [
+        0.7948427723319152,
+        0.829893885625981
+      ]
+    },
+    "in_sample_B128_interior": {
+      "n_obs": 79,
+      "n_seeds": 3,
+      "log_rmse": 0.27720739309146836,
+      "log_rmse_ci95": [
+        0.25009984047033457,
+        0.3045598464209733
+      ],
+      "log_r2": 0.749331130542749,
+      "log_r2_ci95": [
+        0.7209111838606711,
+        0.7791188678306152
+      ]
+    },
+    "out_of_sample_B16_B64_all4cells": {
+      "n_obs": 228,
+      "n_seeds": 3,
+      "log_rmse": 0.6641977323727374,
+      "log_rmse_ci95": [
+        0.6619621133858632,
+        0.666152519624214
+      ],
+      "log_r2": 0.4936757365596215,
+      "log_r2_ci95": [
+        0.45250793464254613,
+        0.5190961245186858
+      ]
+    },
+    "out_of_sample_B16_B64_M8_boundary": {
+      "n_obs": 60,
+      "n_seeds": 3,
+      "log_rmse": 1.106105730768081,
+      "log_rmse_ci95": [
+        1.091923517788602,
+        1.117135993006209
+      ],
+      "log_r2": -1.8221495321530945,
+      "log_r2_ci95": [
+        -2.0875209358096742,
+        -1.6569027595879824
+      ]
+    }
+  }
+}

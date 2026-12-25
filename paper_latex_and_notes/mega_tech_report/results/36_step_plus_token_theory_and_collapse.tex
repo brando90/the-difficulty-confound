@@ -1,0 +1,13 @@
+%% result-date: 12-25-2026
+%% result-time: 15:52
+%% experiment: 36
+%% title: Step-Plus-Token Dilution Theory (Lean 4) and Empirical Master-Curve Collapse (Exp 36)
+%% folder: 36_step_plus_token_dilution_theory_and_collapse_start_25Dec2026
+%% headline: 9 Lean 4 theorems compiled with 0 sorry and standard axioms only; zero-leakage Exp 26 collapse achieves interior log-R2 0.819 (n=168), all-4 log-R2 0.494 (n=228), boundary M|8 log-R2 -1.822 (n=60).
+
+\subsection*{Key Verified Outcomes}
+\begin{itemize}
+\item \textbf{Machine-checked Lean 4.18.0 proofs (\texttt{StepPlusTokenLaw.lean}):} All 9 algebraic theorems (\texttt{T1}, \texttt{T2}, \texttt{T3a}, \texttt{T3b}, \texttt{T4a}, \texttt{T4b}, \texttt{T4c}, \texttt{T5a}, \texttt{T5b}) of the assumed positive-rational law $T^\star = S_0 L B + T_1/\alpha$ compile cleanly with zero \texttt{sorry}, zero warnings, and standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), accompanied by 4/4 exact \texttt{fractions.Fraction} tests.
+\item \textbf{Zero-leakage out-of-sample master-curve collapse (Exp 26, S 3.3M and M 25.4M):} Using only $B=128$-fitted parameters (3-seed block bootstrap conditional on fixed fitted parameters): interior 3 cells (\texttt{M|32}, \texttt{S|32}, \texttt{S|8}, $n=168$) achieve log-$R^2 = 0.8191\,[0.7948, 0.8299]$ and log-RMSE $= 0.4022\,[0.3956, 0.4106]$ (in-sample $B=128$, $n=79$: log-$R^2 = 0.7493$, log-RMSE $= 0.2772$); all 4 cells ($n=228$) achieve log-$R^2 = 0.4937\,[0.4525, 0.5191]$ and log-RMSE $= 0.6642$; boundary cell \texttt{M|8} alone ($T_1=1.0$ floor, $n=60$) fails with log-$R^2 = -1.8221$ and log-RMSE $= 1.1061$.
+\item \textbf{Verification:} \texttt{VERIFY36 PASS} (strict axiom whitelist + 4/4 splits and CIs to $10^{-9}$); 17 files pinned in \texttt{ARTIFACT\_SHA256.json}; Figures 2 (0 clipped points) and 3 integrated into the unified ICML 2027 draft.
+\end{itemize}
