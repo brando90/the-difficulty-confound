@@ -1,0 +1,12 @@
+%% result-date: 12-26-2026
+%% result-time: 04:28
+%% experiment: 38
+%% title: Pretrained Qwen2.5-0.5B Step-Plus-Token Dilution Test (Exp 38)
+%% folder: 38_pretrained_llm_step_plus_token_dilution_start_25Dec2026
+%% headline: 63/63 Qwen2.5-0.5B runs verified; frozen test<=0.70 gates NE (63/63 cens, +0.652-nat test-val offset); exploratory test<=1.50 isolates masked step floor (eB=0.831, eAlpha 0.268->0.532) vs WikiText active interference (eAlpha>1).
+
+\subsection*{Key Verified Outcomes}
+\begin{itemize}
+\item \textbf{Frozen pre-registered verdict (\texttt{test\_nll <= 0.70} nats, freeze \texttt{88530929}):} All four gates (\texttt{G1}--\texttt{G4}) are \textsc{not\_established} because 63/63 runs are right-censored on official GSM8K \texttt{test\_nll} (base 1.6209 vs.\ GSM8K train-derived \texttt{val\_nll} base 0.9692, a $+0.6518$-nat base offset).
+\item \textbf{Exploratory interior-threshold separation (\texttt{test <= 1.50}, 1/63 cens; \texttt{val <= 0.72}, 0/63 cens):} Zero-gradient \texttt{masked} distractors obey the step-floor law ($e_B(\alpha{=}1) = 0.831\,[0.783, 0.870]$ on test, $0.461$ on val; masked $e_\alpha: 0.268 \to 0.318 \to 0.532$, $\Delta_B = +0.264$ on test; $0.445 \to 0.684 \to 0.945$, $\Delta_B = +0.500$ on val), whereas real WikiText prose adds active cross-domain interference pushing $e_\alpha > 1.0$ ($1.158$ at $B=32$ on test; $1.188$ at $B=8$ on val). \texttt{VERIFY38 PASS} to $10^{-9}$.
+\end{itemize}

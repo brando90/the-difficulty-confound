@@ -93,6 +93,18 @@ must_contain("Exp 36 in-sample log-R2", f"{s36['in_sample_B128_interior']['log_r
 must_contain("Exp 36 all4 log-RMSE", f"{s36['out_of_sample_B16_B64_all4cells']['log_rmse']:.3f}")
 must_contain("Exp 36 all4 log-R2", f"{s36['out_of_sample_B16_B64_all4cells']['log_r2']:.3f}")
 must_contain("Exp 36 M|8 boundary log-R2", f"{s36['out_of_sample_B16_B64_M8_boundary']['log_r2']:.3f}")
+
+s37 = json.load(open(ROOT / "experiments/37_two_batch_anchor_identifiability_start_25Dec2026/summary37.json"))["exp26_splits"]["two_batch_B16_B128_to_B64"]
+must_contain("Exp 37 2-batch anchor all-4 R2", f"{s37['all4_log_r2']:.3f}")
+must_contain("Exp 37 2-batch anchor all-4 RMSE", f"{s37['all4_log_rmse']:.3f}")
+must_contain("Exp 37 2-batch anchor M|8 R2", f"+{s37['m8_log_r2']:.3f}")
+
+s38 = json.load(open(ROOT / "experiments/38_pretrained_llm_step_plus_token_dilution_start_25Dec2026/summary38.json"))
+must_contain("Exp 38 test-val offset", f"+{s38['base_nll']['test_minus_val_offset']:.3f}")
+must_contain("Exp 38 expl test e_B", f"{s38['exploratory_test_nll_150']['point']['e_B_alpha1']:.3f}")
+must_contain("Exp 38 expl test masked B64", f"{s38['exploratory_test_nll_150']['point']['e_alpha_masked_B64']:.3f}")
+must_contain("Exp 38 expl test masked B8", f"{s38['exploratory_test_nll_150']['point']['e_alpha_masked_B8']:.3f}")
+must_contain("Exp 38 expl test text B32", f"{s38['exploratory_test_nll_150']['point']['e_alpha_text_B32']:.3f}")
 must_contain("Mandatory AI Disclosure Statement", "\\section*{AI Disclosure Statement}")
 
 # 5. Track D receipts (Exp 28)

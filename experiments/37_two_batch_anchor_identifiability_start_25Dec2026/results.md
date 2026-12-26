@@ -13,11 +13,23 @@ For $T^\star(S, B, T_1, \alpha) = S B + T_1 / \alpha$ ($S := S_0 L$) over constr
 ## 2. Zero-Leakage Batch-Split Resolution of the `M|8` Boundary Failure (Exp 26, All 4 Cells)
 20,000-draw 3-seed block bootstrap 95% CIs conditional on fixed train-split fits:
 
-| Calibration Split (Exp 26 uncensored, all 4 cells) | Held-out $B$ | $n$ (all-4) | All-4 Log-RMSE | All-4 Log-$R^2$ | `M|8` Log-RMSE | `M|8` Log-$R^2$ |
+| Calibration Split (Exp 26 uncensored, all 4 cells) | Held-out $B$ | $n$ (all-4) | All-4 Log-RMSE | All-4 Log-$R^2$ | `M\|8` Log-RMSE | `M\|8` Log-$R^2$ |
 |---|---|---:|---:|---:|---:|---:|
-| Frozen Exp 26 $B=128$ Tobit (baseline) | $\{16, 64\}$ | 228 | `0.664` | `0.494` | `1.106` | `-1.822` |
-| **Two-batch anchor $B \in \{16, 128\}$** | **$\{64\}$** | **112** | **`0.273`** | **`0.819`** | **`0.278`** | **`+0.404`** |
+| Frozen Exp 26 $B=128$ NLS (baseline, $B{\in}\{16,64\}$) | $\{16, 64\}$ | 228 | `0.664` | `0.494` | `1.106` | `-1.822` |
+| Frozen Exp 26 $B=128$ NLS (matched held-out $B=64$) | $\{64\}$ | 112 | `0.449` | `0.542` | `0.603` | `-1.809` |
+| Refit $B=128$ (matched estimator & arms, held-out $B=64$) | $\{64\}$ | 112 | `0.310` | `0.794` | `0.353` | `+0.038` |
+| **Two-batch anchor $B \in \{16, 128\}$ (matched $B=64$)** | **$\{64\}$** | **112** | **`0.273`** | **`0.819`** | **`0.278`** | **`+0.404`** |
 | Two-batch $B \in \{16, 64\}$ | $\{128\}$ | 109 | `0.310` | `0.616` | `0.383` | `-0.179` |
 | Single small-batch $B = 16$ | $\{64, 128\}$ | 221 | `0.438` | `0.354` | `0.430` | `-0.264` |
 
-**Takeaway:** Bracketing both asymptotes via a **two-batch anchor ($B \in \{16, 128\} \to$ held-out $B=64$)** rescues the step-saturated boundary cell `M|8` (`log-R^2`: `-1.822 -> +0.404`, `log-RMSE`: `1.106 -> 0.278`) and achieves **`log-R^2 = 0.819`, `log-RMSE = 0.273` across ALL 4 cells (`n=112`, zero excluded cells)**.
+**Takeaway:** On the strictly matched held-out $B=64$ evaluation population (`n=112` all-4, `n=30` `M|8`), bracketing both asymptotes via a **two-batch anchor ($B \in \{16, 128\} \to$ held-out $B=64$)** cuts all-4 `log-RMSE` from `0.449` (frozen Exp 26 $B=128$ NLS) and `0.310` (matched-estimator $B=128$ refit; `12.0%` matched cut) to **`0.273`**, lifts `M|8` `log-R^2` from `-1.809` / `+0.038` to **`+0.404`** (`log-RMSE`: `0.603` / `0.353` -> `0.278`), and reaches **`log-R^2 = 0.819` across ALL 4 cells (`n=112`, zero excluded cells)**. Full 20,000-draw 3-seed bootstrap 95% CIs for every row are saved in [summary37.json](summary37.json) and verified to `1e-9` by [verify37.py](verify37.py). Per-cell transparency: under `B ∈ {16, 128} -> B = 64`, `S|8` improves in `log-RMSE` (`0.519 -> 0.317`, `n=28`) while its single-batch `log-R^2` is `-0.423` due to narrow single-batch target variance at $B=64$.
+
+## 3. Experiment 29 Constant vs. Cosine Schedule Decomposition ($B \in \{16, 128\}$, Uncensored)
+Fitting $(S_0 L, T_1)$ separately on constant vs. cosine learning-rate runs (`status == 0`) from Experiment 29 shows that cosine decay shrinks both terms asymmetrically across complexity strata, explaining why schedule-equivalence gates `G3` (`NE`) and `G4` (`NS`) shift the step-vs-token balance:
+
+| Cell (`size\|K`) | `n_const` | `n_cos` | $S_0^{\text{cos}} / S_0^{\text{const}}$ | $T_1^{\text{cos}} / T_1^{\text{const}}$ |
+|---|---:|---:|---:|---:|
+| `M\|32` | 12 | 18 | `0.759` | `0.133` |
+| `M\|8` | 18 | 16 | `0.162` | `0.299` |
+| `S\|32` | 15 | 17 | `0.756` | `0.218` |
+| `S\|8` | 18 | 14 | `0.270` | `0.376` |

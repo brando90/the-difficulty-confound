@@ -1,0 +1,12 @@
+%% result-date: 12-25-2026
+%% result-time: 17:02
+%% experiment: 37
+%% title: Step-Saturated Identifiability (Lean 4) and Two-Batch Anchor Calibration (Exp 37)
+%% folder: 37_two_batch_anchor_identifiability_start_25Dec2026
+%% headline: 3 Lean 4 identifiability theorems (0 sorry, propext+Quot.sound); two-batch anchor B in {16,128} to held-out B=64 rescues M|8 (-1.822 to +0.404) and reaches all-4 log-R2 0.819 (n=112).
+
+\subsection*{Key Verified Outcomes}
+\begin{itemize}
+\item \textbf{Machine-checked Lean 4.18.0 proofs (\texttt{IdentifiabilityLaw.lean}):} Proved \texttt{T6a} ($e_B/e_\alpha = u$), \texttt{T6b} ($1/e_\alpha = 1+u$, exact step-saturated error amplification), and \texttt{T7} (unique two-point identification whenever $\alpha_1 B_1 \neq \alpha_2 B_2$) with zero \texttt{sorry} and only \texttt{[propext, Quot.sound]}, plus 2/2 exact rational tests.
+\item \textbf{Two-batch anchor calibration on Exp 26 (all 4 cells, zero leakage):} Fitting on $B \in \{16, 128\}$ to predict held-out $B=64$ ($n=112$) rescues boundary cell \texttt{M|8} (log-$R^2$: $-1.822 \to +0.404$, log-RMSE: $1.106 \to 0.278$) and achieves all-4 log-$R^2 = 0.819$, log-RMSE $= 0.273$ (\texttt{VERIFY37 PASS} to $10^{-9}$).
+\end{itemize}

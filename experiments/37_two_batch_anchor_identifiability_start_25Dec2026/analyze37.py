@@ -16,7 +16,9 @@ ROOT = HERE.parents[1]
 E26_DIR = ROOT / "experiments/26_batch_size_critical_batch_elasticity_start_01Dec2026/expt_v1"
 E29_DIR = ROOT / "experiments/29_cosine_decay_vs_constant_alpha_elasticity_start_03Dec2026/expt_v1"
 sys.path.insert(0, str(E26_DIR))
+sys.path.insert(0, str(E29_DIR))
 import analyze26 as A26  # noqa: E402
+import analyze29 as A29  # noqa: E402
 
 
 def fit_step_law(sub):
@@ -68,6 +70,8 @@ def main():
     cells = ["M|8", "M|32", "S|8", "S|32"]
     split_specs = [
         ("frozen_B128_tobit_to_B16_B64", {128}, {16, 64}, True, 37001),
+        ("frozen_B128_nls_to_B64", {128}, {64}, True, 37041),
+        ("refit_B128_matched_to_B64", {128}, {64}, False, 37051),
         ("two_batch_B16_B128_to_B64", {16, 128}, {64}, False, 37011),
         ("two_batch_B16_B64_to_B128", {16, 64}, {128}, False, 37021),
         ("single_B16_to_B64_B128", {16}, {64, 128}, False, 37031),
@@ -123,6 +127,29 @@ def main():
             "per_cell": per_cell,
         }
 
+    cfg29 = A29.load_config()
+    cells29 = A29.build_cell_trajectories(cfg29, A29.read_shards(E29_DIR / "results"))
+    tab29 = A29.tstar_table(cells29, cfg29["analysis"]["eps_star"], cfg29["grid"]["H4_horizons"][-1])
+    rows29 = [r for r in tab29 if r["status"] == 0 and r["batch_docs"] in {16, 128}]
+    exp29_sched = {}
+    for cell in sorted({f"{r['size']}|{r['K']}" for r in rows29}):
+        sz, K = cell.split("|")
+        K = int(K)
+        sub_c = [r for r in rows29 if r["size"] == sz and r["K"] == K and r["schedule"] == "constant"]
+        sub_k = [r for r in rows29 if r["size"] == sz and r["K"] == K and r["schedule"] == "cosine"]
+        s0_c, t1_c = fit_step_law(sub_c)
+        s0_k, t1_k = fit_step_law(sub_k)
+        exp29_sched[cell] = {
+            "n_const": len(sub_c),
+            "n_cos": len(sub_k),
+            "s0L_const": s0_c,
+            "T1_const": t1_c,
+            "s0L_cos": s0_k,
+            "T1_cos": t1_k,
+            "s0_cos_over_const": s0_k / s0_c,
+            "T1_cos_over_const": t1_k / t1_c,
+        }
+
     summary = {
         "experiment": "37_two_batch_anchor_identifiability_start_25Dec2026",
         "study_type": "machine_checked_lean4_identifiability_and_secondary_two_batch_anchor",
@@ -133,11 +160,15 @@ def main():
             "T7_two_point_unique_identification",
         ],
         "exp26_splits": exp26_splits,
+        "exp29_schedule_decomposition": exp29_sched,
     }
     (HERE / "summary37.json").write_text(json.dumps(summary, indent=2) + "\n")
     for k, v in exp26_splits.items():
         print(f"{k}: all4 n={v['n_obs_all4']} rmse={v['all4_log_rmse']:.3f} r2={v['all4_log_r2']:.3f} | "
               f"M|8 rmse={v['m8_log_rmse']:.3f} r2={v['m8_log_r2']:.3f}")
+    for cell, v in exp29_sched.items():
+        print(f"exp29 {cell}: s0_ratio={v['s0_cos_over_const']:.3f} T1_ratio={v['T1_cos_over_const']:.3f} "
+              f"(n_const={v['n_const']}, n_cos={v['n_cos']})")
 
 
 if __name__ == "__main__":
