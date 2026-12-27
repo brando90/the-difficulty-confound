@@ -2,12 +2,11 @@
 
 **Doc link:** <https://github.com/brando90/the-difficulty-confound/blob/main/experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/CKPT_exp30.md>
 
-**As of:** 12-26-2026 00:00 CST (06:00 UTC).
+**As of:** 12-27-2026 10:22 CST (16:22 UTC).
 
-## Live Progress Update (12-26-2026)
-- **Completed:** `9/49` runs `DONE` (`6` prior `g1` seed-0 runs + `3` newly completed Sherlock runs: `57067274_10` and `57067278_{0,1}`), `0` failures.
-- **Running:** `57067274_11` (`tdc_g1g2`, `qwen2.5-0.5b__L1_gradeschool0.5+L3_olympiad0.5__T610x32x2048__lr5e-06__s2`) running on `sh04-01n01` (`34:02` elapsed).
-- **Queued (`PD`):** `57067274_[13..]` and `57067278_[2..]`.
+## Live Progress Update (12-27-2026)
+- **Completed:** `13/49` unique registry runs `DONE` (`g1`: `10/16`, `g2`: `6/13`, `g3`: `8/37`), `0` failures, `0` stale claims.
+- **Queued (`PD Priority`):** `57067274_[37..]` (`tdc_g1g2`) and `57067278_[3..]` (`tdc_g3`), `36/49` runs remaining.
 
 ## Launch Receipt (12-25-2026)
 - **Frozen commit:** `a119c5d9d1bb18ec7b1f36d9928a9464486e80fd` (clean detached checkout at `$SCRATCH/tdc_gpu/the-difficulty-confound`).
