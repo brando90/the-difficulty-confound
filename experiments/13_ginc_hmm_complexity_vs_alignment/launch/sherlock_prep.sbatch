@@ -13,7 +13,7 @@
 #SBATCH --output=slurm_logs/%x_%j.out
 #SBATCH --error=slurm_logs/%x_%j.err
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=brandojazz@gmail.com,brando.science@gmail.com,laoluoguneye@gmail.com
+#SBATCH --mail-user=brando.science@gmail.com,laoluoguneye@gmail.com
 set -euo pipefail
 
 die() { echo "sherlock_prep.sbatch: ERROR: $*" >&2; exit 2; }

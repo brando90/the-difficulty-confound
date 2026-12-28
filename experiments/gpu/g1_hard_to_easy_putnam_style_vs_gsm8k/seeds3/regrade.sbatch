@@ -9,7 +9,7 @@
 #SBATCH --mem=64G
 #SBATCH --time=01:00:00
 #SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=brandojazz@gmail.com,brando.science@gmail.com
+#SBATCH --mail-user=brando.science@gmail.com
 #SBATCH --output=slurm_logs/%x_%A_%a.out
 #SBATCH --error=slurm_logs/%x_%A_%a.err
 set -uo pipefail

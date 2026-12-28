@@ -39,6 +39,6 @@
   "throttle": {"e13": 24, "e17b": 16},
   "mem_per_task": "6G",
   "time_per_stage": ["02:00:00", "03:00:00", "08:00:00", "1-00:00:00"],
-  "mail_user": "brandojazz@gmail.com,brando.science@gmail.com"
+  "mail_user": "brando.science@gmail.com"
  }
 }

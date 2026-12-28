@@ -8,7 +8,7 @@
 #SBATCH --mem=4G
 #SBATCH -t 01:30:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=brandojazz@gmail.com,brando.science@gmail.com
+#SBATCH --mail-user=brando.science@gmail.com
 #SBATCH -o %x_%j.out
 set -euo pipefail
 source "$HOME/e23/code/experiments/23_exp13_full_training_8seeds/farmshare/env.sh"

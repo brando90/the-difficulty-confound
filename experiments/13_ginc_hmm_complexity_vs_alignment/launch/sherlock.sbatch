@@ -19,7 +19,7 @@
 #SBATCH --output=slurm_logs/%x_%A_%a.out
 #SBATCH --error=slurm_logs/%x_%A_%a.err
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=brandojazz@gmail.com,brando.science@gmail.com,laoluoguneye@gmail.com
+#SBATCH --mail-user=brando.science@gmail.com,laoluoguneye@gmail.com
 # bfloat16 needs compute capability >= 8.0; on Sherlock's public gpu partition that is H100, L40S and RTX 3090
 # (10-19-2026; list features with: sh_node_feat -p gpu | grep GPU_SKU). Every listed GPU has >= 24 GB.
 #SBATCH --constraint=GPU_SKU:H100_SXM5|GPU_SKU:L40S|GPU_SKU:RTX_3090

@@ -146,7 +146,7 @@ FarmShare (Stanford, unsponsored research) CPU nodes, partition `normal`, QOS li
 Each array task packs 4 runs (4 processes, one thread each, `-c 4`, 6 GB): e13 = 64 tasks per stage (throttle %24),
 e17b = 40 tasks per stage (%16), so at most 40 tasks (160 cores) run at once. Stage k+1 arrays depend on the decide job
 of stage k; tasks exit at once if the experiment has stopped. About 425 jobs are submitted in total. Mail:
-`--mail-type=END,FAIL --mail-user=brandojazz@gmail.com,brando.science@gmail.com`, one mail per array (never
+`--mail-type=END,FAIL --mail-user=brando.science@gmail.com`, one mail per array (never
 ARRAY_TASKS); decide jobs mail on FAIL only. No compute on login nodes. The measured throughput of the CPU smoke and
 the resulting estimate are in `README.md`; the worst case (cap at 2^26) is about 1.16 × 2^26 tokens per run.
 

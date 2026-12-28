@@ -10,6 +10,6 @@ for d in "$OUT"/runs/qwen2.5-0.5b__*; do
 done
 A=$(sbatch --parsable "$S3/regrade.sbatch") || exit 2
 R=$(sbatch --parsable --dependency=afterany:"$A" --partition=normal --time=00:20:00 --job-name=g1s3rg_rep \
-  --mail-type=BEGIN,END,FAIL --mail-user=brandojazz@gmail.com,brando.science@gmail.com \
+  --mail-type=BEGIN,END,FAIL --mail-user=brando.science@gmail.com \
   --output=slurm_logs/%x_%j.out --error=slurm_logs/%x_%j.err --wrap="bash $S3/regrade_report.sh") || exit 2
 echo "ARRAY=$A REPORT=$R submitted $(date '+%m-%d-%Y %H:%M:%S')" | tee jobs_g1s3_regrade.txt

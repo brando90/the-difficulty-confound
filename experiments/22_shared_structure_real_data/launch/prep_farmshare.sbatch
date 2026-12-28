@@ -5,7 +5,7 @@
 #SBATCH --mem=16G
 #SBATCH -t 02:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=brandojazz@gmail.com,brando.science@gmail.com
+#SBATCH --mail-user=brando.science@gmail.com
 #SBATCH -o logs/exp22_prep_%j.out
 # Environment + data for Experiment 22 on FarmShare (PROTOCOL Section 9, Amendment 1). submit_exp22.sh runs it with
 # `sbatch --wait` and submits nothing unless it prints "EXP22 PREP DONE": the venv imports, the raw and prepared data

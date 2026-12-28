@@ -24,6 +24,6 @@ mkdir -p slurm_logs
 sbatch --test-only --array=0-$((N - 1)) "$S3/g1s3.sbatch" 2>&1 | tail -1
 A=$(sbatch --parsable --array=0-$((N - 1)) "$S3/g1s3.sbatch") || { echo "array submit failed"; exit 2; }
 R=$(sbatch --parsable --dependency=afterany:$A -p normal -c 1 --mem=4G -t 00:20:00 -J g1s3_report -o slurm_logs/g1s3_report_%j.out \
-  --mail-type=END,FAIL --mail-user=brandojazz@gmail.com,brando.science@gmail.com "$S3/pack_results.sh") || echo "report submit failed (each array task packs the results anyway)"
+  --mail-type=END,FAIL --mail-user=brando.science@gmail.com "$S3/pack_results.sh") || echo "report submit failed (each array task packs the results anyway)"
 echo "ARRAY=$A REPORT=${R:-none} submitted $(date '+%m-%d-%Y %H:%M:%S')" | tee jobs_g1s3.txt
 squeue -u "$USER" -o "%.18i %.12j %.9P %.8T %.10M %.20R" | head -20

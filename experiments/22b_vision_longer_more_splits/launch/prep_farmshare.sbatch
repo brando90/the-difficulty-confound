@@ -5,7 +5,7 @@
 #SBATCH --mem=16G
 #SBATCH -t 02:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=brandojazz@gmail.com,brando.science@gmail.com
+#SBATCH --mail-user=brando.science@gmail.com
 #SBATCH -o logs/exp22b_prep_%j.out
 # Environment + data for Experiment 22b on FarmShare (reuses the Experiment 22 venv and data when present). submit_exp22b.sh runs it with
 # `sbatch --wait` and submits nothing unless it prints "EXP22B PREP DONE": the venv imports, the raw and prepared data

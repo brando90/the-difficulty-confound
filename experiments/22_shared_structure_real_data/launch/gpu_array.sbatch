@@ -7,7 +7,7 @@
 #SBATCH --mem=24G
 #SBATCH -t 03:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=brandojazz@gmail.com,brando.science@gmail.com
+#SBATCH --mail-user=brando.science@gmail.com
 #SBATCH -o logs/exp22_%A_%a.out
 # One array task = one run of runs_all.txt (submit_exp22.sh: --array=0-154%4, so at most 4 GPUs at once).
 # Results land in expt_v1/results/<phase>/; a finished run is skipped on resubmission.

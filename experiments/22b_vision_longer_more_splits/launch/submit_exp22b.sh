@@ -12,7 +12,7 @@
 # Slurm mail END,FAIL to both of Brando's addresses on every job (one mail per array, never per task).
 set -euo pipefail
 BASE=$HOME/exp22b
-MAIL=(--mail-type=END,FAIL --mail-user=brandojazz@gmail.com,brando.science@gmail.com)
+MAIL=(--mail-type=END,FAIL --mail-user=brando.science@gmail.com)
 GPU=(-p gpu --qos=gpu --gres=gpu:1)
 export EXP22_VENV=$HOME/venvs/exp22
 export EXP22_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)

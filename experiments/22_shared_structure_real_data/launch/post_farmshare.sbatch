@@ -7,7 +7,7 @@
 #SBATCH --mem=48G
 #SBATCH -t 04:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=brandojazz@gmail.com,brando.science@gmail.com
+#SBATCH --mail-user=brando.science@gmail.com
 #SBATCH -o logs/exp22_post_%j.out
 # After the array has ended: verify.py --stage remote (data hashes, runs present, two GPU replays, structure +
 # analysis, manifest), then pack results/ into $HOME/exp22/exp22_results.tgz for transfer.
