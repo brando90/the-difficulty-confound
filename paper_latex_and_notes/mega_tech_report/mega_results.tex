@@ -10,6 +10,8 @@
 6 & 12-25-2026 & 36 & 9 Lean 4 theorems compiled with 0 sorry and standard axioms only; zero-leakage Exp 26 collapse achieves interior log-R2 0.819 (n=168), all-4 log-R2 0.494 (n=228), boundary M|8 log-R2 -1.822 (n=60). \\
 7 & 12-25-2026 & 37 & 3 Lean 4 identifiability theorems (0 sorry, propext+Quot.sound); two-batch anchor B in {16,128} to held-out B=64 rescues M|8 (-1.822 to +0.404) and reaches all-4 log-R2 0.819 (n=112). \\
 8 & 12-26-2026 & 38 & 63/63 Qwen2.5-0.5B runs verified; frozen test<=0.70 gates NE (63/63 cens, +0.652-nat test-val offset); exploratory test<=1.50 isolates masked step floor (eB=0.831, eAlpha 0.268->0.532) vs WikiText active interference (eAlpha>1). \\
+9 & 12-27-2026 & 39 & Both Qwen2.5-3B and Granite-3B-Code pass G1 (eB 0.636/0.619), G2 (masked eAlpha 0.079/0.136 at B=128), and G4 (+86.4/+80.5 pct extrap cut); G3/G5 NE. \\
+10 & 12-27-2026 & 40 & Dominant predictive coordinate flips by stage: Pre-train alignment+diversity (+50.2 pct), Post-train D0 (+22.8 pct) and step-floor B (+86.4/80.5 pct), RLVR headroom (+48.6 pct). \\
 \bottomrule
 \end{longtable}
 
@@ -52,3 +54,13 @@
 \section{Pretrained Qwen2.5-0.5B Step-Plus-Token Dilution Test (Exp 38)}
 \ResultMeta{8}{38}{12-26-2026 04:28}{38}
 \input{results/38_pretrained_llm_step_plus_token_dilution}
+
+\clearpage
+\section{Experiment 39 --- Pre-Registered Multi-Family 3B Pretrained-LLM Step-Plus-Token Dilution (Qwen2.5-3B and Granite-3B-Code)}
+\ResultMeta{9}{39}{12-27-2026}{39_multiscale_multifamily_pretrained_llm_dilution_start_27Dec2026}
+\input{results/39_multiscale_multifamily_pretrained_llm_dilution}
+
+\clearpage
+\section{Experiment 40 (Exploratory) --- Unified Pre-Training, Post-Training SFT, and RLVR Predictive Scaling-Law Ablation}
+\ResultMeta{10}{40}{12-27-2026}{40_unified_pretrain_posttrain_rl_scaling_law_exploration_start_27Dec2026}
+\input{results/40_unified_pretrain_posttrain_rl_scaling_law_exploration}

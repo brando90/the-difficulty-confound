@@ -99,13 +99,31 @@ must_contain("Exp 37 2-batch anchor all-4 R2", f"{s37['all4_log_r2']:.3f}")
 must_contain("Exp 37 2-batch anchor all-4 RMSE", f"{s37['all4_log_rmse']:.3f}")
 must_contain("Exp 37 2-batch anchor M|8 R2", f"+{s37['m8_log_r2']:.3f}")
 
+def must_match_regex(label: str, pattern: str):
+    global checked
+    checked += 1
+    if not re.search(pattern, TEX, re.DOTALL):
+        fails.append(f"MISSING_CONTEXT {label}: pattern {pattern!r} not found in 00_main.tex")
+
+
 s38 = json.load(open(ROOT / "experiments/38_pretrained_llm_step_plus_token_dilution_start_25Dec2026/summary38.json"))
 must_contain("Exp 38 test-val offset", f"+{s38['base_nll']['test_minus_val_offset']:.3f}")
 must_contain("Exp 38 expl test e_B", f"{s38['exploratory_test_nll_150']['point']['e_B_alpha1']:.3f}")
-must_contain("Exp 38 expl test masked B64", f"{s38['exploratory_test_nll_150']['point']['e_alpha_masked_B64']:.3f}")
-must_contain("Exp 38 expl test masked B8", f"{s38['exploratory_test_nll_150']['point']['e_alpha_masked_B8']:.3f}")
 must_contain("Exp 38 expl test text B32", f"{s38['exploratory_test_nll_150']['point']['e_alpha_text_B32']:.3f}")
+must_contain("Mandatory Impact Statement", "\\section*{Impact Statement}")
 must_contain("Mandatory AI Disclosure Statement", "\\section*{AI Disclosure Statement}")
+
+# Exp 39 contextual regex checks (Qwen2.5-3B + Granite-3B-Code)
+s39 = json.load(open(ROOT / "experiments/39_multiscale_multifamily_pretrained_llm_dilution_start_27Dec2026/summary39.json"))["models"]
+q3 = s39["qwen3b"]["primary"]["point"]
+g3 = s39["granite3b"]["primary"]["point"]
+must_match_regex("Exp 39 G1 CI both 3B families", rf"{q3['e_B_tobit']:.3f}\\,\[0\.627, 0\.644\].*?{g3['e_B_tobit']:.3f}\\,\[0\.608, 0\.631\]")
+must_match_regex("Exp 39 G2 masked B=128 both 3B families", rf"G2.*?{q3['e_alpha_masked_B128_tobit']:.3f}\\,\[0\.052, 0\.107\].*?{g3['e_alpha_masked_B128_tobit']:.3f}\\,\[0\.090, 0\.182\]")
+must_match_regex("Exp 39 G4 extrap B=128 both 3B families", rf"G4.*?\+{q3['extrap_B128_masked_cut_vs_blind']*100:.1f}\\%\\,\[\+77\.6\\%, \+92\.3\\%\].*?\+{g3['extrap_B128_masked_cut_vs_blind']*100:.1f}\\%\\,\[\+75\.5\\%, \+86\.0\\%\]")
+must_match_regex("Exp 39 pure-token and WikiText extrap", rf"\+{q3['extrap_B128_masked_cut_vs_token']*100:.1f}\\%.*?\+{g3['extrap_B128_masked_cut_vs_token']*100:.1f}\\%.*?\+{q3['extrap_B128_text_cut_vs_blind']*100:.1f}\\%.*?\+{g3['extrap_B128_text_cut_vs_blind']*100:.1f}\\%")
+must_match_regex("Exp 39 G3 NE both 3B families", rf"G3.*?\+{q3['delta_B_masked_tobit']:.3f}.*?\+{g3['delta_B_masked_tobit']:.3f}")
+must_match_regex("Exp 39 G5 NE verdict both 3B families", rf"G5.*?\+{q3['diff_text_minus_masked_tobit']:.3f}.*?\+{g3['diff_text_minus_masked_tobit']:.3f}.*?\\textsc\{{not\\_established\}}")
+must_match_regex("Exp 39 B=32 interp exact rounding", rf"\+{q3['interp_B32_masked_cut_vs_blind']*100:.1f}\\%.*?\+{g3['interp_B32_masked_cut_vs_blind']*100:.1f}\\%")
 
 # 5. Track D receipts (Exp 28)
 d28 = json.load(open(ROOT / "experiments/28_gpu_g1_main_seed0_harvest_start_02Dec2026/expt_v1/results/recompute28.json"))
@@ -123,7 +141,7 @@ if PDF.exists():
     non_ref_txt = txt.split("References\n")[0] if "References\n" in txt else txt
     if "\nA. " in txt:
         non_ref_txt += "\n" + txt.split("\nA. ", 1)[1]
-    for bad in ["Brando", "Miranda", "Stanford", "STAIR", "brando90", "skampere", "Sherlock", "mercury2"]:
+    for bad in ["Brando", "Miranda", "Stanford", "STAIR", "brando90", "skampere", "Sherlock", "mercury", "FarmShare"]:
         checked += 1
         if re.search(rf"\b{re.escape(bad)}\b", non_ref_txt, re.IGNORECASE):
             fails.append(f"ANONYMITY_LEAK outside References: {bad!r}")

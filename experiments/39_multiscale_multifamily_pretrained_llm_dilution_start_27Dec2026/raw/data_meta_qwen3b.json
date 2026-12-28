@@ -1,0 +1,21 @@
+{
+  "model_tag": "qwen3b",
+  "model_id": "Qwen/Qwen2.5-3B",
+  "vocab_size": 151665,
+  "seq_len": 256,
+  "split_seed": 39000,
+  "n_train_items": 7473,
+  "n_cal_items": 659,
+  "n_heldout_items": 660,
+  "overlap_train_cal": 0,
+  "overlap_train_heldout": 0,
+  "overlap_cal_heldout": 0,
+  "train_sha256": "ccfd2cc4eb4705a2d724da35fa9bc52042ccd5bac89d5a560b3ad5bfae2dbfb8",
+  "cal_sha256": "5a9e8e5dec35603b9ca4d0dd4831aca311dfc17746fe7ab6d28d7245dee65acf",
+  "heldout_sha256": "29a63f53d44113d9cc391a9bcbcc124bde5dab75aa32e334650a63d3ad612918",
+  "fingerprint": "ed0e3866a9da377f4d54565e65bb92cfd3c093f37b2daab9ee4aed636a5efe6d",
+  "n_train_tgt_chunks": 5432,
+  "n_cal_chunks": 64,
+  "n_heldout_chunks": 64,
+  "n_train_dist_chunks": 9667
+}

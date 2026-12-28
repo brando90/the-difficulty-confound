@@ -1,0 +1,12 @@
+%% result-date: 12-27-2026
+%% experiment: 40_unified_pretrain_posttrain_rl_scaling_law_exploration_start_27Dec2026
+%% title: Experiment 40 (Exploratory) --- Unified Pre-Training, Post-Training SFT, and RLVR Predictive Scaling-Law Ablation
+%% status: COMPLETE (EXPLORATORY; standalone VERIFY40 PASS to 1e-9; Companion Paper 2 seed study)
+%% headline: Dominant predictive coordinate flips by stage: Pre-train alignment+diversity (+50.2 pct), Post-train D0 (+22.8 pct) and step-floor B (+86.4/80.5 pct), RLVR headroom (+48.6 pct).
+\section*{Experiment 40 (Exploratory): Unified Pre-Training, Post-Training, and RLVR Scaling-Law Ablation (12-27-2026)}
+As an exploratory seed study for a companion scaling-laws paper (kept outside the ICML~2027 Paper~1 main body), Experiment~40 evaluates one unified feature-ablation ladder across committed replay-verified trajectories in all three training stages under strict held-out generalization splits (20,000-draw seed-block bootstrap 95\% CIs, standalone \texttt{VERIFY40 PASS} to $10^{-9}$):
+\begin{itemize}
+\item \textbf{Pre-Training (\texttt{Exp 13-GPU}, fit 3M/25M $\to$ held-out 85M):} Scale alone gives $R^2=-0.133$; adding complexity $K$ cuts RMSE by $+5.7\%$, alignment $\alpha$ by $+46.8\%$ ($R^2=+0.679$), and mixture diversity $H(\alpha)$ reaches $+50.2\%\,[+44.6\%, +53.5\%]$ ($R^2=+0.719$).
+\item \textbf{Post-Training SFT (\texttt{Archive 05} held-out widths 96/384 \& \texttt{Exp 39} 3B LLMs held-out $B=128$):} On heterogeneous histories, mixture diversity $H(q_{\text{pre}})$ alone hurts ($-2.0\%$), whereas probed starting difficulty $D_0$ cuts RMSE by $+22.8\%\,[+18.4\%, +27.0\%]$ ($R^2=+0.621$); on 3B LLMs, step-plus-token batch scaling cuts RMSE by $+86.4\%$ (\texttt{Qwen2.5-3B}) and $+80.5\%$ (\texttt{Granite-3B-Code}) while $H(\alpha)$ adds $+0.2\%$--$1.3\%$.
+\item \textbf{Verifiable-Reward RL (\texttt{Archive 09}, 800 runs, held-out 96/384):} Additive linear diversity ($+2.7\%$) and difficulty ($+3.4\%$) fail ($R^2 < 0$), whereas headroom-bounded $(1-\text{Acc}_0)(1-e^{-r(N,G)})$ cuts RMSE by $+48.6\%\,[+46.6\%, +50.7\%]$ ($R^2=+0.655$).
+\end{itemize}
