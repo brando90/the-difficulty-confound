@@ -5,7 +5,7 @@ for paper_latex_and_notes/icml2027/00_main.tex & 00_main_icml2027.pdf.
 Checks:
   1. Section- and row-anchored dynamic verification of reported numbers, sample sizes,
      subtraction orders, CIs, and gate verdicts across Tracks A, B, D (10M g1s3 re-grade,
-     Exp 28, Exp 30 18/49 interim, Exp 31, Exp 35, Exp 36, Exp 37, Exp 38, Exp 39 + post-hoc
+     Exp 28, Exp 30 21/49 interim, Exp 31, Exp 35, Exp 36, Exp 37, Exp 38, Exp 39 + post-hoc
      batch-aware 2D power-law comparator) and Appendix Table 3 (tab:app_ledger).
   2. Built-in 10-case negative-mutation self-test proving that corrupting any tested claim,
      censoring count, subtraction order, or Table 3 status fails verification.
@@ -107,6 +107,7 @@ S36 = json.load(open(ROOT / "experiments/36_step_plus_token_dilution_theory_and_
 S37 = json.load(open(ROOT / "experiments/37_two_batch_anchor_identifiability_start_25Dec2026/summary37.json"))["exp26_splits"]["two_batch_B16_B128_to_B64"]
 S38 = json.load(open(ROOT / "experiments/38_pretrained_llm_step_plus_token_dilution_start_25Dec2026/summary38.json"))
 S39 = json.load(open(ROOT / "experiments/39_multiscale_multifamily_pretrained_llm_dilution_start_27Dec2026/summary39.json"))
+S41 = json.load(open(ROOT / "experiments/41_prereg_multidomain_llm_dilution_and_batch_aware_baselines_start_29Dec2026/summary41.json"))
 G1S3 = json.load(open(ROOT / "experiments/gpu/g1_hard_to_easy_putnam_style_vs_gsm8k/results_3seed/regrade/g1s3_regrade_report.json"))
 PW39 = _compute_exp39_batch_aware_powerlaw()
 
@@ -120,7 +121,7 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
     sec_a = tex.split("\\section{Controlled Reversals", 1)[1].split("\\section{Complexity, Shared Structure", 1)[0]
     sec_b = tex.split("\\section{Complexity, Shared Structure", 1)[1].split("\\section{Real Language Model Tests", 1)[0]
     sec_d = tex.split("\\section{Real Language Model Tests", 1)[1].split("\\section{Discussion and Limitations}", 1)[0]
-    sec_d1, sec_d2 = sec_d.split("\\paragraph{Pretrained LLM step-plus-token dilution", 1)
+    sec_d1, sec_d2 = sec_d.split("\\paragraph{Step-plus-token dilution across four LLM configurations", 1)
     sec_app = tex.split("\\appendix", 1)[1]
 
     def must_in(block: str, label: str, needle: str):
@@ -192,7 +193,7 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
         f"+{S37['m8_log_r2']:.3f}$, all-4 log-$R^2 = {S37['all4_log_r2']:.3f}$",
     ])
 
-    # 3. Track D part 1: 10M 3-seed re-grade + Exp 30 (18/49 interim) + Exp 28 seed-0
+    # 3. Track D part 1: 10M 3-seed re-grade + Exp 30 (21/49 interim) + Exp 28 seed-0
     r_5e6 = G1S3["readout"]["gsm8k_E_minus_H@5e-06"]
     r_2e5 = G1S3["readout"]["gsm8k_E_minus_H@2e-05"]
     r_int = G1S3["readout"]["gsm8k_interaction_lr"]
@@ -209,59 +210,54 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
     p30_d10 = S30["diluted_l1_web_poetry_3seed"]["L1_a0.10_web0.90"]
     p30_d03 = S30["diluted_l1_web_poetry_3seed"]["L1_a0.03_web0.97"]
     g3_30 = S30["g3_L1_3seed_dilution_slice"]
-    imp30 = S30["seed0_impossibility_constraints"]
+    c1_30 = S30["g3_C1_3seed_complexity_multiplier"]
 
     must_seq(sec_d1, "Exp 30 denominators n=1,319, n=262, n=1,000", ["$n{=}1{,}319$", "$n{=}262$", "$n{=}1{,}000$"])
     must_in(
         sec_d1,
-        "Exp 30 counts 18/49 and sub-plan counts",
+        "Exp 30 counts 21/49 and sub-plan counts",
         f"Exp~30, {S30['n_done_registry']}/{S30['n_total_registry']} runs complete, 0 failed: "
         f"\\texttt{{g1}} {S30['plan_progress']['g1']['n_done']}/{S30['plan_progress']['g1']['n_total']}, "
         f"\\texttt{{g2}} {S30['plan_progress']['g2']['n_done']}/{S30['plan_progress']['g2']['n_total']}, "
         f"\\texttt{{g3}} {S30['plan_progress']['g3']['n_done']}/{S30['plan_progress']['g3']['n_total']}",
     )
-    must_seq(sec_d1, "Exp 30 3-seed E-base and math-only vs diluted poetry", [
-        f"${S30['completed_3seed_arms']['E']['gsm8k_pct']['mean']:.2f}\\%$ GSM8K",
-        f"$+{c30['E_minus_base_gsm8k']['estimate_pts']:.2f}\\,[+{c30['E_minus_base_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['E_minus_base_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp over base ${S30['base_model']['gsm8k_pct']:.2f}\\%$",
-        f"$+{p30_e['mean']:.4f}\\,[+{p30_e['item_boot_ci95'][0]:.4f}, +{p30_e['item_boot_ci95'][1]:.4f}]$ bits/byte",
+    must_seq(sec_d1, "Exp 30 complete 3-seed H, E, M, A1, A2, A3a, A3b, Hrep, and poetry", [
+        f"${S30['completed_3seed_arms']['H']['gsm8k_pct']['mean']:.2f}\\%$ GSM8K",
+        f"$+{c30['H_minus_base_gsm8k']['estimate_pts']:.2f}\\,[+{c30['H_minus_base_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['H_minus_base_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp over base ${S30['base_model']['gsm8k_pct']:.2f}\\%$",
+        f"${S30['completed_3seed_arms']['E']['gsm8k_pct']['mean']:.2f}\\%$",
+        f"${S30['completed_3seed_arms']['M']['gsm8k_pct']['mean']:.2f}\\%$ ($\\text{{M}}-\\text{{E}} = +{c30['M_minus_E_gsm8k']['estimate_pts']:.2f}\\,[{c30['M_minus_E_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['M_minus_E_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp)",
+        f"\\textbf{{A1}} ($\\text{{E}}-\\text{{H}}$) $= {c30['A1_E_minus_H_gsm8k']['estimate_pts']:.2f}\\,[{c30['A1_E_minus_H_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['A1_E_minus_H_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp",
+        f"\\textbf{{A2}} (MATH-500 L4--5 $\\text{{H}}-\\text{{E}}$) $= +{c30['A2_H_minus_E_math500_L45']['estimate_pts']:.2f}\\,[{c30['A2_H_minus_E_math500_L45']['item_boot_ci95'][0]:.2f}, +{c30['A2_H_minus_E_math500_L45']['item_boot_ci95'][1]:.2f}]$ pp",
+        f"\\textbf{{A3a}} (\\texttt{{H}} step 160 minus step 610) $= {c30['A3a_H_step160_minus_step610_gsm8k']['estimate_pts']:.2f}\\,[{c30['A3a_H_step160_minus_step610_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['A3a_H_step160_minus_step610_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp",
+        f"step 160 minus step 610 $= +{c30['Hrep_step160_minus_step610_gsm8k']['estimate_pts']:.2f}\\,[+{c30['Hrep_step160_minus_step610_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['Hrep_step160_minus_step610_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp",
+        f"\\textbf{{A3b}} ($\\text{{H}}-\\text{{Hrep}}$) $= +{c30['A3b_H_minus_Hrep_gsm8k']['estimate_pts']:.2f}\\,[+{c30['A3b_H_minus_Hrep_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['A3b_H_minus_Hrep_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp",
+        f"$+{p30_e['mean']:.4f}\\,[+{p30_e['item_boot_ci95'][0]:.4f}, +{p30_e['item_boot_ci95'][1]:.4f}]$",
         f"${p30_d10['mean']:.4f}$ and ${p30_d03['mean']:.4f}$ bpb",
     ])
-    must_seq(sec_d1, "Exp 30 exact M-E subtraction order, E-Hrep, Hrep decline, and Hrep-base", [
-        f"${S30['completed_3seed_arms']['M']['gsm8k_pct']['mean']:.2f}\\%$ ($\\text{{M}}-\\text{{E}} = +{c30['M_minus_E_gsm8k']['estimate_pts']:.2f}\\,[{c30['M_minus_E_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['M_minus_E_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp)",
-        f"${S30['completed_3seed_arms']['Hrep']['gsm8k_pct']['mean']:.2f}\\%$ ($\\text{{E}}-\\text{{Hrep}} = +{c30['E_minus_Hrep_gsm8k']['estimate_pts']:.2f}\\,[+{c30['E_minus_Hrep_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['E_minus_Hrep_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp",
-        f"step 160 minus step 610 $= +{c30['Hrep_step160_minus_step610_gsm8k']['estimate_pts']:.2f}\\,[+{c30['Hrep_step160_minus_step610_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['Hrep_step160_minus_step610_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp",
-        f"$\\text{{Hrep}}-\\text{{base}} = +{c30['Hrep_minus_base_gsm8k']['estimate_pts']:.2f}\\,[+{c30['Hrep_minus_base_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['Hrep_minus_base_gsm8k']['item_boot_ci95'][1]:.2f}]$ item-boot vs.\\ $t(2)$ $[{c30['Hrep_minus_base_gsm8k']['seed_t95'][0]:.2f}, +{c30['Hrep_minus_base_gsm8k']['seed_t95'][1]:.2f}]$",
-    ])
-    must_seq(sec_d1, "Exp 30 g3 L1 0/9 censoring, e_alpha, own-thr sensitivity, and T* ratio", [
+    must_seq(sec_d1, "Exp 30 g3 C1 M_K, L1 0/9 censoring, e_alpha, own-thr sensitivity, and T* ratio", [
+        f"\\textbf{{C1}} $M_K = {c1_30['M_K_geom_mean']:.3f}$ ($t(2)$ $[{c1_30['M_K_seed_t95'][0]:.3f}, {c1_30['M_K_seed_t95'][1]:.3f}]$",
         "$0/9$ censored",
         f"$e_\\alpha(L_1) = {g3_30['e_alpha_L1_ols_pooled']:.3f}$",
         f"$[{g3_30['e_alpha_L1_seed_t95'][0]:.3f}, {g3_30['e_alpha_L1_seed_t95'][1]:.3f}]$",
-        f"per-seed threshold sensitivity ${g3_30['e_alpha_L1_own_thr_sensitivity']['mean']:.3f}\\,[{g3_30['e_alpha_L1_own_thr_sensitivity']['seed_t95'][0]:.3f}, {g3_30['e_alpha_L1_own_thr_sensitivity']['seed_t95'][1]:.3f}]$",
+        f"own-threshold ${g3_30['e_alpha_L1_own_thr_sensitivity']['mean']:.3f}\\,[{g3_30['e_alpha_L1_own_thr_sensitivity']['seed_t95'][0]:.3f}, {g3_30['e_alpha_L1_own_thr_sensitivity']['seed_t95'][1]:.3f}]$",
         f"${g3_30['T_star_ratio_a0.03_over_a1.0']:.2f}\\times$",
-        f"${g3_30['cells']['1.00']['T_star_tokens_geom_mean']/1e6:.3f}\\text{{M}} \\to {g3_30['cells']['0.03']['T_star_tokens_geom_mean']/1e6:.3f}\\text{{M}}$",
         f"${g3_30['cells']['0.03']['fraction_of_alpha1_gain']*100:.1f}\\%$",
-    ])
-    must_seq(sec_d1, "Exp 28 seed-0 previews & A1/A3a support impossibility disclosure", [
-        f"$\\text{{E}}-\\text{{H}} = {D28['gates_recomputed']['A1_easy_not_subsumed']['frozen_estimate_pts']:.2f}",
-        f"{imp30['A3a_seed0_step40_minus_step610_pts']:.2f}/{imp30['A3a_seed0_step160_minus_step610_pts']:.2f}$ pp, already precluding \\textsc{{supported}} on all-seed-positive gates A1 and A3a",
-        f"$\\text{{H}}-\\text{{E}} = +{D28['gates_recomputed']['A2_hard_end_needs_hard_data']['frozen_estimate_pts']:.2f}",
         f"$\\text{{H}}-\\text{{web}} = +{D28['descriptive']['H_minus_N_gsm8k']['estimate_pts']:.2f}",
-        f"$\\text{{H}}-\\text{{Hrep}} = +{D28['gates_recomputed']['A3b_repeated_hard_slice_forgets']['frozen_estimate_pts']:.2f}",
     ])
     must_in(
         sec_d1,
-        "Exp 30 main-tier gates strictly NOT_ESTABLISHED",
-        f"Because {S30['n_pending_registry']}/{S30['n_total_registry']} main-tier runs remain queued, all frozen real-LLM main-tier gates (A1--A3b, B1--B2, C1--C2) remain \\textsc{{not\\_established}}.",
+        "Exp 30 main-tier plan-level gates strictly NOT_ESTABLISHED",
+        f"Because {S30['n_pending_registry']}/{S30['n_total_registry']} main-tier runs remain queued, all official plan-level gates (A1--A3b, B1--B2, C1--C2) remain \\textsc{{not\\_established}}.",
     )
 
-    # 4. Track D part 2: Exp 38 & Exp 39
+    # 4. Track D part 2: Exp 38, Exp 39, AND Exp 41 (MMLU)
     e38_t = S38["exploratory_test_nll_150"]
     e38_v = S38["exploratory_val_nll_072"]
     must_seq(sec_d2, "Exp 38 63/63 censoring, offset, masked share elasticity, and adverse val/text cuts", [
-        "\\textsc{not\\_established} ($63/63$ right-censored)",
-        f"$+{S38['base_nll']['test_minus_val_offset']:.3f}$ nats",
-        f"$e_B={e38_t['point']['e_B_alpha1']:.3f}$",
-        f"masked $e_\\alpha(B{{=}}64)={e38_t['point']['e_alpha_masked_B64']:.3f}\\,[{e38_t['ci95']['e_alpha_masked_B64'][0]:.3f}, {e38_t['ci95']['e_alpha_masked_B64'][1]:.3f}]$",
+        "\\textsc{not\\_established} ($63/63$ right-censored",
+        f"$+{S38['base_nll']['test_minus_val_offset']:.3f}$-nat",
+        f"$e_B{{=}}{e38_t['point']['e_B_alpha1']:.3f}$",
+        f"masked $e_\\alpha(B{{=}}64){{=}}{e38_t['point']['e_alpha_masked_B64']:.3f}\\,[{e38_t['ci95']['e_alpha_masked_B64'][0]:.3f}, {e38_t['ci95']['e_alpha_masked_B64'][1]:.3f}]$",
         f"${e38_t['point']['e_alpha_text_B32']:.3f}$ vs.\\ $0.985 < 1$",
         f"val ${e38_v['point']['rmse_cut_B32_masked']*100:.1f}\\%\\,[{e38_v['ci95']['rmse_cut_B32_masked'][0]*100:.1f}\\%, {e38_v['ci95']['rmse_cut_B32_masked'][1]*100:.1f}\\%]$",
         f"WikiText ${e38_t['point']['rmse_cut_B32_text']*100:.1f}\\%$ test, ${e38_v['point']['rmse_cut_B32_text']*100:.1f}\\%$ val",
@@ -272,39 +268,53 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
     g3, g3_ci = s39m["granite3b"]["primary"]["point"], s39m["granite3b"]["primary"]["ci95"]
     pw_q, pw_g = PW39["qwen3b"], PW39["granite3b"]
 
-    must_seq(sec_d2, "Exp 39 Fig 4 ref, 659/660/16,320 split, interpolation disclosure, and 1/105 & 0/105 censoring", [
-        "Exp~39 (Appendix Figure~\\ref{fig:exp39})",
-        "\\texttt{cal\\_test} (659 items, pilot-only)",
-        "\\texttt{heldout\\_test} (64 packed 256-token chunks, $16{,}320$ next-token predictions/checkpoint from 660 items",
-        "linearly interpolated in tokens before taking $\\log T^\\star$",
-        "$1/105$ censored",
-        "$0/105$ censored",
-    ])
-    must_seq(sec_d2, "Exp 39 G1 dynamic CI both 3B families", [
+    must_seq(sec_d2, "Exp 39 Fig 4 ref, 659/660/16,320 split, censoring, G1/G2/G4/2D-PL, and G3/G5 NE", [
+        "\\texttt{cal\\_test} 659 items",
+        "\\texttt{heldout\\_test} 64 chunks, $16{,}320$ preds from 660 items",
+        "Exp~39 (Appendix Figure~\\ref{fig:exp39}",
+        "$1/105$ cens.",
+        "$0/105$ cens.",
         "\\textbf{G1}",
         f"{q3['e_B_tobit']:.3f}\\,[{q3_ci['e_B_tobit'][0]:.3f}, {q3_ci['e_B_tobit'][1]:.3f}]$ and ${g3['e_B_tobit']:.3f}\\,[{g3_ci['e_B_tobit'][0]:.3f}, {g3_ci['e_B_tobit'][1]:.3f}]$",
-    ])
-    must_seq(sec_d2, "Exp 39 G2 dynamic CI both 3B families", [
         "\\textbf{G2}",
         f"{q3['e_alpha_masked_B128_tobit']:.3f}\\,[{q3_ci['e_alpha_masked_B128_tobit'][0]:.3f}, {q3_ci['e_alpha_masked_B128_tobit'][1]:.3f}]$ and ${g3['e_alpha_masked_B128_tobit']:.3f}\\,[{g3_ci['e_alpha_masked_B128_tobit'][0]:.3f}, {g3_ci['e_alpha_masked_B128_tobit'][1]:.3f}]$",
-    ])
-    must_seq(sec_d2, "Exp 39 G4 dynamic CI + post-hoc batch-aware 2D power-law comparator", [
         "\\textbf{G4}",
         f"$+{q3['extrap_B128_masked_cut_vs_blind']*100:.1f}\\%\\,[+{q3_ci['extrap_B128_masked_cut_vs_blind'][0]*100:.1f}\\%, +{q3_ci['extrap_B128_masked_cut_vs_blind'][1]*100:.1f}\\%]$ and $+{g3['extrap_B128_masked_cut_vs_blind']*100:.1f}\\%\\,[+{g3_ci['extrap_B128_masked_cut_vs_blind'][0]*100:.1f}\\%, +{g3_ci['extrap_B128_masked_cut_vs_blind'][1]*100:.1f}\\%]$",
         f"$+{pw_q[0]*100:.1f}\\%\\,[+{pw_q[1][0]*100:.1f}\\%, +{pw_q[1][1]*100:.1f}\\%]$ / $+{pw_g[0]*100:.1f}\\%\\,[+{pw_g[1][0]*100:.1f}\\%, +{pw_g[1][1]*100:.1f}\\%]$ post-hoc vs.\\ an unrestricted batch-aware 2D power law",
-    ])
-    must_seq(sec_d2, "Exp 39 G3 & G5 dynamic CIs and strict NOT_ESTABLISHED verdict", [
-        "Meanwhile, \\textbf{G3}",
-        f"{fmt_s3(q3['delta_B_masked_tobit'])}\\,[{fmt_s3(q3_ci['delta_B_masked_tobit'][0])}, {fmt_s3(q3_ci['delta_B_masked_tobit'][1])}]$ and ${fmt_s3(g3['delta_B_masked_tobit'])}\\,[{fmt_s3(g3_ci['delta_B_masked_tobit'][0])}, {fmt_s3(g3_ci['delta_B_masked_tobit'][1])}]$",
+        "\\textbf{G3}",
+        f"${fmt_s3(q3['delta_B_masked_tobit'])} / {fmt_s3(g3['delta_B_masked_tobit'])}$",
         "\\textbf{G5}",
-        f"${fmt_s3(q3['diff_text_minus_masked_tobit'])}\\,[{fmt_s3(q3_ci['diff_text_minus_masked_tobit'][0])}, {fmt_s3(q3_ci['diff_text_minus_masked_tobit'][1])}]$ and ${fmt_s3(g3['diff_text_minus_masked_tobit'])}\\,[{fmt_s3(g3_ci['diff_text_minus_masked_tobit'][0])}, {fmt_s3(g3_ci['diff_text_minus_masked_tobit'][1])}] < 0.05$) remain \\textsc{{not\\_established}}.",
+        f"${fmt_s3(q3['diff_text_minus_masked_tobit'])} / {fmt_s3(g3['diff_text_minus_masked_tobit'])} < 0.05$) stay \\textsc{{NE}}.",
+    ])
+
+    s41m = S41["models"]
+    q41, q41_ci = s41m["qwen3_06b"]["primary"]["point"], s41m["qwen3_06b"]["primary"]["ci95"]
+    sm41, sm41_ci = s41m["smollm2_360m"]["primary"]["point"], s41m["smollm2_360m"]["primary"]["ci95"]
+    must_seq(sec_d2, "Exp 41 MMLU PREREG, 0/105 cens., G1/G2/G4a/G5/G3, and G4b vs 2D power law NE", [
+        "Exp~41 (210 pre-registered runs, \\texttt{PREREG.md}, exact log-linear crossing",
+        "$0/105$ and $0/105$ cens.",
+        "128 packed MMLU \\texttt{test} chunks ($32{,}640$ preds from $14{,}015$ deduped items",
+        "\\textbf{G1}",
+        f"(${q41['e_B_tobit']:.3f}\\,[{q41_ci['e_B_tobit'][0]:.3f}, {q41_ci['e_B_tobit'][1]:.3f}]$ and ${sm41['e_B_tobit']:.3f}\\,[{sm41_ci['e_B_tobit'][0]:.3f}, {sm41_ci['e_B_tobit'][1]:.3f}]$)",
+        "\\textbf{G2}",
+        f"(${q41['e_alpha_masked_B128_tobit']:.3f}\\,[{q41_ci['e_alpha_masked_B128_tobit'][0]:.3f}, {q41_ci['e_alpha_masked_B128_tobit'][1]:.3f}]$ and ${sm41['e_alpha_masked_B128_tobit']:.3f}\\,[{sm41_ci['e_alpha_masked_B128_tobit'][0]:.3f}, {sm41_ci['e_alpha_masked_B128_tobit'][1]:.3f}]$)",
+        "\\textbf{G4a}",
+        f"($+{q41['extrap_B128_masked_cut_vs_blind']*100:.1f}\\%\\,[+{q41_ci['extrap_B128_masked_cut_vs_blind'][0]*100:.1f}\\%, +{q41_ci['extrap_B128_masked_cut_vs_blind'][1]*100:.1f}\\%]$ and $+{sm41['extrap_B128_masked_cut_vs_blind']*100:.1f}\\%\\,[+{sm41_ci['extrap_B128_masked_cut_vs_blind'][0]*100:.1f}\\%, +{sm41_ci['extrap_B128_masked_cut_vs_blind'][1]*100:.1f}\\%]$)",
+        "\\textbf{G5}",
+        f"($+{q41['diff_text_minus_masked_tobit']:.3f}\\,[+{q41_ci['diff_text_minus_masked_tobit'][0]:.3f}, +{q41_ci['diff_text_minus_masked_tobit'][1]:.3f}]$ and $+{sm41['diff_text_minus_masked_tobit']:.3f}\\,[+{sm41_ci['diff_text_minus_masked_tobit'][0]:.3f}, +{sm41_ci['diff_text_minus_masked_tobit'][1]:.3f}]$",
+        "\\textbf{G3}",
+        f"($+{q41['delta_B_masked_tobit']:.3f}\\,[+{q41_ci['delta_B_masked_tobit'][0]:.3f}, +{q41_ci['delta_B_masked_tobit'][1]:.3f}]$",
+        f"${fmt_s3(sm41['delta_B_masked_tobit'])}\\,[{fmt_s3(sm41_ci['delta_B_masked_tobit'][0])}, {fmt_s3(sm41_ci['delta_B_masked_tobit'][1])}]$ \\textsc{{NE}}",
+        "\\textbf{G4b} vs.\\ the 3-parameter batch-aware 2D power law is \\textsc{not\\_established}",
+        f"$+{q41['extrap_B128_masked_cut_vs_2d_powerlaw']*100:.1f}\\%\\,[{q41_ci['extrap_B128_masked_cut_vs_2d_powerlaw'][0]*100:.1f}\\%, +{q41_ci['extrap_B128_masked_cut_vs_2d_powerlaw'][1]*100:.1f}\\%]$",
+        f"${sm41['extrap_B128_masked_cut_vs_2d_powerlaw']*100:.1f}\\%\\,[{sm41_ci['extrap_B128_masked_cut_vs_2d_powerlaw'][0]*100:.1f}\\%, {sm41_ci['extrap_B128_masked_cut_vs_2d_powerlaw'][1]*100:.1f}\\%]$",
     ])
 
     # 5. Mandatory statements & Appendix Table 3 row-by-row checks
     must_in(tex, "Mandatory Impact Statement", "\\section*{Impact Statement}")
     must_in(tex, "Mandatory AI Disclosure Statement", "\\section*{AI Disclosure Statement}")
     app_lines = {ln.split("&", 1)[0].strip(): ln.strip() for ln in sec_app.splitlines() if "&" in ln}
-    checked += 5
+    checked += 7
     if "Rev./repair Supp.; 03 law \\& 04 probe NE" not in app_lines.get("Studies 03--04", ""):
         fails.append("BAD Table 3 Studies 03--04 row")
     if "Jackknife $t(7)$ / 20k perm." not in app_lines.get("Exp 31", ""):
@@ -316,6 +326,9 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
         fails.append("BAD Table 3 Exp 39 G1 values")
     if not r39.endswith("& G1/2/4 Supp.; G3/5 NE \\\\"):
         fails.append(f"BAD Table 3 Exp 39 status: {r39!r}")
+    r41 = app_lines.get("Exp 41", "")
+    if f"G1 ${q41['e_B_tobit']:.3f}/{sm41['e_B_tobit']:.3f}$" not in r41 or "G4b vs.\\ 2D-PL $+19.8\\%/-149.6\\%$" not in r41 or not r41.endswith("& Q3 5/6, Sm 4/6 Supp.; G4b NE \\\\"):
+        fails.append(f"BAD Table 3 Exp 41 row: {r41!r}")
     r30 = app_lines.get("Exps 28, 30", "")
     want_r30_frag = f"{S30['n_done_registry']}/{S30['n_total_registry']} DONE"
     want_r30_ea = f"e_\\alpha{{=}}{g3_30['e_alpha_L1_ols_pooled']:.3f}$; {S30['n_pending_registry']}/{S30['n_total_registry']} queued"
@@ -339,7 +352,7 @@ def verify_pdf_pages_and_fonts(pdf_text: str, fonts_out: str) -> tuple[int, list
         checked += 1
         if re.search(rf"\b{re.escape(bad)}\b", non_ref_txt, re.IGNORECASE):
             fails.append(f"ANONYMITY_LEAK outside References: {bad!r}")
-    for stale in ["43/49", "36/49", "13/49", "10/16", "8/37"]:
+    for stale in ["43/49", "36/49", "13/49", "18/49", "31/49", "10/16", "12/16", "8/37", "11/37"]:
         checked += 1
         if stale in pdf_text:
             fails.append(f"STALE_EXP30_COUNT in compiled PDF: {stale!r}")
@@ -382,11 +395,13 @@ def run_negative_self_tests(tex: str, pdf_text: str, fonts_out: str) -> int:
         ("LR interaction +2.81 -> +99.81", "LR interaction $+2.81", "LR interaction $+99.81"),
         ("L1 censoring 0/9 -> 8/9", "$0/9$ censored", "$8/9$ censored"),
         ("M-E reversed to E-M", "\\text{M}-\\text{E} = +0.76", "\\text{E}-\\text{M} = +0.76"),
-        ("Cal sample size 659 -> 777", "(659 items, pilot-only)", "(777 items, pilot-only)"),
-        ("Exp 38 censoring 63/63 -> 0/63", "($63/63$ right-censored)", "($0/63$ right-censored)"),
+        ("Cal sample size 659 -> 777", "\\texttt{cal\\_test} 659 items", "\\texttt{cal\\_test} 777 items"),
+        ("Exp 38 censoring 63/63 -> 0/63", "($63/63$ right-censored", "($0/63$ right-censored"),
         ("Table 3 Exp 39 G3/5 NE -> Supp.", "& G1/2/4 Supp.; G3/5 NE \\\\", "& G1--G5 Supp. \\\\"),
-        ("Table 3 Exp 30 18/49 -> 49/49", "18/49 DONE", "49/49 DONE"),
-        ("Table 3 Exp 30 e_alpha 0.271 -> 0.971", "e_\\alpha{=}0.271$; 31/49 queued", "e_\\alpha{=}0.971$; 31/49 queued"),
+        ("Table 3 Exp 41 G4b NE -> Supp.", "& Q3 5/6, Sm 4/6 Supp.; G4b NE \\\\", "& Q3 6/6, Sm 6/6 Supp. \\\\"),
+        ("Exp 41 SmolLM2 G4b -149.6% -> +49.6%", "$-149.6\\%\\,[-502.2\\%, -18.6\\%]$", "$+49.6\\%\\,[-502.2\\%, -18.6\\%]$"),
+        ("Table 3 Exp 30 21/49 -> 49/49", "21/49 DONE", "49/49 DONE"),
+        ("Table 3 Exp 30 e_alpha 0.271 -> 0.971", "e_\\alpha{=}0.271$; 28/49 queued", "e_\\alpha{=}0.971$; 28/49 queued"),
         ("Table 3 Exp 30 Main tier NE -> Supp.", "& Main tier NE \\\\", "& Main tier Supp. \\\\"),
     ]
     for label, orig, bad in tex_mutations:

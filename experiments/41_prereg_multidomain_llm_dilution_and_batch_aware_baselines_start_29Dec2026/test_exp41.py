@@ -50,6 +50,9 @@ def test_verify41_standalone_and_negative_mutations():
     for mut in [
         lambda d: d["models"]["qwen3_06b"]["primary"]["point"].__setitem__("e_B_tobit", 0.999),
         lambda d: d["models"]["smollm2_360m"]["primary"]["point"].__setitem__("extrap_B128_masked_cut_vs_2d_powerlaw", 0.999),
+        lambda d: d["models"]["qwen3_06b"]["primary"]["ci95"].__setitem__("e_B_tobit", [-99.0, 99.0]),
+        lambda d: d["models"]["smollm2_360m"]["gates"].__setitem__("G4b_extrap_B128_vs_2d_powerlaw", "SUPPORTED"),
+        lambda d: d["models"]["qwen3_06b"]["primary"]["holm_p_boot"].__setitem__("G1_step_floor_eB", 1.0),
         lambda d: d["models"]["qwen3_06b"]["primary"]["holm_p_boot"].__setitem__("G1_step_floor_eB", 0.0),
     ]:
         bad = copy.deepcopy(s41)

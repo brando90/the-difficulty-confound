@@ -233,39 +233,38 @@ def build_fig3() -> None:
     ax.legend(loc="upper right", fontsize=8.6, frameon=True)
 
     ax = axes[1]
-    g28, desc28 = d28["gates_recomputed"], d28["descriptive"]
+    desc28 = d28["descriptive"]
     c30 = s30["completed_3seed_contrasts"]
     lr_int = g1s3["readout"]["gsm8k_interaction_lr"]
     c_labels = [
         "10M LR int. (3-seed)",
+        "40M GSM8K E - H (A1, 3s)",
+        "40M MATH L4-5 H - E (A2, 3s)",
         "40M GSM8K M - E (3-seed)",
-        "40M GSM8K E - Hrep (3-seed)",
-        "40M GSM8K E - H (s0 prev.)",
-        "40M MATH L4-5 H - E (s0)",
-        "40M GSM8K H - web (s0)",
+        "40M GSM8K H - Hrep (A3b, 3s)",
+        "40M GSM8K H - web (s0 prev.)",
     ]
     c_vals = [
         float(lr_int["mean"]),
+        c30["A1_E_minus_H_gsm8k"]["estimate_pts"],
+        c30["A2_H_minus_E_math500_L45"]["estimate_pts"],
         c30["M_minus_E_gsm8k"]["estimate_pts"],
-        c30["E_minus_Hrep_gsm8k"]["estimate_pts"],
-        g28["A1_easy_not_subsumed"]["frozen_estimate_pts"],
-        g28["A2_hard_end_needs_hard_data"]["frozen_estimate_pts"],
+        c30["A3b_H_minus_Hrep_gsm8k"]["estimate_pts"],
         desc28["H_minus_N_gsm8k"]["estimate_pts"],
     ]
     c_cis = [
         list(lr_int["ci95_items"]),
+        c30["A1_E_minus_H_gsm8k"]["item_boot_ci95"],
+        c30["A2_H_minus_E_math500_L45"]["item_boot_ci95"],
         c30["M_minus_E_gsm8k"]["item_boot_ci95"],
-        c30["E_minus_Hrep_gsm8k"]["item_boot_ci95"],
-        g28["A1_easy_not_subsumed"]["frozen_ci95"],
-        g28["A2_hard_end_needs_hard_data"]["frozen_ci95"],
+        c30["A3b_H_minus_Hrep_gsm8k"]["item_boot_ci95"],
         desc28["H_minus_N_gsm8k"]["ci95"],
     ]
     y_pos = np.arange(len(c_labels))
-    c_cols = ["#7570b3", "#009E73", "#0072B2", "#969696", "#969696", "#d95f02"]
+    c_cols = ["#7570b3", "#b2182b", "#d95f02", "#009E73", "#0072B2", "#969696"]
     bars = ax.barh(y_pos, c_vals, color=c_cols, height=0.58, edgecolor="#333333", lw=0.6)
-    for b_idx in (3, 4, 5):
-        bars[b_idx].set_hatch("//")
-        bars[b_idx].set_alpha(0.78)
+    bars[5].set_hatch("//")
+    bars[5].set_alpha(0.78)
     ax.errorbar(
         c_vals, y_pos,
         xerr=[[v - ci[0] for v, ci in zip(c_vals, c_cis)], [ci[1] - v for v, ci in zip(c_vals, c_cis)]],
@@ -279,7 +278,7 @@ def build_fig3() -> None:
     ax.invert_yaxis()
     ax.set_xlim(-6.5, 31.0)
     ax.set_xlabel(r"Accuracy contrast (pp; 95\% paired item-boot CI)", fontsize=9.6)
-    ax.set_title(f"(B) Qwen2.5-0.5B ({s30['n_done_registry']}/{s30['n_total_registry']} Done, {s30['n_pending_registry']}/{s30['n_total_registry']} Queued; NE)", fontsize=10.2)
+    ax.set_title(f"(B) Qwen2.5-0.5B ({s30['n_done_registry']}/{s30['n_total_registry']} Done, {s30['n_pending_registry']}/{s30['n_total_registry']} Queued; Plan Gates NE)", fontsize=9.8)
     ax.tick_params(axis="x", labelsize=8.8)
     ax.grid(True, axis="x", alpha=0.45)
 
@@ -290,13 +289,18 @@ def build_fig3() -> None:
 
 def build_fig4() -> None:
     s39 = json.loads((ROOT / "experiments/39_multiscale_multifamily_pretrained_llm_dilution_start_27Dec2026/summary39.json").read_text())
-    labels_map = {"qwen3b": "Qwen2.5-3B (3.09B)", "granite3b": "IBM Granite-3B-Code (3.3B)"}
+    s41 = json.loads((ROOT / "experiments/41_prereg_multidomain_llm_dilution_and_batch_aware_baselines_start_29Dec2026/summary41.json").read_text())
+    panels = [
+        (s39["models"]["qwen3b"], "Exp 39 GSM8K: Qwen2.5-3B (3.09B)", "5"),
+        (s39["models"]["granite3b"], "Exp 39 GSM8K: Granite-3B-Code (3.3B)", "5"),
+        (s41["models"]["qwen3_06b"], "Exp 41 MMLU: Qwen3-0.6B-Base (596M)", "6"),
+        (s41["models"]["smollm2_360m"], "Exp 41 MMLU: SmolLM2-360M (362M)", "6"),
+    ]
     bs = [8, 32, 128]
-    fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.2))
+    fig, axes = plt.subplots(2, 2, figsize=(11.8, 7.2))
     x = np.arange(len(bs))
     w = 0.34
-    for ax, tag in zip(axes, ["qwen3b", "granite3b"]):
-        m = s39["models"][tag]
+    for ax, (m, lbl_title, n_tot) in zip(axes.flat, panels):
         res = m["primary"]
         p, ci = res["point"], res["ci95"]
         for off, arm, lbl, col in [
@@ -310,16 +314,16 @@ def build_fig4() -> None:
         ax.axhline(1.0, ls="--", color="black", lw=1.1, label=r"Pure token ($e_\alpha = 1$)")
         ax.set_xticks(x)
         ax.set_xticklabels([f"$B = {B}$" for B in bs], fontsize=9.2)
-        ax.set_ylabel(r"Share elasticity $e_\alpha$ (Tobit MLE, 5 seeds)", fontsize=9.6)
+        ax.set_ylabel(r"Share elasticity $e_\alpha$ (Tobit MLE, 5 seeds)", fontsize=9.2)
         n_supp = sum(1 for v in m["gates"].values() if v == "SUPPORTED")
         n_ne = len(m["gates"]) - n_supp
         ax.set_title(
-            rf"{labels_map[tag]} ($e_B={p['e_B_tobit']:.2f}$, $B{{=}}128$ cut {p['extrap_B128_masked_cut_vs_blind']*100:+.1f}\%; {n_supp}/5 Supp., {n_ne}/5 NE)",
-            fontsize=9.8,
+            rf"{lbl_title} ($e_B={p['e_B_tobit']:.2f}$, blind cut {p['extrap_B128_masked_cut_vs_blind']*100:+.1f}\%; {n_supp}/{n_tot} Supp., {n_ne}/{n_tot} NE)",
+            fontsize=9.1,
         )
-        ax.tick_params(axis="y", labelsize=8.8)
+        ax.tick_params(axis="y", labelsize=8.6)
         ax.grid(True, axis="y", alpha=0.35)
-        ax.legend(fontsize=8.6, loc="upper right", frameon=True)
+        ax.legend(fontsize=8.2, loc="upper right", frameon=True)
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig4_exp39_multiscale_multifamily_dilution.pdf")
     plt.close(fig)

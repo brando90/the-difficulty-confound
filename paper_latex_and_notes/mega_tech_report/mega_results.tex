@@ -12,7 +12,8 @@
 8 & 12-26-2026 & 38 & 63/63 Qwen2.5-0.5B runs verified; frozen test<=0.70 gates NE (63/63 cens, +0.652-nat test-val offset); exploratory test<=1.50 isolates masked step floor (eB=0.831, eAlpha 0.268->0.532) vs WikiText active interference (eAlpha>1). \\
 9 & 12-27-2026 & 39 & Both Qwen2.5-3B and Granite-3B-Code pass G1 (eB 0.636/0.619), G2 (masked eAlpha 0.079/0.136 at B=128), and G4 (+86.4/+80.5 pct extrap cut); G3/G5 NE. \\
 10 & 12-27-2026 & 40 & Dominant predictive coordinate flips by stage: Pre-train alignment+diversity (+50.2 pct), Post-train D0 (+22.8 pct) and step-floor B (+86.4/80.5 pct), RLVR headroom (+48.6 pct). \\
-11 & 12-28-2026 & 30 & 18/49 Sherlock H100 Qwen2.5-0.5B 40M-token runs verified (3-seed E 42.99 pct, M 43.75 pct, Hrep 31.72 pct with 11.60 pp decline, math-only E poetry +0.0270 bpb loss, g3 L1 eAlpha=0.271); 31/49 queued, gates NE. \\
+11 & 12-29-2026 & 30 & 21/49 Sherlock H100 Qwen2.5-0.5B 40M-token runs verified: full 3-seed A1 FALSIFIED (-1.42 pp), A2 UNRESOLVED (+3.18 pp), A3b SUPPORTED (+12.69 pp H-Hrep), C1 SUPPORTED (MK=2.583), L1 eAlpha=0.271; 28/49 queued. \\
+12 & 12-29-2026 & 41 & Pre-registered MMLU replication (210 runs, PREREG.md eb8a48ed, Holm-Bonferroni m=6, 0 pct cens): G1/G2/G4a/G5 Supp. on BOTH Qwen3-0.6B and SmolLM2-360M (eB=0.670/0.719, masked B=128 0.272/0.245, vs blind +81.1/+80.1 pct, text-masked +0.577/+0.523, pHolm=0.0003), G3 Supp. on Qwen3 (+0.227), G4b vs 2D power law NE (+19.8 pct / -149.6 pct). \\
 \bottomrule
 \end{longtable}
 
@@ -67,6 +68,11 @@
 \input{results/40_unified_pretrain_posttrain_rl_scaling_law_exploration}
 
 \clearpage
-\section{Experiment 30 (Interim 18/49 Harvest) --- Real-LLM Main Tier (g1 Hard-to-Easy, g2 Cross-Domain Math-to-Poetry, g3 Elasticity on Qwen2.5-0.5B)}
-\ResultMeta{11}{30}{12-28-2026}{30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026}
+\section{Experiment 30 (Interim 21/49 Harvest) --- Real-LLM Main Tier (g1 Hard-to-Easy, g2 Cross-Domain Math-to-Poetry, g3 Elasticity on Qwen2.5-0.5B)}
+\ResultMeta{11}{30}{12-29-2026}{30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026}
 \input{results/30_gpu_g1_g2_g3_real_llm_main}
+
+\clearpage
+\section{Experiment 41 --- Pre-Registered Cross-Domain (MMLU) Multi-Family Pretrained-LLM Dilution and Batch-Aware Baselines (Qwen3-0.6B-Base and SmolLM2-360M)}
+\ResultMeta{12}{41}{12-29-2026}{41_prereg_multidomain_llm_dilution_and_batch_aware_baselines_start_29Dec2026}
+\input{results/41_prereg_multidomain_llm_dilution}
