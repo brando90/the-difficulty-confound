@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/the-difficulty-confound/blob/main/experiments/gpu/README.md>
 
-Status: three pre-registered plans, written 10-18-2026. The `g1` pilot and 3-seed re-grade are complete; the `g1` main-tier seed-0 first look ran on 11-30-2026 and was analyzed in Experiment 28 as a no-gate preview. `g1` seeds 1–2 and the `g2`/`g3` main tiers remain unrun. Tests done and gaps: Section "Checks and gaps".
+Status: three pre-registered plans, written 10-18-2026. The `g1` pilot and 3-seed re-grade are complete; the `g1` main-tier seed-0 first look ran on 11-30-2026 (Experiment 28), and the full 49-run main tier is active on Stanford Sherlock in [Experiment 30](../30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/results.md) (`18/49 DONE`, `0` failures, `31/49` queued in `57067274`/`57067278` as of 12-28-2026). Tests done and gaps: Section "Checks and gaps".
 
 - **g1 hard-to-easy:** does training only on Putnam-style olympiad maths also cover GSM8K, or does each end need its own data? Easy-only, hard-only, mixed, web and repeated-hard arms at matched tokens. Pilot ~1.6 A100-hours, main ~10.4.
 - **g2 cross-domain:** does hard maths buy any poetry? Adds a poetry-only arm and measures how much of its gain on unseen poems hard maths transfers (predicted ≤ 10%, and no more than easy maths). Pilot ~0.4, main ~8.4.
@@ -147,10 +147,10 @@ Licences: Qwen2.5 models Apache-2.0; NuminaMath-CoT Apache-2.0; FineWeb-Edu ODC-
 - **Planted-effect test** (`common/smoke_test.sh` stage 3): fake runs with known answers; all three analyses recover them and `verify.py` prints `VERIFY PASS` for g1, g2 and g3.
 - **CPU smoke test** (tiny random Qwen2 model, toy data): data prep, training and every evaluation passed for one-, two- and three-pool mixtures.
 - **Not yet smoke-tested on CPU as a complete four-case suite:** the base-model evaluation, the poetry pool, the web-only arm and the repeated-hard pool. Actual GPU coverage and remaining gaps are logged in `CKPT.md`; `common/smoke_test.sh` stage 2 runs them on any free CPU.
-- **GPU work has run:** the `g1` pilot (10-19-2026), `g1` seeds3 and re-grade (10-20 to 10-22-2026), and `g1` main-tier seed 0 (11-30-2026, analyzed 12-02-2026). Costs are estimates at 35% utilisation; `g1` seeds 1–2 and the `g2`/`g3` main tiers remain unrun.
+- **GPU work has run:** the `g1` pilot (10-19-2026), `g1` seeds3 and re-grade (10-20 to 10-22-2026), `g1` main-tier seed 0 (11-30-2026, analyzed 12-02-2026 in Experiment 28), and `18/49` main-tier runs across `g1`/`g2`/`g3` (harvested and verified 12-28-2026 in [Experiment 30](../30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/results.md); `31/49` remaining in Sherlock `57067274`/`57067278`).
 
 ## Relation to the CPU experiments
 
 The synthetic counterparts run on CPU: Exp 13-small measured the within-family elasticity ratio (E = 0.80), and Exp 17 has hard-to-easy and disjoint-support arms on HMM concepts. g1 and g2 are the real-model versions of those arms, and g3 is the real-model version of Exp 13's ratio. Where a synthetic and a GPU result disagree, the report says so; neither overrides the other.
 
-**TLDR-end:** [tdc: GPU plans] Three pre-registered GPU plans on Qwen2.5-0.5B/1.5B share one run registry, launchers, analysis scripts and independent verification. The `g1` pilot, 3-seed re-grade and main-tier seed-0 no-gate preview are complete; `g1` seeds 1–2 and the `g2`/`g3` main tiers remain unrun. SNAP commands use an explicit `/lfs` `BASE` because `/dfs/scratch0` was full.
+**TLDR-end:** [tdc: GPU plans] Three pre-registered GPU plans on Qwen2.5-0.5B/1.5B share one run registry, launchers, analysis scripts and independent verification. The `g1` pilot, 3-seed re-grade, seed-0 preview, and `18/49` main-tier runs ([Experiment 30](../30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/results.md)) are complete and verified; `31/49` main-tier runs remain queued on Sherlock (`57067274`/`57067278`). SNAP commands use an explicit `/lfs` `BASE` because `/dfs/scratch0` was full.

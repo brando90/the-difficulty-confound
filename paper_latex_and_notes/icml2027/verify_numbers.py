@@ -1,162 +1,427 @@
 #!/usr/bin/env python3
-"""Programmatic verification for paper_latex_and_notes/icml2027/00_main.tex & 00_main_icml2027.pdf.
+"""Receipt-backed programmatic verifier (with adversarial negative-mutation self-tests)
+for paper_latex_and_notes/icml2027/00_main.tex & 00_main_icml2027.pdf.
+
 Checks:
-  1. Dynamic receipt-backed verification of reported numbers across Tracks A, B, D, Exp 31, Exp 34, Exp 35, and Exp 36.
-  2. Double-blind anonymity: zero self-identifying strings in PDF text before References.
-  3. Strict ICML 8-page main body (References start on page <= 9).
+  1. Section- and row-anchored dynamic verification of reported numbers, sample sizes,
+     subtraction orders, CIs, and gate verdicts across Tracks A, B, D (10M g1s3 re-grade,
+     Exp 28, Exp 30 18/49 interim, Exp 31, Exp 35, Exp 36, Exp 37, Exp 38, Exp 39 + post-hoc
+     batch-aware 2D power-law comparator) and Appendix Table 3 (tab:app_ledger).
+  2. Built-in 10-case negative-mutation self-test proving that corrupting any tested claim,
+     censoring count, subtraction order, or Table 3 status fails verification.
+  3. Double-blind anonymity (zero self-identifying or cluster strings outside References),
+     strict ICML 8-page main-body cutoff (Sections 1-7, Impact Statement, and the ENTIRE
+     AI Disclosure Statement finish on Page <= 8; Page 9 begins directly with References),
+     100% embedded Type-1 fonts (zero Type-3 AND zero CID TrueType), and zero stale run counts.
 """
+from __future__ import annotations
+
+import csv
+import importlib.util
 import json
+import math
 import pathlib
 import re
 import subprocess
 import sys
 
+import numpy as np
+
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-TEX = (HERE / "00_main.tex").read_text()
-PDF = HERE / "00_main_icml2027.pdf"
-
-fails = []
-checked = 0
+TEX_PATH = HERE / "00_main.tex"
+PDF_PATH = HERE / "00_main_icml2027.pdf"
 
 
-def must_contain(label: str, needle: str):
-    global checked
-    checked += 1
-    if needle not in TEX:
-        fails.append(f"MISSING {label}: expected {needle!r} in 00_main.tex")
+def fmt_s3(x: float) -> str:
+    return f"+{x:.3f}" if x >= 0 else f"{x:.3f}"
 
 
-# 1. Track A receipts (Studies 03, 05, 06, 09, 11)
-rc32 = json.load(open(ROOT / "experiments/32_main_hypothesis_pooled_verdict_start_13Dec2026/results/recompute32.json"))
-must_contain("Study 03 e_low", f"{rc32['studies']['03']['stats']['e_low']['estimate']*100:.2f}")
-must_contain("Study 03 e_high", f"{rc32['studies']['03']['stats']['e_high']['estimate']*100:.2f}")
-must_contain("Study 06 pure_low", f"{rc32['studies']['06']['stats']['pure_single_vs_double_low']['estimate']*100:.2f}")
-must_contain("Study 06 pure_high", f"{rc32['studies']['06']['stats']['pure_double_vs_single_high']['estimate']*100:.2f}")
+def _compute_exp39_batch_aware_powerlaw() -> dict[str, tuple[float, list[float]]]:
+    p39 = ROOT / "experiments/39_multiscale_multifamily_pretrained_llm_dilution_start_27Dec2026"
+    spec = importlib.util.spec_from_file_location("a39", p39 / "analyze39.py")
+    a39 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(a39)
+    out = {}
+    for tag, cfg in a39.MODELS.items():
+        recs = []
+        for f in sorted((p39 / "raw").glob("*.csv")):
+            rows = list(csv.DictReader(f.open()))
+            r0 = rows[0]
+            if int(r0["seed"]) not in cfg["seeds"]:
+                continue
+            lnT, cens = a39.first_crossing(rows, cfg["eps_star"])
+            recs.append({
+                "seed": int(r0["seed"]),
+                "B": int(r0["B"]),
+                "arm": r0["arm"],
+                "alpha": float(r0["alpha"]),
+                "lnT": lnT,
+                "cens": cens,
+            })
 
-s05 = json.load(open(ROOT / "experiments/archive/05_pretraining_history_and_retention/expt_v1/results/prediction_summary.json"))
-s05_row = next(c for c in s05["comparisons"] if c["axis"] == "joint" and c["baseline"] == "stable_base" and c["extended"] == "stable_difficulty")
-must_contain("Study 05 probe RMSE cut", f"{s05_row['relative_rmse_reduction']*100:.2f}\\%")
+        def eval_cut(rs):
+            tr = [r for r in rs if r["B"] in (8, 32) and r["arm"] in ("none", "masked")]
+            tr_u = [r for r in tr if r["cens"] == 0]
+            te = [r for r in rs if r["B"] == 128 and r["arm"] in ("none", "masked") and r["cens"] == 0]
+            s0L, T1 = a39.fit_step_law(tr)
+            y_te = np.array([r["lnT"] for r in te])
+            rmse_step = float(np.sqrt(np.mean((y_te - np.array([math.log(s0L * r["B"] + T1 / r["alpha"]) for r in te])) ** 2)))
+            X = np.column_stack([np.ones(len(tr_u)), [math.log(r["B"]) for r in tr_u], [-math.log(r["alpha"]) for r in tr_u]])
+            beta, *_ = np.linalg.lstsq(X, np.array([r["lnT"] for r in tr_u]), rcond=None)
+            Xte = np.column_stack([np.ones(len(te)), [math.log(r["B"]) for r in te], [-math.log(r["alpha"]) for r in te]])
+            rmse_pw = float(np.sqrt(np.mean((y_te - Xte @ beta) ** 2)))
+            return (rmse_pw - rmse_step) / rmse_pw
 
-s09 = json.load(open(ROOT / "experiments/archive/09_headroom_bounded_rlvr_utility_law/expt_v1/results/gates.json"))
-must_contain("Study 09 headroom repair", f"{s09['gates']['gate1_structural_repair']['relative_rmse_reduction']['estimate']*100:.2f}\\%")
-
-s11 = json.load(open(ROOT / "experiments/archive/11_transformer_calibrated_pretraining_horizon/expt_v1/results/intervention_summary.json"))
-must_contain("Study 11 pure_low", f"{s11['statistics']['pure_low']['estimate']*100:.2f}")
-must_contain("Study 11 pure_high", f"{s11['statistics']['pure_high']['estimate']*100:.2f}")
-
-# 2. Exp 31 IRT receipts
-rc31 = json.load(open(ROOT / "experiments/31_irt_difficulty_invariance_across_training_histories_start_11Dec2026/independent_recompute/recompute_results.json"))
-must_contain("Exp 31 D1 CE gap", f"{rc31['D1_c3000']['G4a']['mean']:.3f}")
-must_contain("Exp 31 D2 CE gap", f"{rc31['D2_c3000']['G4a']['mean']:.3f}")
-must_contain("Exp 31 D1 same CE", f"{rc31['D1_c3000']['G4a']['mean_CE_same']:.3f}")
-must_contain("Exp 31 D1 cross CE", f"{rc31['D1_c3000']['G4a']['mean_CE_other']:.3f}")
-must_contain("Exp 31 D2 same CE", f"{rc31['D2_c3000']['G4a']['mean_CE_same']:.3f}")
-must_contain("Exp 31 D2 cross CE", f"{rc31['D2_c3000']['G4a']['mean_CE_other']:.3f}")
-
-# 3. Exp 35 receipts
-s35 = json.load(open(ROOT / "experiments/35_carry_matched_and_transformer_width_budget_trajectories_start_25Dec2026/summary35.json"))
-must_contain("Exp 35 Arm B step 300 pure_low", f"{s35['arms']['B']['pooled_by_step']['300']['pure_low'][0]:.2f}")
-must_contain("Exp 35 Arm B step 300 pure_high", f"{s35['arms']['B']['pooled_by_step']['300']['pure_high'][0]:.2f}")
-must_contain("Exp 35 Arm B w384 peak align", f"{s35['arms']['B']['peak_info']['384']['align_pp']:.2f}")
-must_contain("Exp 35 Arm A step 3000 pure_low", f"{s35['arms']['A']['pooled_by_step']['3000']['pure_low'][0]:.2f}")
-must_contain("Exp 35 Arm A step 15000 pure_low", f"{s35['arms']['A']['pooled_by_step']['15000']['pure_low'][0]:.2f}")
-
-# 4. Track B receipts (Exps 13-GPU, 22b, 26, 29, 36)
-d13_g = json.load(open(ROOT / "experiments/13_ginc_hmm_complexity_vs_alignment/expt_v1/results/gpu/gates.json"))
-must_contain("Exp 13-GPU G6 M_K(L)/M_K(S)", f"{d13_g['G6']['ratio_L_over_S']:.3f}")
-
-d22b = json.load(open(ROOT / "experiments/22b_vision_longer_more_splits/expt_v1/results_farmshare/analysis.json"))["by_arm"]["vision"]
-must_contain("Exp 22b shuffled transfer", f"{d22b['P1_shuffled_p0_transfer']['mean']:.3f}")
-must_contain("Exp 22b r2_diff", f"{d22b['P2_P3_real_p0']['r2_diff']:.3f}")
-must_contain("Exp 22b margin rho", f"{d22b['P2_P3_real_p0']['rho']:.3f}")
-
-d26 = json.load(open(ROOT / "experiments/26_batch_size_critical_batch_elasticity_start_01Dec2026/expt_v1/results/analysis.json"))
-must_contain("Exp 26 G1 e_B", f"{d26['gates']['G1']['value']:.3f}")
-must_contain("Exp 26 G2 delta_B hmm", f"{d26['gates']['G2']['value']:.3f}")
-must_contain("Exp 26 G3 RMSE cut", f"{d26['gates']['G3']['value']*100:.1f}\\%")
-must_contain("Exp 26 G4 delta_B masked", f"{d26['gates']['G4']['value']:.3f}")
-must_contain("Exp 26 G5 val-tuned LR shift", f"+{d26['gates']['G5']['value']:.3f}")
-
-d24 = json.load(open(ROOT / "experiments/24_similarity_alignment_complexity/expt_v1/results/gates.json"))
-must_contain("Exp 24 G3 RMSE worsening", f"{d24['detail']['G3']['reduction']*100:.1f}\\%")
-
-d29 = json.load(open(ROOT / "experiments/29_cosine_decay_vs_constant_alpha_elasticity_start_03Dec2026/expt_v1/results/analysis.json"))
-must_contain("Exp 29 G5 cosine RMSE cut", f"{d29['gates']['G5']['value']*100:.1f}\\%")
-must_contain("Exp 29 G3 diff B=128", f"+{d29['gates']['G3']['value']:.3f}")
-must_contain("Exp 29 G4 diff B=16", f"{d29['gates']['G4']['value']:.3f}")
-
-s36 = json.load(open(ROOT / "experiments/36_step_plus_token_dilution_theory_and_collapse_start_25Dec2026/summary36.json"))["collapse"]
-must_contain("Exp 36 held-out log-R2", f"{s36['out_of_sample_B16_B64_interior']['log_r2']:.3f}")
-must_contain("Exp 36 held-out log-RMSE", f"{s36['out_of_sample_B16_B64_interior']['log_rmse']:.3f}")
-must_contain("Exp 36 in-sample log-R2", f"{s36['in_sample_B128_interior']['log_r2']:.3f}")
-must_contain("Exp 36 all4 log-RMSE", f"{s36['out_of_sample_B16_B64_all4cells']['log_rmse']:.3f}")
-must_contain("Exp 36 all4 log-R2", f"{s36['out_of_sample_B16_B64_all4cells']['log_r2']:.3f}")
-must_contain("Exp 36 M|8 boundary log-R2", f"{s36['out_of_sample_B16_B64_M8_boundary']['log_r2']:.3f}")
-
-s37 = json.load(open(ROOT / "experiments/37_two_batch_anchor_identifiability_start_25Dec2026/summary37.json"))["exp26_splits"]["two_batch_B16_B128_to_B64"]
-must_contain("Exp 37 2-batch anchor all-4 R2", f"{s37['all4_log_r2']:.3f}")
-must_contain("Exp 37 2-batch anchor all-4 RMSE", f"{s37['all4_log_rmse']:.3f}")
-must_contain("Exp 37 2-batch anchor M|8 R2", f"+{s37['m8_log_r2']:.3f}")
-
-def must_match_regex(label: str, pattern: str):
-    global checked
-    checked += 1
-    if not re.search(pattern, TEX, re.DOTALL):
-        fails.append(f"MISSING_CONTEXT {label}: pattern {pattern!r} not found in 00_main.tex")
+        pt = eval_cut(recs)
+        seeds = cfg["seeds"]
+        rng = np.random.default_rng(cfg["rng_seed"])
+        idx = rng.integers(0, len(seeds), size=(20000, len(seeds)))
+        cache = {}
+        cuts = []
+        for ix in idx:
+            k = tuple(sorted(ix))
+            if k not in cache:
+                cache[k] = eval_cut([r for i in k for r in recs if r["seed"] == seeds[i]])
+            cuts.append(cache[k])
+        ci = [float(np.percentile(cuts, 2.5)), float(np.percentile(cuts, 97.5))]
+        out[tag] = (pt, ci)
+    return out
 
 
-s38 = json.load(open(ROOT / "experiments/38_pretrained_llm_step_plus_token_dilution_start_25Dec2026/summary38.json"))
-must_contain("Exp 38 test-val offset", f"+{s38['base_nll']['test_minus_val_offset']:.3f}")
-must_contain("Exp 38 expl test e_B", f"{s38['exploratory_test_nll_150']['point']['e_B_alpha1']:.3f}")
-must_contain("Exp 38 expl test text B32", f"{s38['exploratory_test_nll_150']['point']['e_alpha_text_B32']:.3f}")
-must_contain("Mandatory Impact Statement", "\\section*{Impact Statement}")
-must_contain("Mandatory AI Disclosure Statement", "\\section*{AI Disclosure Statement}")
+# Load receipts once at module load
+RC32 = json.load(open(ROOT / "experiments/32_main_hypothesis_pooled_verdict_start_13Dec2026/results/recompute32.json"))
+S05 = json.load(open(ROOT / "experiments/archive/05_pretraining_history_and_retention/expt_v1/results/prediction_summary.json"))
+S09 = json.load(open(ROOT / "experiments/archive/09_headroom_bounded_rlvr_utility_law/expt_v1/results/gates.json"))
+S11 = json.load(open(ROOT / "experiments/archive/11_transformer_calibrated_pretraining_horizon/expt_v1/results/intervention_summary.json"))
+RC31 = json.load(open(ROOT / "experiments/31_irt_difficulty_invariance_across_training_histories_start_11Dec2026/independent_recompute/recompute_results.json"))
+S35 = json.load(open(ROOT / "experiments/35_carry_matched_and_transformer_width_budget_trajectories_start_25Dec2026/summary35.json"))
+D13_G = json.load(open(ROOT / "experiments/13_ginc_hmm_complexity_vs_alignment/expt_v1/results/gpu/gates.json"))
+D22B = json.load(open(ROOT / "experiments/22b_vision_longer_more_splits/expt_v1/results_farmshare/analysis.json"))["by_arm"]["vision"]
+D24 = json.load(open(ROOT / "experiments/24_similarity_alignment_complexity/expt_v1/results/gates.json"))
+D26 = json.load(open(ROOT / "experiments/26_batch_size_critical_batch_elasticity_start_01Dec2026/expt_v1/results/analysis.json"))
+D28 = json.load(open(ROOT / "experiments/28_gpu_g1_main_seed0_harvest_start_02Dec2026/expt_v1/results/recompute28.json"))
+D29 = json.load(open(ROOT / "experiments/29_cosine_decay_vs_constant_alpha_elasticity_start_03Dec2026/expt_v1/results/analysis.json"))
+S30 = json.load(open(ROOT / "experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/summary30.json"))
+S36 = json.load(open(ROOT / "experiments/36_step_plus_token_dilution_theory_and_collapse_start_25Dec2026/summary36.json"))["collapse"]
+S37 = json.load(open(ROOT / "experiments/37_two_batch_anchor_identifiability_start_25Dec2026/summary37.json"))["exp26_splits"]["two_batch_B16_B128_to_B64"]
+S38 = json.load(open(ROOT / "experiments/38_pretrained_llm_step_plus_token_dilution_start_25Dec2026/summary38.json"))
+S39 = json.load(open(ROOT / "experiments/39_multiscale_multifamily_pretrained_llm_dilution_start_27Dec2026/summary39.json"))
+G1S3 = json.load(open(ROOT / "experiments/gpu/g1_hard_to_easy_putnam_style_vs_gsm8k/results_3seed/regrade/g1s3_regrade_report.json"))
+PW39 = _compute_exp39_batch_aware_powerlaw()
 
-# Exp 39 contextual regex checks (Qwen2.5-3B + Granite-3B-Code)
-s39 = json.load(open(ROOT / "experiments/39_multiscale_multifamily_pretrained_llm_dilution_start_27Dec2026/summary39.json"))["models"]
-q3 = s39["qwen3b"]["primary"]["point"]
-g3 = s39["granite3b"]["primary"]["point"]
-must_match_regex("Exp 39 G1 CI both 3B families", rf"{q3['e_B_tobit']:.3f}\\,\[0\.627, 0\.644\].*?{g3['e_B_tobit']:.3f}\\,\[0\.608, 0\.631\]")
-must_match_regex("Exp 39 G2 masked B=128 both 3B families", rf"G2.*?{q3['e_alpha_masked_B128_tobit']:.3f}\\,\[0\.052, 0\.107\].*?{g3['e_alpha_masked_B128_tobit']:.3f}\\,\[0\.090, 0\.182\]")
-must_match_regex("Exp 39 G4 extrap B=128 both 3B families", rf"G4.*?\+{q3['extrap_B128_masked_cut_vs_blind']*100:.1f}\\%\\,\[\+77\.6\\%, \+92\.3\\%\].*?\+{g3['extrap_B128_masked_cut_vs_blind']*100:.1f}\\%\\,\[\+75\.5\\%, \+86\.0\\%\]")
-must_match_regex("Exp 39 pure-token and WikiText extrap", rf"\+{q3['extrap_B128_masked_cut_vs_token']*100:.1f}\\%.*?\+{g3['extrap_B128_masked_cut_vs_token']*100:.1f}\\%.*?\+{q3['extrap_B128_text_cut_vs_blind']*100:.1f}\\%.*?\+{g3['extrap_B128_text_cut_vs_blind']*100:.1f}\\%")
-must_match_regex("Exp 39 G3 NE both 3B families", rf"G3.*?\+{q3['delta_B_masked_tobit']:.3f}.*?\+{g3['delta_B_masked_tobit']:.3f}")
-must_match_regex("Exp 39 G5 NE verdict both 3B families", rf"G5.*?\+{q3['diff_text_minus_masked_tobit']:.3f}.*?\+{g3['diff_text_minus_masked_tobit']:.3f}.*?\\textsc\{{not\\_established\}}")
-must_match_regex("Exp 39 B=32 interp exact rounding", rf"\+{q3['interp_B32_masked_cut_vs_blind']*100:.1f}\\%.*?\+{g3['interp_B32_masked_cut_vs_blind']*100:.1f}\\%")
 
-# 5. Track D receipts (Exp 28)
-d28 = json.load(open(ROOT / "experiments/28_gpu_g1_main_seed0_harvest_start_02Dec2026/expt_v1/results/recompute28.json"))
-must_contain("Exp 28 A1 GSM8K E-H", f"{d28['gates_recomputed']['A1_easy_not_subsumed']['frozen_estimate_pts']:.2f}")
-must_contain("Exp 28 A2 MATH H-E", f"+{d28['gates_recomputed']['A2_hard_end_needs_hard_data']['frozen_estimate_pts']:.2f}")
-must_contain("Exp 28 H-web GSM8K", f"+{d28['descriptive']['H_minus_N_gsm8k']['estimate_pts']:.2f}")
-must_contain("Exp 28 A3b H-Hrep", f"+{d28['gates_recomputed']['A3b_repeated_hard_slice_forgets']['frozen_estimate_pts']:.2f}")
+def verify_tex_content(tex: str) -> tuple[int, list[str]]:
+    fails: list[str] = []
+    checked = 0
 
-# 6. Check PDF anonymity & strict 8-page main body
-if PDF.exists():
-    txt = subprocess.check_output(["pdftotext", str(PDF), "-"], text=True)
-    pages = txt.split("\x0c")
+    assert "\\section{Controlled Reversals" in tex and "\\section{Complexity, Shared Structure" in tex
+    assert "\\section{Real Language Model Tests" in tex and "\\appendix" in tex
+    sec_a = tex.split("\\section{Controlled Reversals", 1)[1].split("\\section{Complexity, Shared Structure", 1)[0]
+    sec_b = tex.split("\\section{Complexity, Shared Structure", 1)[1].split("\\section{Real Language Model Tests", 1)[0]
+    sec_d = tex.split("\\section{Real Language Model Tests", 1)[1].split("\\section{Discussion and Limitations}", 1)[0]
+    sec_d1, sec_d2 = sec_d.split("\\paragraph{Pretrained LLM step-plus-token dilution", 1)
+    sec_app = tex.split("\\appendix", 1)[1]
+
+    def must_in(block: str, label: str, needle: str):
+        nonlocal checked
+        checked += 1
+        if needle not in block:
+            fails.append(f"MISSING {label}: expected {needle!r}")
+
+    def must_seq(block: str, label: str, ordered_substrings: list[str]):
+        """Verify ordered exact substrings appear sequentially within a scoped block."""
+        nonlocal checked
+        checked += 1
+        pos = 0
+        for sub in ordered_substrings:
+            idx = block.find(sub, pos)
+            if idx == -1:
+                fails.append(f"MISSING_SEQ {label}: {sub!r} not found after pos {pos}")
+                return
+            pos = idx + len(sub)
+
+    # 1. Track A section-scoped checks
+    must_in(sec_a, "Study 03 e_low", f"{RC32['studies']['03']['stats']['e_low']['estimate']*100:.2f}")
+    must_in(sec_a, "Study 03 e_high", f"{RC32['studies']['03']['stats']['e_high']['estimate']*100:.2f}")
+    must_in(sec_a, "Study 06 pure_low", f"{RC32['studies']['06']['stats']['pure_single_vs_double_low']['estimate']*100:.2f}")
+    must_in(sec_a, "Study 06 pure_high", f"{RC32['studies']['06']['stats']['pure_double_vs_single_high']['estimate']*100:.2f}")
+    s05_row = next(c for c in S05["comparisons"] if c["axis"] == "joint" and c["baseline"] == "stable_base" and c["extended"] == "stable_difficulty")
+    must_in(sec_a, "Study 05 probe RMSE cut", f"{s05_row['relative_rmse_reduction']*100:.2f}\\%")
+    must_in(sec_a, "Study 09 headroom repair", f"{S09['gates']['gate1_structural_repair']['relative_rmse_reduction']['estimate']*100:.2f}\\%")
+    must_in(sec_a, "Study 11 pure_low", f"{S11['statistics']['pure_low']['estimate']*100:.2f}")
+    must_in(sec_a, "Study 11 pure_high", f"{S11['statistics']['pure_high']['estimate']*100:.2f}")
+    must_in(sec_a, "Exp 31 D1 CE gap", f"{RC31['D1_c3000']['G4a']['mean']:.3f}")
+    must_in(sec_a, "Exp 31 D2 CE gap", f"{RC31['D2_c3000']['G4a']['mean']:.3f}")
+    must_in(sec_a, "Exp 31 D1 same CE", f"{RC31['D1_c3000']['G4a']['mean_CE_same']:.3f}")
+    must_in(sec_a, "Exp 31 D1 cross CE", f"{RC31['D1_c3000']['G4a']['mean_CE_other']:.3f}")
+    must_in(sec_a, "Exp 31 D2 same CE", f"{RC31['D2_c3000']['G4a']['mean_CE_same']:.3f}")
+    must_in(sec_a, "Exp 31 D2 cross CE", f"{RC31['D2_c3000']['G4a']['mean_CE_other']:.3f}")
+    must_in(sec_a, "Exp 35 Arm B step 300 pure_low", f"{S35['arms']['B']['pooled_by_step']['300']['pure_low'][0]:.2f}")
+    must_in(sec_a, "Exp 35 Arm B step 300 pure_high", f"{S35['arms']['B']['pooled_by_step']['300']['pure_high'][0]:.2f}")
+    must_in(sec_a, "Exp 35 Arm B w384 peak align", f"{S35['arms']['B']['peak_info']['384']['align_pp']:.2f}")
+    must_in(sec_a, "Exp 35 Arm A step 3000 pure_low", f"{S35['arms']['A']['pooled_by_step']['3000']['pure_low'][0]:.2f}")
+    must_in(sec_a, "Exp 35 Arm A step 15000 pure_low", f"{S35['arms']['A']['pooled_by_step']['15000']['pure_low'][0]:.2f}")
+
+    # 2. Track B section-scoped checks (zero cross-collision between Exp 26 0.619, Exp 36 0.819, Exp 37 0.819)
+    must_in(sec_b, "Exp 13-GPU G6 M_K(L)/M_K(S)", f"{D13_G['G6']['ratio_L_over_S']:.3f}")
+    must_in(sec_b, "Exp 22b real transfer", f"{D22B['real_p0_transfer']['mean']:.3f}")
+    must_in(sec_b, "Exp 22b shuffled transfer", f"{D22B['P1_shuffled_p0_transfer']['mean']:.3f}")
+    must_in(sec_b, "Exp 22b r2_diff", f"{D22B['P2_P3_real_p0']['r2_diff']:.3f}")
+    must_in(sec_b, "Exp 22b margin rho", f"{D22B['P2_P3_real_p0']['rho']:.3f}")
+    must_in(sec_b, "Exp 24 G3 RMSE worsening", f"{D24['detail']['G3']['reduction']*100:.1f}\\%")
+    must_in(sec_b, "Exp 26 G1 e_B anchored", f"e_B(\\alpha=1) = {D26['gates']['G1']['value']:.3f}")
+    must_in(sec_b, "Exp 26 G2 delta_B hmm", f"{D26['gates']['G2']['value']:.3f}")
+    must_in(sec_b, "Exp 26 G3 RMSE cut", f"{D26['gates']['G3']['value']*100:.1f}\\%")
+    must_in(sec_b, "Exp 26 G4 delta_B masked", f"{D26['gates']['G4']['value']:.3f}")
+    must_in(sec_b, "Exp 26 G5 val-tuned LR shift", f"+{D26['gates']['G5']['value']:.3f}")
+    must_in(sec_b, "Exp 29 G5 cosine RMSE cut", f"{D29['gates']['G5']['value']*100:.1f}\\%")
+    must_in(sec_b, "Exp 29 G3 diff B=128", f"+{D29['gates']['G3']['value']:.3f}")
+    must_in(sec_b, "Exp 29 G4 diff B=16", f"{D29['gates']['G4']['value']:.3f}")
+    must_seq(sec_b, "Exp 36 interior R2 & RMSE anchored", [
+        f"out-of-sample log-$R^2 = {S36['out_of_sample_B16_B64_interior']['log_r2']:.3f}",
+        f"log-RMSE $= {S36['out_of_sample_B16_B64_interior']['log_rmse']:.3f}",
+    ])
+    must_in(sec_b, "Exp 36 in-sample log-R2", f"{S36['in_sample_B128_interior']['log_r2']:.3f}")
+    must_in(sec_b, "Exp 36 all4 log-RMSE", f"{S36['out_of_sample_B16_B64_all4cells']['log_rmse']:.3f}")
+    must_in(sec_b, "Exp 36 all4 log-R2", f"{S36['out_of_sample_B16_B64_all4cells']['log_r2']:.3f}")
+    must_in(sec_b, "Exp 36 M|8 boundary log-R2", f"{S36['out_of_sample_B16_B64_M8_boundary']['log_r2']:.3f}")
+    must_seq(sec_b, "Exp 37 2-batch anchor all-4 R2 & RMSE & M|8 anchored", [
+        "Exp~37",
+        f"0.310 \\to {S37['all4_log_rmse']:.3f}",
+        f"+{S37['m8_log_r2']:.3f}$, all-4 log-$R^2 = {S37['all4_log_r2']:.3f}$",
+    ])
+
+    # 3. Track D part 1: 10M 3-seed re-grade + Exp 30 (18/49 interim) + Exp 28 seed-0
+    r_5e6 = G1S3["readout"]["gsm8k_E_minus_H@5e-06"]
+    r_2e5 = G1S3["readout"]["gsm8k_E_minus_H@2e-05"]
+    r_int = G1S3["readout"]["gsm8k_interaction_lr"]
+    must_seq(sec_d1, "10M 3-seed re-grade E-H and LR interaction", [
+        "10M-token 3-seed re-grade, GSM8K $\\text{E}-\\text{H}$ is",
+        f"${r_5e6['mean']:.2f}\\,[{r_5e6['ci95_items'][0]:.2f}, +{r_5e6['ci95_items'][1]:.2f}]$ pp",
+        f"$+{r_2e5['mean']:.2f}\\,[+{r_2e5['ci95_items'][0]:.2f}, +{r_2e5['ci95_items'][1]:.2f}]$ pp",
+        f"$[{r_2e5['ci95_seeds_t'][0]:.2f}, +{r_2e5['ci95_seeds_t'][1]:.2f}]$ pp",
+        f"LR interaction $+{r_int['mean']:.2f}\\,[+{r_int['ci95_items'][0]:.2f}, +{r_int['ci95_items'][1]:.2f}]$ pp",
+    ])
+
+    c30 = S30["completed_3seed_contrasts"]
+    p30_e = S30["completed_3seed_arms"]["E"]["poetry_minus_base_bpb"]
+    p30_d10 = S30["diluted_l1_web_poetry_3seed"]["L1_a0.10_web0.90"]
+    p30_d03 = S30["diluted_l1_web_poetry_3seed"]["L1_a0.03_web0.97"]
+    g3_30 = S30["g3_L1_3seed_dilution_slice"]
+    imp30 = S30["seed0_impossibility_constraints"]
+
+    must_seq(sec_d1, "Exp 30 denominators n=1,319, n=262, n=1,000", ["$n{=}1{,}319$", "$n{=}262$", "$n{=}1{,}000$"])
+    must_in(
+        sec_d1,
+        "Exp 30 counts 18/49 and sub-plan counts",
+        f"Exp~30, {S30['n_done_registry']}/{S30['n_total_registry']} runs complete, 0 failed: "
+        f"\\texttt{{g1}} {S30['plan_progress']['g1']['n_done']}/{S30['plan_progress']['g1']['n_total']}, "
+        f"\\texttt{{g2}} {S30['plan_progress']['g2']['n_done']}/{S30['plan_progress']['g2']['n_total']}, "
+        f"\\texttt{{g3}} {S30['plan_progress']['g3']['n_done']}/{S30['plan_progress']['g3']['n_total']}",
+    )
+    must_seq(sec_d1, "Exp 30 3-seed E-base and math-only vs diluted poetry", [
+        f"${S30['completed_3seed_arms']['E']['gsm8k_pct']['mean']:.2f}\\%$ GSM8K",
+        f"$+{c30['E_minus_base_gsm8k']['estimate_pts']:.2f}\\,[+{c30['E_minus_base_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['E_minus_base_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp over base ${S30['base_model']['gsm8k_pct']:.2f}\\%$",
+        f"$+{p30_e['mean']:.4f}\\,[+{p30_e['item_boot_ci95'][0]:.4f}, +{p30_e['item_boot_ci95'][1]:.4f}]$ bits/byte",
+        f"${p30_d10['mean']:.4f}$ and ${p30_d03['mean']:.4f}$ bpb",
+    ])
+    must_seq(sec_d1, "Exp 30 exact M-E subtraction order, E-Hrep, Hrep decline, and Hrep-base", [
+        f"${S30['completed_3seed_arms']['M']['gsm8k_pct']['mean']:.2f}\\%$ ($\\text{{M}}-\\text{{E}} = +{c30['M_minus_E_gsm8k']['estimate_pts']:.2f}\\,[{c30['M_minus_E_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['M_minus_E_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp)",
+        f"${S30['completed_3seed_arms']['Hrep']['gsm8k_pct']['mean']:.2f}\\%$ ($\\text{{E}}-\\text{{Hrep}} = +{c30['E_minus_Hrep_gsm8k']['estimate_pts']:.2f}\\,[+{c30['E_minus_Hrep_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['E_minus_Hrep_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp",
+        f"step 160 minus step 610 $= +{c30['Hrep_step160_minus_step610_gsm8k']['estimate_pts']:.2f}\\,[+{c30['Hrep_step160_minus_step610_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['Hrep_step160_minus_step610_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp",
+        f"$\\text{{Hrep}}-\\text{{base}} = +{c30['Hrep_minus_base_gsm8k']['estimate_pts']:.2f}\\,[+{c30['Hrep_minus_base_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['Hrep_minus_base_gsm8k']['item_boot_ci95'][1]:.2f}]$ item-boot vs.\\ $t(2)$ $[{c30['Hrep_minus_base_gsm8k']['seed_t95'][0]:.2f}, +{c30['Hrep_minus_base_gsm8k']['seed_t95'][1]:.2f}]$",
+    ])
+    must_seq(sec_d1, "Exp 30 g3 L1 0/9 censoring, e_alpha, own-thr sensitivity, and T* ratio", [
+        "$0/9$ censored",
+        f"$e_\\alpha(L_1) = {g3_30['e_alpha_L1_ols_pooled']:.3f}$",
+        f"$[{g3_30['e_alpha_L1_seed_t95'][0]:.3f}, {g3_30['e_alpha_L1_seed_t95'][1]:.3f}]$",
+        f"per-seed threshold sensitivity ${g3_30['e_alpha_L1_own_thr_sensitivity']['mean']:.3f}\\,[{g3_30['e_alpha_L1_own_thr_sensitivity']['seed_t95'][0]:.3f}, {g3_30['e_alpha_L1_own_thr_sensitivity']['seed_t95'][1]:.3f}]$",
+        f"${g3_30['T_star_ratio_a0.03_over_a1.0']:.2f}\\times$",
+        f"${g3_30['cells']['1.00']['T_star_tokens_geom_mean']/1e6:.3f}\\text{{M}} \\to {g3_30['cells']['0.03']['T_star_tokens_geom_mean']/1e6:.3f}\\text{{M}}$",
+        f"${g3_30['cells']['0.03']['fraction_of_alpha1_gain']*100:.1f}\\%$",
+    ])
+    must_seq(sec_d1, "Exp 28 seed-0 previews & A1/A3a support impossibility disclosure", [
+        f"$\\text{{E}}-\\text{{H}} = {D28['gates_recomputed']['A1_easy_not_subsumed']['frozen_estimate_pts']:.2f}",
+        f"{imp30['A3a_seed0_step40_minus_step610_pts']:.2f}/{imp30['A3a_seed0_step160_minus_step610_pts']:.2f}$ pp, already precluding \\textsc{{supported}} on all-seed-positive gates A1 and A3a",
+        f"$\\text{{H}}-\\text{{E}} = +{D28['gates_recomputed']['A2_hard_end_needs_hard_data']['frozen_estimate_pts']:.2f}",
+        f"$\\text{{H}}-\\text{{web}} = +{D28['descriptive']['H_minus_N_gsm8k']['estimate_pts']:.2f}",
+        f"$\\text{{H}}-\\text{{Hrep}} = +{D28['gates_recomputed']['A3b_repeated_hard_slice_forgets']['frozen_estimate_pts']:.2f}",
+    ])
+    must_in(
+        sec_d1,
+        "Exp 30 main-tier gates strictly NOT_ESTABLISHED",
+        f"Because {S30['n_pending_registry']}/{S30['n_total_registry']} main-tier runs remain queued, all frozen real-LLM main-tier gates (A1--A3b, B1--B2, C1--C2) remain \\textsc{{not\\_established}}.",
+    )
+
+    # 4. Track D part 2: Exp 38 & Exp 39
+    e38_t = S38["exploratory_test_nll_150"]
+    e38_v = S38["exploratory_val_nll_072"]
+    must_seq(sec_d2, "Exp 38 63/63 censoring, offset, masked share elasticity, and adverse val/text cuts", [
+        "\\textsc{not\\_established} ($63/63$ right-censored)",
+        f"$+{S38['base_nll']['test_minus_val_offset']:.3f}$ nats",
+        f"$e_B={e38_t['point']['e_B_alpha1']:.3f}$",
+        f"masked $e_\\alpha(B{{=}}64)={e38_t['point']['e_alpha_masked_B64']:.3f}\\,[{e38_t['ci95']['e_alpha_masked_B64'][0]:.3f}, {e38_t['ci95']['e_alpha_masked_B64'][1]:.3f}]$",
+        f"${e38_t['point']['e_alpha_text_B32']:.3f}$ vs.\\ $0.985 < 1$",
+        f"val ${e38_v['point']['rmse_cut_B32_masked']*100:.1f}\\%\\,[{e38_v['ci95']['rmse_cut_B32_masked'][0]*100:.1f}\\%, {e38_v['ci95']['rmse_cut_B32_masked'][1]*100:.1f}\\%]$",
+        f"WikiText ${e38_t['point']['rmse_cut_B32_text']*100:.1f}\\%$ test, ${e38_v['point']['rmse_cut_B32_text']*100:.1f}\\%$ val",
+    ])
+
+    s39m = S39["models"]
+    q3, q3_ci = s39m["qwen3b"]["primary"]["point"], s39m["qwen3b"]["primary"]["ci95"]
+    g3, g3_ci = s39m["granite3b"]["primary"]["point"], s39m["granite3b"]["primary"]["ci95"]
+    pw_q, pw_g = PW39["qwen3b"], PW39["granite3b"]
+
+    must_seq(sec_d2, "Exp 39 Fig 4 ref, 659/660/16,320 split, interpolation disclosure, and 1/105 & 0/105 censoring", [
+        "Exp~39 (Appendix Figure~\\ref{fig:exp39})",
+        "\\texttt{cal\\_test} (659 items, pilot-only)",
+        "\\texttt{heldout\\_test} (64 packed 256-token chunks, $16{,}320$ next-token predictions/checkpoint from 660 items",
+        "linearly interpolated in tokens before taking $\\log T^\\star$",
+        "$1/105$ censored",
+        "$0/105$ censored",
+    ])
+    must_seq(sec_d2, "Exp 39 G1 dynamic CI both 3B families", [
+        "\\textbf{G1}",
+        f"{q3['e_B_tobit']:.3f}\\,[{q3_ci['e_B_tobit'][0]:.3f}, {q3_ci['e_B_tobit'][1]:.3f}]$ and ${g3['e_B_tobit']:.3f}\\,[{g3_ci['e_B_tobit'][0]:.3f}, {g3_ci['e_B_tobit'][1]:.3f}]$",
+    ])
+    must_seq(sec_d2, "Exp 39 G2 dynamic CI both 3B families", [
+        "\\textbf{G2}",
+        f"{q3['e_alpha_masked_B128_tobit']:.3f}\\,[{q3_ci['e_alpha_masked_B128_tobit'][0]:.3f}, {q3_ci['e_alpha_masked_B128_tobit'][1]:.3f}]$ and ${g3['e_alpha_masked_B128_tobit']:.3f}\\,[{g3_ci['e_alpha_masked_B128_tobit'][0]:.3f}, {g3_ci['e_alpha_masked_B128_tobit'][1]:.3f}]$",
+    ])
+    must_seq(sec_d2, "Exp 39 G4 dynamic CI + post-hoc batch-aware 2D power-law comparator", [
+        "\\textbf{G4}",
+        f"$+{q3['extrap_B128_masked_cut_vs_blind']*100:.1f}\\%\\,[+{q3_ci['extrap_B128_masked_cut_vs_blind'][0]*100:.1f}\\%, +{q3_ci['extrap_B128_masked_cut_vs_blind'][1]*100:.1f}\\%]$ and $+{g3['extrap_B128_masked_cut_vs_blind']*100:.1f}\\%\\,[+{g3_ci['extrap_B128_masked_cut_vs_blind'][0]*100:.1f}\\%, +{g3_ci['extrap_B128_masked_cut_vs_blind'][1]*100:.1f}\\%]$",
+        f"$+{pw_q[0]*100:.1f}\\%\\,[+{pw_q[1][0]*100:.1f}\\%, +{pw_q[1][1]*100:.1f}\\%]$ / $+{pw_g[0]*100:.1f}\\%\\,[+{pw_g[1][0]*100:.1f}\\%, +{pw_g[1][1]*100:.1f}\\%]$ post-hoc vs.\\ an unrestricted batch-aware 2D power law",
+    ])
+    must_seq(sec_d2, "Exp 39 G3 & G5 dynamic CIs and strict NOT_ESTABLISHED verdict", [
+        "Meanwhile, \\textbf{G3}",
+        f"{fmt_s3(q3['delta_B_masked_tobit'])}\\,[{fmt_s3(q3_ci['delta_B_masked_tobit'][0])}, {fmt_s3(q3_ci['delta_B_masked_tobit'][1])}]$ and ${fmt_s3(g3['delta_B_masked_tobit'])}\\,[{fmt_s3(g3_ci['delta_B_masked_tobit'][0])}, {fmt_s3(g3_ci['delta_B_masked_tobit'][1])}]$",
+        "\\textbf{G5}",
+        f"${fmt_s3(q3['diff_text_minus_masked_tobit'])}\\,[{fmt_s3(q3_ci['diff_text_minus_masked_tobit'][0])}, {fmt_s3(q3_ci['diff_text_minus_masked_tobit'][1])}]$ and ${fmt_s3(g3['diff_text_minus_masked_tobit'])}\\,[{fmt_s3(g3_ci['diff_text_minus_masked_tobit'][0])}, {fmt_s3(g3_ci['diff_text_minus_masked_tobit'][1])}] < 0.05$) remain \\textsc{{not\\_established}}.",
+    ])
+
+    # 5. Mandatory statements & Appendix Table 3 row-by-row checks
+    must_in(tex, "Mandatory Impact Statement", "\\section*{Impact Statement}")
+    must_in(tex, "Mandatory AI Disclosure Statement", "\\section*{AI Disclosure Statement}")
+    app_lines = {ln.split("&", 1)[0].strip(): ln.strip() for ln in sec_app.splitlines() if "&" in ln}
+    checked += 5
+    if "Rev./repair Supp.; 03 law \\& 04 probe NE" not in app_lines.get("Studies 03--04", ""):
+        fails.append("BAD Table 3 Studies 03--04 row")
+    if "Jackknife $t(7)$ / 20k perm." not in app_lines.get("Exp 31", ""):
+        fails.append("BAD Table 3 Exp 31 row")
+    if "$63/63$ cens." not in app_lines.get("Exp 38", "") or "G1--G4 NE (+Expl.)" not in app_lines.get("Exp 38", ""):
+        fails.append("BAD Table 3 Exp 38 row")
+    r39 = app_lines.get("Exp 39", "")
+    if f"G1 ${q3['e_B_tobit']:.3f}/{g3['e_B_tobit']:.3f}$" not in r39 and f"G1 {q3['e_B_tobit']:.3f}/{g3['e_B_tobit']:.3f}" not in r39:
+        fails.append("BAD Table 3 Exp 39 G1 values")
+    if not r39.endswith("& G1/2/4 Supp.; G3/5 NE \\\\"):
+        fails.append(f"BAD Table 3 Exp 39 status: {r39!r}")
+    r30 = app_lines.get("Exps 28, 30", "")
+    want_r30_frag = f"{S30['n_done_registry']}/{S30['n_total_registry']} DONE"
+    want_r30_ea = f"e_\\alpha{{=}}{g3_30['e_alpha_L1_ols_pooled']:.3f}$; {S30['n_pending_registry']}/{S30['n_total_registry']} queued"
+    if want_r30_frag not in r30 or want_r30_ea not in r30 or not r30.endswith("& Main tier NE \\\\"):
+        fails.append(f"BAD Table 3 Exps 28, 30 row: {r30!r}")
+
+    return checked, fails
+
+
+def verify_pdf_pages_and_fonts(pdf_text: str, fonts_out: str) -> tuple[int, list[str], dict]:
+    fails: list[str] = []
+    checked = 0
+    pages = pdf_text.split("\x0c")
     ref_page = next((i for i, pg in enumerate(pages, start=1) if "References\n" in pg), None)
-    # Check anonymity across all non-References pages (main body AND Appendix A)
-    non_ref_txt = txt.split("References\n")[0] if "References\n" in txt else txt
-    if "\nA. " in txt:
-        non_ref_txt += "\n" + txt.split("\nA. ", 1)[1]
-    for bad in ["Brando", "Miranda", "Stanford", "STAIR", "brando90", "skampere", "Sherlock", "mercury", "FarmShare"]:
+    ai_page = next((i for i, pg in enumerate(pages, start=1) if "AI Disclosure Statement" in pg), None)
+
+    non_ref_txt = pdf_text.split("References\n")[0] if "References\n" in pdf_text else pdf_text
+    if "\nA. " in pdf_text:
+        non_ref_txt += "\n" + pdf_text.split("\nA. ", 1)[1]
+    for bad in ["Brando", "Miranda", "Stanford", "STAIR", "brando90", "skampere", "Sherlock", "mercury", "FarmShare", "SNAP", "Vals"]:
         checked += 1
         if re.search(rf"\b{re.escape(bad)}\b", non_ref_txt, re.IGNORECASE):
             fails.append(f"ANONYMITY_LEAK outside References: {bad!r}")
+    for stale in ["43/49", "36/49", "13/49", "10/16", "8/37"]:
+        checked += 1
+        if stale in pdf_text:
+            fails.append(f"STALE_EXP30_COUNT in compiled PDF: {stale!r}")
+
+    # Strict ICML Type-1 font check (zero Type 3 AND zero TrueType/CID TrueType)
+    checked += 1
+    font_lines = [ln for ln in fonts_out.splitlines()[2:] if ln.strip()]
+    bad_fonts = [ln for ln in font_lines if ("Type 1" not in ln) or ("Type 3" in ln) or ("TrueType" in ln)]
+    if bad_fonts:
+        fails.append("NON_TYPE1_FONT_DETECTED:\n" + "\n".join(bad_fonts))
+
+    # Strict page limit check: References on page <= 9 AND zero pre-References body prose lines on References page
     checked += 1
     if ref_page is None:
         fails.append("Could not locate References page in PDF")
     elif ref_page > 9:
         fails.append(f"MAIN_BODY_TOO_LONG: References start on page {ref_page} (must be <= 9)")
-    print(f"PDF pages={len(pages)-1}, References start on page={ref_page}, anonymity_checks=OK")
-else:
-    fails.append(f"PDF not found: {PDF}")
+    else:
+        pre_ref_chunk = pages[ref_page - 1].split("References\n", 1)[0]
+        body_spill_lines = [
+            ln.strip() for ln in pre_ref_chunk.splitlines()
+            if ln.strip()
+            and not ln.strip().isdigit()
+            and "The Difficulty Confound:" not in ln
+        ]
+        if body_spill_lines:
+            fails.append(f"PRE_REF_BODY_SPILLOVER onto page {ref_page}: {body_spill_lines}")
 
-if fails:
-    print("\n".join(fails))
-    print(f"VERIFY_NUMBERS FAIL ({checked} checks, {len(fails)} failures)")
-    sys.exit(1)
+    checked += 1
+    if ai_page is None or ai_page > 8:
+        fails.append(f"AI_DISCLOSURE_START_PAGE_TOO_LATE: {ai_page} (must be <= 8)")
 
-print(f"VERIFY_NUMBERS PASS ({checked}/{checked} checks OK, ZERO_ANONYMITY_HITS)")
+    meta = {"total_pages": len(pages) - 1, "ai_page": ai_page, "ref_page": ref_page, "n_fonts": len(font_lines)}
+    return checked, fails, meta
+
+
+def run_negative_self_tests(tex: str, pdf_text: str, fonts_out: str) -> int:
+    """Verify all 9 Codex M4 deliberate corruptions + Page-9 spillover are caught."""
+    tex_mutations = [
+        ("LR interaction +2.81 -> +99.81", "LR interaction $+2.81", "LR interaction $+99.81"),
+        ("L1 censoring 0/9 -> 8/9", "$0/9$ censored", "$8/9$ censored"),
+        ("M-E reversed to E-M", "\\text{M}-\\text{E} = +0.76", "\\text{E}-\\text{M} = +0.76"),
+        ("Cal sample size 659 -> 777", "(659 items, pilot-only)", "(777 items, pilot-only)"),
+        ("Exp 38 censoring 63/63 -> 0/63", "($63/63$ right-censored)", "($0/63$ right-censored)"),
+        ("Table 3 Exp 39 G3/5 NE -> Supp.", "& G1/2/4 Supp.; G3/5 NE \\\\", "& G1--G5 Supp. \\\\"),
+        ("Table 3 Exp 30 18/49 -> 49/49", "18/49 DONE", "49/49 DONE"),
+        ("Table 3 Exp 30 e_alpha 0.271 -> 0.971", "e_\\alpha{=}0.271$; 31/49 queued", "e_\\alpha{=}0.971$; 31/49 queued"),
+        ("Table 3 Exp 30 Main tier NE -> Supp.", "& Main tier NE \\\\", "& Main tier Supp. \\\\"),
+    ]
+    for label, orig, bad in tex_mutations:
+        assert orig in tex, f"Self-test anchor missing for {label}: {orig!r}"
+        _, fls = verify_tex_content(tex.replace(orig, bad, 1))
+        assert fls, f"SELF_TEST_FAIL: verifier did NOT catch {label}"
+
+    spilled_pdf = pdf_text.replace("References\n", "Spilled disclosure line.\nReferences\n", 1)
+    _, pdf_fls, _ = verify_pdf_pages_and_fonts(spilled_pdf, fonts_out)
+    assert pdf_fls, "SELF_TEST_FAIL: verifier did NOT catch pre-References Page-9 spillover"
+    return len(tex_mutations) + 1
+
+
+def main() -> None:
+    tex = TEX_PATH.read_text()
+    c1, f1 = verify_tex_content(tex)
+    assert PDF_PATH.exists(), f"PDF not found: {PDF_PATH}"
+    pdf_text = subprocess.check_output(["pdftotext", str(PDF_PATH), "-"], text=True)
+    fonts_out = subprocess.check_output(["pdffonts", str(PDF_PATH)], text=True)
+    c2, f2, meta = verify_pdf_pages_and_fonts(pdf_text, fonts_out)
+
+    fails = f1 + f2
+    total_checks = c1 + c2
+    if fails:
+        print("\n".join(fails))
+        print(f"VERIFY_NUMBERS FAIL ({total_checks} checks, {len(fails)} failures)")
+        sys.exit(1)
+
+    n_neg = run_negative_self_tests(tex, pdf_text, fonts_out)
+    print(
+        f"PDF pages={meta['total_pages']}, AI_Disclosure_page={meta['ai_page']} (0 spillover onto p.{meta['ref_page']}), "
+        f"References_start_page={meta['ref_page']}, Type1_fonts={meta['n_fonts']}/{meta['n_fonts']}, anonymity_checks=OK"
+    )
+    print(f"VERIFY_NUMBERS PASS ({total_checks}/{total_checks} positive checks + {n_neg}/{n_neg} negative-mutation controls OK)")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,103 @@
+{
+  "data_version": "v1",
+  "toy": false,
+  "split_seed": 20261018,
+  "pools": {
+    "L2_competition": {
+      "train_docs": 155050,
+      "removed_by_decontam": 19301,
+      "sha256": "17d5cd4c58dddf106d6d41ab983fdbbeeb0f86d748acebb6c1dea66e78edce50",
+      "train_chars": 149349989,
+      "licence": "NuminaMath-CoT Apache-2.0; underlying MATH MIT"
+    },
+    "L1_gradeschool": {
+      "train_docs": 134422,
+      "removed_by_decontam": 25234,
+      "sha256": "d57b08cd1d36e495985b0bcea91d86127615997a36e03b7702dda5a0ab53af1e",
+      "train_chars": 147376399,
+      "licence": "NuminaMath-CoT Apache-2.0; underlying GSM8K MIT, Orca-Math MIT"
+    },
+    "L3_olympiad": {
+      "train_docs": 173428,
+      "removed_by_decontam": 10397,
+      "sha256": "9242c4b2fa4009c442f7d0155089408dd566f62c95d3f3fbbaa6fe1ff5b623b4",
+      "train_chars": 422535559,
+      "licence": "NuminaMath-CoT Apache-2.0 (solutions rewritten by the NuminaMath team)"
+    },
+    "web": {
+      "train_docs": 149000,
+      "removed_by_decontam": 0,
+      "sha256": "1e69d5e285a61ac6a8a8329c0e08641fad3d9b455b4fa16bcd134069b12bc3e4",
+      "train_chars": 711039456,
+      "licence": "ODC-By 1.0"
+    },
+    "poetry": {
+      "heldout_books": 15,
+      "train_docs": 95748,
+      "removed_by_decontam": 0,
+      "sha256": "9ff0e2dc2c7b158d98778e791f56c835400fc64138240b40a467de61ab239909",
+      "train_chars": 119953415,
+      "licence": "CC0-1.0 (texts public domain)"
+    }
+  },
+  "evals": {
+    "gsm8k": {
+      "n": 1319,
+      "sha256": "923ef4ddcfe51bd651b0fc0e66e0345c5a5282d1ac1eaf86c57a89cf19160b8b",
+      "licence": "MIT"
+    },
+    "math500": {
+      "n": 500,
+      "sha256": "ebf3b5c108723638d310526665960d3d2a3dadfe33b9bcf2ce7129d581e7c61d",
+      "licence": "MIT (from MATH)"
+    },
+    "hellaswag": {
+      "n": 2000,
+      "sha256": "4444aa573e1fa15cfa042ae902deda0f591dd57f46a88884475e5df5cb52641a",
+      "licence": "MIT"
+    },
+    "L2_heldout": {
+      "n": 1000,
+      "sha256": "475a1e7ac9f1d6e6c03072945088ba7830475a3b827801013038b5be200aef48",
+      "licence": "see source pool"
+    },
+    "L1_heldout": {
+      "n": 1000,
+      "sha256": "3b5bdd8425a160fe98945d31e9fd25186f45b215db45e4d3511e3606a156d78d",
+      "licence": "see source pool"
+    },
+    "L3_heldout": {
+      "n": 1000,
+      "sha256": "421a66ebe3e60b3acf170ad9cbe839fa09b1695cd1e59c02cf59512cdd8cf2f6",
+      "licence": "see source pool"
+    },
+    "web_heldout": {
+      "n": 1000,
+      "sha256": "25d809087653934ce15eaf57079dc5efa384a584c4b8fcc8bb9a807264adf34f",
+      "licence": "see source pool"
+    },
+    "poetry_heldout": {
+      "n": 1000,
+      "sha256": "114005119692aac3c44c69bb40e3cd57facb774b6e0a0d4d1fb09800d82f0f79",
+      "licence": "see source pool"
+    }
+  },
+  "complexity_K": {
+    "proxy": "median solution length in tokens (Qwen/Qwen2.5-0.5B) over the 1,000 held-out targets",
+    "levels": {
+      "L1": {
+        "median_tokens": 258.0,
+        "mean_tokens": 274.064
+      },
+      "L2": {
+        "median_tokens": 286.5,
+        "mean_tokens": 310.673
+      },
+      "L3": {
+        "median_tokens": 716.5,
+        "mean_tokens": 757.375
+      }
+    }
+  },
+  "build_seconds": 558.4
+}
