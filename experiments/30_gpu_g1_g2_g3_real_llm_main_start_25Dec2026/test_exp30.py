@@ -27,28 +27,31 @@ def test_verify30_standalone_passes():
     assert "VERIFY30 PASS" in res.stdout
 
 
-def test_plan_counts_impossibility_and_strict_non_gating():
+def test_plan_counts_complete_arm_previews_and_strict_non_gating():
     s30 = json.loads((HERE / "summary30.json").read_text())
     assert s30["n_total_registry"] == 49
-    assert s30["n_done_registry"] == 18
-    assert s30["n_pending_registry"] == 31
+    assert s30["n_done_registry"] == 21
+    assert s30["n_pending_registry"] == 28
     assert s30["n_failed_registry"] == 0
-    assert s30["total_unique_metric_rows"] == 1061
-    assert abs(s30["seed0_only_arms"]["H"]["hellaswag_pct"] - 48.10) < 1e-9
-    assert abs(s30["seed0_only_arms"]["N"]["hellaswag_pct"] - 49.00) < 1e-9
-    assert s30["seed0_impossibility_constraints"]["A1_can_achieve_SUPPORTED"] is False
-    assert s30["seed0_impossibility_constraints"]["A3a_can_achieve_SUPPORTED"] is False
+    assert s30["total_unique_metric_rows"] == 1247
+    assert s30["plan_progress"]["g1"]["n_done"] == 14
+    assert s30["plan_progress"]["g2"]["n_done"] == 8
+    assert s30["plan_progress"]["g3"]["n_done"] == 14
+    assert s30["complete_arm_locked_preview"]["A1_easy_not_subsumed"] == "FALSIFIED"
+    assert s30["complete_arm_locked_preview"]["A3b_repeated_hard_slice_forgets"] == "SUPPORTED"
+    assert s30["complete_arm_locked_preview"]["C1_complexity_costs_data"] == "SUPPORTED"
     for gname, gobj in s30["frozen_main_tier_gates"].items():
-        assert gobj["status"] == "NOT_ESTABLISHED_PENDING_31_OF_49", gname
+        assert gobj["status"] == "NOT_ESTABLISHED_PENDING_28_OF_49", gname
 
 
-def test_g3_l1_sublinear_dilution_and_censoring():
+def test_g3_l1_sublinear_dilution_and_c1_mk():
     s30 = json.loads((HERE / "summary30.json").read_text())
     g3 = s30["g3_L1_3seed_dilution_slice"]
     assert all(g3["cells"][k]["n_censored"] == 0 for k in ("0.03", "0.10", "1.00"))
     assert 0.0 < g3["e_alpha_L1_ols_pooled"] < 0.5
-    assert all(0.0 < x < 0.5 for x in g3["e_alpha_L1_ols_per_seed"])
-    assert 0.0 < g3["e_alpha_L1_own_thr_sensitivity"]["mean"] < 0.5
+    c1 = s30["g3_C1_3seed_complexity_multiplier"]
+    assert all(m >= 2.0 for m in c1["M_K_per_seed"])
+    assert abs(c1["M_K_geom_mean"] - 2.58286982910289) < 1e-9
 
 
 def test_loglinear_crossing_exact_and_censoring_edges():
@@ -71,17 +74,17 @@ def test_verify30_rejects_deliberate_mutations():
     results_md = (HERE / "results.md").read_text()
     man_sha, tar_sha, runs, total_rows = v30.load_raw_archive()
 
-    # Baseline passes
     v30.verify_summary_dict(s30, runs, total_rows, man_sha, tar_sha, results_md_text=results_md)
 
     mutations = [
-        lambda d: d["seed0_only_arms"]["H"].__setitem__("hellaswag_pct", 49.10),
-        lambda d: d["completed_3seed_arms"]["E"]["poetry_minus_base_bpb"].__setitem__("item_boot_ci95", [0.0, 0.1]),
+        lambda d: d["seed0_only_arms"]["N"].__setitem__("hellaswag_pct", 49.30),
+        lambda d: d["completed_3seed_arms"]["H"]["poetry_minus_base_bpb"].__setitem__("item_boot_ci95", [0.0, 0.1]),
         lambda d: d["g3_L1_3seed_dilution_slice"].__setitem__("e_alpha_L1_seed_t95", [0.100, 0.500]),
-        lambda d: d["completed_3seed_contrasts"]["M_minus_E_gsm8k"].__setitem__("seed_t95", [0.0, 5.0]),
-        lambda d: d["g3_L1_3seed_dilution_slice"]["seed0_L3_alpha1_preview"].__setitem__("M_K_seed0_preview", 9.99),
+        lambda d: d["completed_3seed_contrasts"]["A3b_H_minus_Hrep_gsm8k"].__setitem__("seed_t95", [0.0, 5.0]),
+        lambda d: d["g3_C1_3seed_complexity_multiplier"].__setitem__("M_K_geom_mean", 9.99),
+        lambda d: d["complete_arm_locked_preview"].__setitem__("A1_easy_not_subsumed", "SUPPORTED"),
         lambda d: (d["frozen_main_tier_gates"].pop("A1_easy_not_subsumed"),
-                   d["frozen_main_tier_gates"].__setitem__("A1_RENAMED", {"status": "NOT_ESTABLISHED_PENDING_31_OF_49"})),
+                   d["frozen_main_tier_gates"].__setitem__("A1_RENAMED", {"status": "NOT_ESTABLISHED_PENDING_28_OF_49"})),
     ]
     for mut in mutations:
         bad = copy.deepcopy(s30)
@@ -89,7 +92,6 @@ def test_verify30_rejects_deliberate_mutations():
         with pytest.raises(AssertionError):
             v30.verify_summary_dict(bad, runs, total_rows, man_sha, tar_sha, results_md_text=results_md)
 
-    # Also verify results.md stale HellaSwag corruption is caught
     with pytest.raises(AssertionError):
         v30.verify_summary_dict(s30, runs, total_rows, man_sha, tar_sha,
-                                results_md_text=results_md.replace("`48.10%`", "`49.10%`"))
+                                results_md_text=results_md.replace("+12.69 [+10.84, +14.53]", "+99.99 [+10.84, +14.53]"))

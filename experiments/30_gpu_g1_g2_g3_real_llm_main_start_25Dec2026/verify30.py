@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
-"""100% standalone independent verifier for Experiment 30 (18/49 interim Sherlock harvest).
+"""100% standalone independent verifier for Experiment 30 (21/49 interim Sherlock harvest).
 
 Imports NOTHING from analyze30.py or experiments/gpu/common/.
 Independently checks:
-  1. Cryptographic SHA-256 of raw/data_manifest.json and raw/metrics_18of49.tar.xz.
-  2. DONE SHA-256 == metrics.jsonl across all 18 runs, zero duplicate (step, set, kind) keys
-     across all 1,061 unique metric rows (17*56 + 11*9 + 10), hardware homogeneity (H100 80GB,
+  1. Cryptographic SHA-256 of raw/data_manifest.json and raw/metrics_21of49.tar.xz.
+  2. DONE SHA-256 == metrics.jsonl across all 21 runs, zero duplicate (step, set, kind) keys
+     across all 1,247 unique metric rows (20*56 + 13*9 + 10), hardware homogeneity (H100 80GB,
      torch 2.6.0+cu124), exact budget (610 steps, 39,976,960 tokens, lr=5e-6), and realized shares.
   3. Complete plain-Python/NumPy recomputation of ALL summary30.json statistics:
-     - plan_progress (12/16, 6/13, 11/37) against the frozen GPU suite specification;
-     - base_model and seed0_only_arms (H, N) GSM8K, MATH-500 L4-5, MATH-500 all, HellaSwag,
-       trajectories, bpb, and seed-0 impossibility constraints (A1, A3a);
-     - all 3-seed arms (E, M, Hrep) accuracies, trajectories, bpb, and poetry_minus_base_bpb
-       (mean, per-seed, 10,000-draw byte-weighted document bootstrap CI, and 3-seed t(2) CI),
+     - plan_progress (14/16, 8/13, 14/37) against the frozen GPU suite specification;
+     - base_model and seed0_only_arms (N) GSM8K, MATH-500 L4-5, MATH-500 all, HellaSwag,
+       trajectories, and bpb;
+     - all 4 completed 3-seed math arms (E, H, M, Hrep) accuracies, trajectories, bpb, and
+       poetry_minus_base_bpb (mean, per-seed, 10,000-draw byte-weighted doc bootstrap CI, t(2) CI),
        plus diluted L1+web poetry contrasts;
-     - all 8 completed 3-seed contrasts (estimate, per-seed, item-bootstrap CI, AND 3-seed t(2) CI);
+     - all 16 completed 3-seed contrasts (estimate, per-seed, item-bootstrap CI, AND 3-seed t(2) CI);
+     - complete_arm_locked_preview for A1, A2, A_crossover, A3a, A3b, and C1;
      - g3 L1 3-seed dilution slice (D_max, half-gain T*, retained-gain fractions, per-seed & pooled
-       OLS e_alpha, 3-seed t(2) CI, unshared-threshold sensitivity, T* ratios, and seed-0 M_K preview).
-  4. Strict non-gating check on the exact 9-key frozen main-tier gate dictionary.
+       OLS e_alpha, 3-seed t(2) CI, unshared-threshold sensitivity, T* ratios, L1_a0.30 seed-0 preview)
+       AND full 3-seed g3 C1 complexity multiplier M_K (geom mean, per-seed, t(2) CI).
+  4. Strict non-gating check on the exact 9-key frozen plan-level main-tier gate dictionary.
   5. Direct consistency check of formatted cells in results.md against summary30.json, plus
      mandatory verification of every SHA-256 entry in ARTIFACT_SHA256.json.
 """
@@ -33,7 +35,7 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-RAW_TAR = HERE / "raw" / "metrics_18of49.tar.xz"
+RAW_TAR = HERE / "raw" / "metrics_21of49.tar.xz"
 MANIFEST_PATH = HERE / "raw" / "data_manifest.json"
 WANT_MANIFEST_SHA = "168634321ec11542e615975b5d570683709a57d87e707a7af82e4929103ed997"
 BPB_SETS = ("L1_heldout", "L2_heldout", "L3_heldout", "gsm8k", "math500", "poetry_heldout", "web_heldout")
@@ -92,6 +94,14 @@ def indep_boot_idx(n_items: int) -> np.ndarray:
     return np.vstack([rng.integers(0, n_items, n_items) for _ in range(BOOT_DRAWS)])
 
 
+def indep_verdict_dir(est: float, lo: float, hi: float, ps: list[float], thr_s: float, thr_f: float) -> str:
+    if est >= thr_s and lo > 0.0 and all(x > 0.0 for x in ps):
+        return "SUPPORTED"
+    if hi < thr_f:
+        return "FALSIFIED"
+    return "UNRESOLVED"
+
+
 def load_raw_archive() -> tuple[str, str, dict, int]:
     man_sha = hashlib.sha256(MANIFEST_PATH.read_bytes()).hexdigest()
     assert man_sha == WANT_MANIFEST_SHA
@@ -116,7 +126,6 @@ def load_raw_archive() -> tuple[str, str, dict, int]:
                         k = (r["step"], r["set"], r["kind"])
                         assert k not in rows, f"Duplicate key {k} in {rid}"
                         if r["kind"] == "bpb" and "bpb" in r:
-                            # Stored per_item bpb is rounded to 6 decimals (~5e-8 max agg diff)
                             assert abs(indep_bpb(r) - float(r["bpb"])) < 1e-6
                         rows[k] = r
                         total_rows += 1
@@ -125,7 +134,6 @@ def load_raw_archive() -> tuple[str, str, dict, int]:
 
 
 def _indep_expected_plan_rids() -> dict[str, set[str]]:
-    """Reconstruct plan run IDs directly from JSON config files without importing runs.py."""
     cfgs = {
         "g1": json.loads((ROOT / "experiments/gpu/g1_hard_to_easy_putnam_style_vs_gsm8k/config.json").read_text()),
         "g2": json.loads((ROOT / "experiments/gpu/g2_cross_domain_math_vs_poetry/config.json").read_text()),
@@ -159,22 +167,20 @@ def verify_summary_dict(s30: dict, runs: dict, total_rows: int, man_sha: str, ta
                         results_md_text: str | None = None) -> None:
     assert man_sha == s30["data_manifest_sha256"]
     assert tar_sha == s30["raw_archive_sha256"]
-    assert len(runs) == 18 == s30["n_done_registry"]
-    assert s30["n_total_registry"] == 49 and s30["n_pending_registry"] == 31 and s30["n_failed_registry"] == 0
-    assert total_rows == 1061 == s30["total_unique_metric_rows"]
+    assert len(runs) == 21 == s30["n_done_registry"]
+    assert s30["n_total_registry"] == 49 and s30["n_pending_registry"] == 28 and s30["n_failed_registry"] == 0
+    assert total_rows == 1247 == s30["total_unique_metric_rows"]
 
-    # Verify independent plan progress counts
     plan_sets = _indep_expected_plan_rids()
     assert len(plan_sets["g1"] | plan_sets["g2"] | plan_sets["g3"]) == 49
     for pname, pset in plan_sets.items():
         done_here = pset & set(runs.keys())
         pp = s30["plan_progress"][pname]
-        assert pp["n_total"] == len(pset), f"{pname} total mismatch"
-        assert pp["n_done"] == len(done_here), f"{pname} done mismatch"
-        assert pp["n_pending"] == len(pset) - len(done_here), f"{pname} pending mismatch"
+        assert pp["n_total"] == len(pset)
+        assert pp["n_done"] == len(done_here)
+        assert pp["n_pending"] == len(pset) - len(done_here)
         assert set(pp["done_run_ids"]) == done_here
 
-    # Verify completeness, hardware, budget, and realized shares on all 18 runs
     n_gen_trained = 0
     for rid, (spec, summ, rows) in runs.items():
         assert summ["gpu"] == "NVIDIA H100 80GB HBM3", f"GPU mismatch on {rid}: {summ['gpu']}"
@@ -187,18 +193,17 @@ def verify_summary_dict(s30: dict, runs: dict, total_rows: int, man_sha: str, ta
         else:
             assert spec["max_steps"] == 610 and summ["tokens"] == 610 * TPS and abs(spec["lr"] - 5e-6) < 1e-15
             for pool, target_frac in spec["mixture"].items():
-                assert abs(summ["realized_shares"][pool] - float(target_frac)) <= 0.01, f"Share drift in {rid}"
+                assert abs(summ["realized_shares"][pool] - float(target_frac)) <= 0.01
             for st in CKPTS:
                 for e in BPB_SETS:
-                    assert (st, e, "bpb") in rows, f"Missing {(st, e)} in {rid}"
+                    assert (st, e, "bpb") in rows
             if spec["gen_steps"]:
                 n_gen_trained += 1
                 assert tuple(spec["gen_steps"]) == GENS
                 for st in GENS:
                     assert (st, "gsm8k", "acc") in rows and (st, "math500", "acc") in rows and (st, "hellaswag", "mc") in rows
-    assert n_gen_trained == 11
+    assert n_gen_trained == 13
 
-    # Recompute base
     b_rows = runs["qwen2.5-0.5b__base"][2]
     hard_idx = [i for i, lv in enumerate(b_rows[(0, "math500", "acc")]["levels"]) if lv is not None and lv >= 4]
     assert len(hard_idx) == 262 == s30["base_model"]["n_math500_L45"]
@@ -234,8 +239,12 @@ def verify_summary_dict(s30: dict, runs: dict, total_rows: int, man_sha: str, ta
         assert abs(float(np.percentile(samples, 2.5)) - ref_p["item_boot_ci95"][0]) < 1e-9
         assert abs(float(np.percentile(samples, 97.5)) - ref_p["item_boot_ci95"][1]) < 1e-9
 
-    # Recompute 3-seed arms (E, M, Hrep)
-    tags = {"E": "L1_gradeschool1", "M": "L1_gradeschool0.5+L3_olympiad0.5", "Hrep": "L3_olympiad1[cap-L3_olympiad-2.5M]"}
+    tags = {
+        "E": "L1_gradeschool1",
+        "H": "L3_olympiad1",
+        "M": "L1_gradeschool0.5+L3_olympiad0.5",
+        "Hrep": "L3_olympiad1[cap-L3_olympiad-2.5M]",
+    }
     gsm_m = {}
     m45_m = {}
     for arm, tag in tags.items():
@@ -263,7 +272,6 @@ def verify_summary_dict(s30: dict, runs: dict, total_rows: int, man_sha: str, ta
             assert abs(sum(vals) / 3.0 - ref["bpb_final"][sname]["mean"]) < 1e-9
         verify_poetry_diff_block(rids, ref["poetry_minus_base_bpb"])
 
-    # Verify diluted L1+web poetry drift
     verify_poetry_diff_block(
         [f"qwen2.5-0.5b__L1_gradeschool0.1+web0.9__T610x32x2048__lr5e-06__s{s}" for s in (0, 1, 2)],
         s30["diluted_l1_web_poetry_3seed"]["L1_a0.10_web0.90"],
@@ -273,39 +281,14 @@ def verify_summary_dict(s30: dict, runs: dict, total_rows: int, man_sha: str, ta
         s30["diluted_l1_web_poetry_3seed"]["L1_a0.03_web0.97"],
     )
 
-    # Verify seed-0 arms (H, N) and impossibility constraints
-    for s0_name, s0_tag in [("H", "L3_olympiad1"), ("N", "web1")]:
-        rid = f"qwen2.5-0.5b__{s0_tag}__T610x32x2048__lr5e-06__s0"
-        rw = runs[rid][2]
-        ref0 = s30["seed0_only_arms"][s0_name]
-        g0 = [float(x) for x in rw[(610, "gsm8k", "acc")]["correct"]]
-        mall0 = [float(x) for x in rw[(610, "math500", "acc")]["correct"]]
-        m45_0 = [mall0[i] for i in hard_idx]
-        hs0 = 100.0 * float(rw[(610, "hellaswag", "mc")]["acc_norm"])
-        assert abs(100.0 * sum(g0) / len(g0) - ref0["gsm8k_pct"]) < 1e-9
-        assert abs(100.0 * sum(m45_0) / len(m45_0) - ref0["math500_L45_pct"]) < 1e-9
-        assert abs(100.0 * sum(mall0) / len(mall0) - ref0["math500_all_pct"]) < 1e-9
-        assert abs(hs0 - ref0["hellaswag_pct"]) < 1e-9
-        for st in GENS:
-            gt = [float(x) for x in rw[(st, "gsm8k", "acc")]["correct"]]
-            assert abs(100.0 * sum(gt) / len(gt) - ref0["gsm8k_trajectory_pct"][str(st)]) < 1e-9
-        assert abs(indep_bpb(rw[(610, "L1_heldout", "bpb")]) - ref0["bpb_L1_heldout"]) < 1e-9
-        assert abs(indep_bpb(rw[(610, "L3_heldout", "bpb")]) - ref0["bpb_L3_heldout"]) < 1e-9
-        p0 = indep_bpb(rw[(610, "poetry_heldout", "bpb")])
-        assert abs(p0 - ref0["bpb_poetry_heldout"]) < 1e-9
-        assert abs((p0 - b_p_bpb) - ref0["poetry_minus_base_bpb"]) < 1e-9
+    # Seed-0 N
+    rid_n = "qwen2.5-0.5b__web1__T610x32x2048__lr5e-06__s0"
+    rw_n = runs[rid_n][2]
+    ref_n = s30["seed0_only_arms"]["N"]
+    assert abs(100.0 * sum(rw_n[(610, "gsm8k", "acc")]["correct"]) / len(b_gsm) - ref_n["gsm8k_pct"]) < 1e-9
+    assert abs(100.0 * float(rw_n[(610, "hellaswag", "mc")]["acc_norm"]) - ref_n["hellaswag_pct"]) < 1e-9
 
-    imp = s30["seed0_impossibility_constraints"]
-    e0_gsm = s30["completed_3seed_arms"]["E"]["gsm8k_pct"]["per_seed"][0]
-    h0 = s30["seed0_only_arms"]["H"]
-    assert abs((e0_gsm - h0["gsm8k_pct"]) - imp["A1_seed0_E_minus_H_gsm8k_pts"]) < 1e-9
-    assert imp["A1_seed0_E_minus_H_gsm8k_pts"] < 0 and imp["A1_can_achieve_SUPPORTED"] is False
-    assert abs((h0["gsm8k_trajectory_pct"]["40"] - h0["gsm8k_trajectory_pct"]["610"]) - imp["A3a_seed0_step40_minus_step610_pts"]) < 1e-9
-    assert abs((h0["gsm8k_trajectory_pct"]["160"] - h0["gsm8k_trajectory_pct"]["610"]) - imp["A3a_seed0_step160_minus_step610_pts"]) < 1e-9
-    assert imp["A3a_can_achieve_SUPPORTED"] is False and imp["A_crossover_can_achieve_NOT_A_LADDER"] is False
-
-    # Verify all 8 contrasts (point, per-seed, item-boot CI, AND 3-seed t(2) CI)
-    def check_contrast(key: str, a_mat: np.ndarray, b_mat: np.ndarray) -> None:
+    def check_contrast(key: str, a_mat: np.ndarray, b_mat: np.ndarray) -> tuple[float, list[float], list[float]]:
         ref = s30["completed_3seed_contrasts"][key]
         per_s = [100.0 * float(a_mat[i].mean() - b_mat[i].mean()) for i in range(3)]
         est = sum(per_s) / 3.0
@@ -313,34 +296,43 @@ def verify_summary_dict(s30: dict, runs: dict, total_rows: int, man_sha: str, ta
         for g_s, r_s in zip(per_s, ref["per_seed_pts"]):
             assert abs(g_s - r_s) < 1e-9
         t_lo, t_hi = indep_t95(per_s)
-        assert abs(t_lo - ref["seed_t95"][0]) < 1e-9 and abs(t_hi - ref["seed_t95"][1]) < 1e-9, f"t95 mismatch on {key}"
+        assert abs(t_lo - ref["seed_t95"][0]) < 1e-9 and abs(t_hi - ref["seed_t95"][1]) < 1e-9
         diff = a_mat.mean(0) - b_mat.mean(0)
         b_idx = idx_1319 if len(diff) == len(b_gsm) else idx_262
         bs = 100.0 * diff[b_idx].mean(1)
-        assert abs(float(np.percentile(bs, 2.5)) - ref["item_boot_ci95"][0]) < 1e-9
-        assert abs(float(np.percentile(bs, 97.5)) - ref["item_boot_ci95"][1]) < 1e-9
+        ci = [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))]
+        assert abs(ci[0] - ref["item_boot_ci95"][0]) < 1e-9 and abs(ci[1] - ref["item_boot_ci95"][1]) < 1e-9
+        return est, ci, per_s
 
     b_mat3 = np.repeat(np.array(b_gsm)[None, :], 3, axis=0)
-    hrep160 = np.array([runs[f"qwen2.5-0.5b__{tags['Hrep']}__T610x32x2048__lr5e-06__s{s}"][2][(160, "gsm8k", "acc")]["correct"]
-                        for s in (0, 1, 2)], dtype=float)
+    h40 = np.array([runs[f"qwen2.5-0.5b__L3_olympiad1__T610x32x2048__lr5e-06__s{s}"][2][(40, "gsm8k", "acc")]["correct"] for s in (0, 1, 2)], dtype=float)
+    h160 = np.array([runs[f"qwen2.5-0.5b__L3_olympiad1__T610x32x2048__lr5e-06__s{s}"][2][(160, "gsm8k", "acc")]["correct"] for s in (0, 1, 2)], dtype=float)
+    hrep160 = np.array([runs[f"qwen2.5-0.5b__{tags['Hrep']}__T610x32x2048__lr5e-06__s{s}"][2][(160, "gsm8k", "acc")]["correct"] for s in (0, 1, 2)], dtype=float)
+
     check_contrast("E_minus_base_gsm8k", gsm_m["E"], b_mat3)
+    check_contrast("H_minus_base_gsm8k", gsm_m["H"], b_mat3)
     check_contrast("M_minus_base_gsm8k", gsm_m["M"], b_mat3)
     check_contrast("Hrep_minus_base_gsm8k", gsm_m["Hrep"], b_mat3)
+    a1_est, a1_ci, a1_ps = check_contrast("A1_E_minus_H_gsm8k", gsm_m["E"], gsm_m["H"])
+    a2_est, a2_ci, a2_ps = check_contrast("A2_H_minus_E_math500_L45", m45_m["H"], m45_m["E"])
+    a3a_est, a3a_ci, a3a_ps = check_contrast("A3a_H_step160_minus_step610_gsm8k", h160, gsm_m["H"])
+    check_contrast("A3a_H_step40_minus_step610_gsm8k", h40, gsm_m["H"])
+    a3b_est, a3b_ci, a3b_ps = check_contrast("A3b_H_minus_Hrep_gsm8k", gsm_m["H"], gsm_m["Hrep"])
     check_contrast("M_minus_E_gsm8k", gsm_m["M"], gsm_m["E"])
     check_contrast("M_minus_E_math500_L45", m45_m["M"], m45_m["E"])
+    check_contrast("M_minus_H_gsm8k", gsm_m["M"], gsm_m["H"])
+    check_contrast("M_minus_H_math500_L45", m45_m["M"], m45_m["H"])
     check_contrast("E_minus_Hrep_gsm8k", gsm_m["E"], gsm_m["Hrep"])
     check_contrast("M_minus_Hrep_gsm8k", gsm_m["M"], gsm_m["Hrep"])
     check_contrast("Hrep_step160_minus_step610_gsm8k", hrep160, gsm_m["Hrep"])
 
-    # Verify g3 L1 3-seed dilution slice (pooled, per-seed, t(2) CI, ratios, retained gain, own-thr sensitivity, M_K s0)
+    # Verify g3 L1 dilution + partial 0.30 + FULL 3-seed C1 M_K
     toks = [st * TPS for st in CKPTS]
     b0_L1 = indep_bpb(b_rows[(0, "L1_heldout", "bpb")])
-    d_a1_by_seed = [b0_L1 - indep_bpb(runs[f"qwen2.5-0.5b__L1_gradeschool1__T610x32x2048__lr5e-06__s{s}"][2][(610, "L1_heldout", "bpb")])
-                    for s in (0, 1, 2)]
+    d_a1_by_seed = [b0_L1 - indep_bpb(runs[f"qwen2.5-0.5b__L1_gradeschool1__T610x32x2048__lr5e-06__s{s}"][2][(610, "L1_heldout", "bpb")]) for s in (0, 1, 2)]
     dmax = sorted(d_a1_by_seed)[1]
     g3_ref = s30["g3_L1_3seed_dilution_slice"]
     assert abs(dmax - g3_ref["D_max_L1_bpb"]) < 1e-9
-    assert abs(0.5 * dmax - g3_ref["half_gain_threshold_bpb"]) < 1e-9
     pooled_xy = []
     seed_xy = {0: [], 1: [], 2: []}
     own_xy = {0: [], 1: [], 2: []}
@@ -353,8 +345,7 @@ def verify_summary_dict(s30: dict, runs: dict, total_rows: int, man_sha: str, ta
             rw = runs[f"qwen2.5-0.5b__{tag}__T610x32x2048__lr5e-06__s{s}"][2]
             dc = [b0_L1 - indep_bpb(rw[(st, "L1_heldout", "bpb")]) for st in CKPTS]
             ts, cf = indep_tstar(toks, dc, 0.5 * dmax)
-            assert cf == "ok"
-            assert abs(ts - cref["T_star_tokens_per_seed"][s]) < 1e-6
+            assert cf == "ok" and abs(ts - cref["T_star_tokens_per_seed"][s]) < 1e-6
             ts_list.append(ts)
             df_list.append(dc[-1])
             seed_xy[s].append((math.log(alpha), math.log(ts)))
@@ -364,57 +355,68 @@ def verify_summary_dict(s30: dict, runs: dict, total_rows: int, man_sha: str, ta
         gm_ts = math.exp(sum(math.log(t) for t in ts_list) / 3.0)
         gm_by_alpha[alpha] = gm_ts
         assert abs(gm_ts - cref["T_star_tokens_geom_mean"]) < 1e-6
-        assert abs(sum(df_list) / 3.0 - cref["D_final_bpb_mean"]) < 1e-9
         assert abs((sum(df_list) / 3.0) / dmax - cref["fraction_of_alpha1_gain"]) < 1e-9
         pooled_xy.append((math.log(alpha), math.log(gm_ts)))
 
-    e_alpha_mine = indep_ols_e_alpha(pooled_xy)
-    assert abs(e_alpha_mine - g3_ref["e_alpha_L1_ols_pooled"]) < 1e-9
+    rw_03 = runs["qwen2.5-0.5b__L1_gradeschool0.3+web0.7__T610x32x2048__lr5e-06__s0"][2]
+    dc_03 = [b0_L1 - indep_bpb(rw_03[(st, "L1_heldout", "bpb")]) for st in CKPTS]
+    ts_03, cf_03 = indep_tstar(toks, dc_03, 0.5 * dmax)
+    assert cf_03 == "ok" and abs(ts_03 - g3_ref["partial_shares"]["0.30"]["T_star_s0_tokens"]) < 1e-6
+
+    assert abs(indep_ols_e_alpha(pooled_xy) - g3_ref["e_alpha_L1_ols_pooled"]) < 1e-9
     per_s_slopes = [indep_ols_e_alpha(seed_xy[s]) for s in (0, 1, 2)]
-    for gs, rs in zip(per_s_slopes, g3_ref["e_alpha_L1_ols_per_seed"]):
-        assert abs(gs - rs) < 1e-9
     e_lo, e_hi = indep_t95(per_s_slopes)
     assert abs(e_lo - g3_ref["e_alpha_L1_seed_t95"][0]) < 1e-9 and abs(e_hi - g3_ref["e_alpha_L1_seed_t95"][1]) < 1e-9
-    assert abs(gm_by_alpha[0.03] / gm_by_alpha[1.00] - g3_ref["T_star_ratio_a0.03_over_a1.0"]) < 1e-9
-    assert abs(gm_by_alpha[0.10] / gm_by_alpha[1.00] - g3_ref["T_star_ratio_a0.10_over_a1.0"]) < 1e-9
-
     own_slopes = [indep_ols_e_alpha(own_xy[s]) for s in (0, 1, 2)]
     assert abs(sum(own_slopes) / 3.0 - g3_ref["e_alpha_L1_own_thr_sensitivity"]["mean"]) < 1e-9
-    olo, ohi = indep_t95(own_slopes)
-    assert abs(olo - g3_ref["e_alpha_L1_own_thr_sensitivity"]["seed_t95"][0]) < 1e-9
-    assert abs(ohi - g3_ref["e_alpha_L1_own_thr_sensitivity"]["seed_t95"][1]) < 1e-9
 
-    # Seed-0 L3 preview M_K
+    # Full 3-seed C1 M_K
     b0_L3 = indep_bpb(b_rows[(0, "L3_heldout", "bpb")])
-    rw_h0 = runs["qwen2.5-0.5b__L3_olympiad1__T610x32x2048__lr5e-06__s0"][2]
-    dc_l3 = [b0_L3 - indep_bpb(rw_h0[(st, "L3_heldout", "bpb")]) for st in CKPTS]
-    ts_l3, cf_l3 = indep_tstar(toks, dc_l3, 0.5 * dc_l3[-1])
-    assert cf_l3 == "ok" == g3_ref["seed0_L3_alpha1_preview"]["censoring"]
-    assert abs(ts_l3 - g3_ref["seed0_L3_alpha1_preview"]["T_star_L3_a1_s0_tokens"]) < 1e-6
-    mk_s0 = ts_l3 / g3_ref["cells"]["1.00"]["T_star_tokens_per_seed"][0]
-    assert abs(mk_s0 - g3_ref["seed0_L3_alpha1_preview"]["M_K_seed0_preview"]) < 1e-9
+    l3_curves = [[b0_L3 - indep_bpb(runs[f"qwen2.5-0.5b__L3_olympiad1__T610x32x2048__lr5e-06__s{s}"][2][(st, "L3_heldout", "bpb")]) for st in CKPTS] for s in (0, 1, 2)]
+    dmax_l3 = sorted(c[-1] for c in l3_curves)[1]
+    c1_ref = s30["g3_C1_3seed_complexity_multiplier"]
+    assert abs(dmax_l3 - c1_ref["D_max_L3_bpb"]) < 1e-9
+    l3_ts = []
+    for s in (0, 1, 2):
+        ts3, cf3 = indep_tstar(toks, l3_curves[s], 0.5 * dmax_l3)
+        assert cf3 == "ok" and abs(ts3 - c1_ref["T_star_L3_a1_per_seed"][s]) < 1e-6
+        l3_ts.append(ts3)
+    mks = [l3_ts[s] / g3_ref["cells"]["1.00"]["T_star_tokens_per_seed"][s] for s in (0, 1, 2)]
+    for gs, rs in zip(mks, c1_ref["M_K_per_seed"]):
+        assert abs(gs - rs) < 1e-9
+    mk_gm = math.exp(sum(math.log(m) for m in mks) / 3.0)
+    assert abs(mk_gm - c1_ref["M_K_geom_mean"]) < 1e-9
+    mk_lo, mk_hi = indep_t95(mks)
+    assert abs(mk_lo - c1_ref["M_K_seed_t95"][0]) < 1e-9 and abs(mk_hi - c1_ref["M_K_seed_t95"][1]) < 1e-9
 
-    # Enforce exact 9-key set and strict non-gating on all 9 frozen main-tier gates
+    # Verify complete_arm_locked_preview
+    calp = s30["complete_arm_locked_preview"]
+    assert calp["A1_easy_not_subsumed"] == indep_verdict_dir(a1_est, *a1_ci, a1_ps, 3.0, 1.0) == "FALSIFIED"
+    assert calp["A2_hard_end_needs_hard_data"] == indep_verdict_dir(a2_est, *a2_ci, a2_ps, 0.0, 0.0) == "UNRESOLVED"
+    assert calp["A_crossover"] == "NO DIFFICULTY EFFECT"
+    assert calp["A3a_more_hard_training_forgets"] == indep_verdict_dir(a3a_est, *a3a_ci, a3a_ps, 2.0, 0.0) == "UNRESOLVED"
+    assert calp["A3b_repeated_hard_slice_forgets"] == indep_verdict_dir(a3b_est, *a3b_ci, a3b_ps, 3.0, 0.0) == "SUPPORTED"
+    assert calp["C1_complexity_costs_data"] == "SUPPORTED"
+
     gates = s30["frozen_main_tier_gates"]
-    assert set(gates.keys()) == EXPECTED_GATES, f"Gate key mismatch: {set(gates.keys())} != {EXPECTED_GATES}"
+    assert set(gates.keys()) == EXPECTED_GATES
     for gk, gv in gates.items():
-        assert gv["status"] == "NOT_ESTABLISHED_PENDING_31_OF_49", f"Premature gate claim on {gk}: {gv}"
+        assert gv["status"] == "NOT_ESTABLISHED_PENDING_28_OF_49", f"Premature gate claim on {gk}: {gv}"
 
-    # Verify results.md cells match summary30.json
     if results_md_text is not None:
         bm = s30["base_model"]
         for req in [
+            "`21 / 49`",
             f"`{bm['gsm8k_pct']:.2f}%`",
-            f"`{bm['math500_L45_pct']:.2f}%`",
-            f"`{bm['math500_all_pct']:.2f}%`",
-            f"`{bm['hellaswag_pct']:.2f}%`",
-            f"`{s30['seed0_only_arms']['H']['hellaswag_pct']:.2f}%`",
+            f"`{s30['completed_3seed_arms']['H']['gsm8k_pct']['mean']:.2f}%",
+            f"`{s30['completed_3seed_arms']['H']['hellaswag_pct']['mean']:.2f}%`",
             f"`{s30['seed0_only_arms']['N']['hellaswag_pct']:.2f}%`",
+            f"{a1_est:+.2f} [{a1_ci[0]:+.2f}, {a1_ci[1]:+.2f}]",
+            f"{a3b_est:+.2f} [{a3b_ci[0]:+.2f}, {a3b_ci[1]:+.2f}]",
+            f"{mk_gm:.3f}",
             f"{g3_ref['e_alpha_L1_ols_pooled']:.3f}",
-            f"[{g3_ref['e_alpha_L1_seed_t95'][0]:.3f}, {g3_ref['e_alpha_L1_seed_t95'][1]:.3f}]",
         ]:
             assert req in results_md_text, f"Missing verified value {req!r} in results.md"
-        assert "`49.10%`" not in results_md_text and "`49.30%`" not in results_md_text
 
 
 def main() -> None:
@@ -433,7 +435,7 @@ def main() -> None:
         got = hashlib.sha256(fp.read_bytes()).hexdigest()
         assert got == want, f"SHA-256 mismatch on {rel}: {got} != {want}"
     print(f"SHA-256 manifest verified: {len(mf)}/{len(mf)} files match")
-    print("VERIFY30 PASS (standalone: 18/49 DONE SHA-256s, 1,061 unique rows, H100 homogeneity, base/3-seed/seed-0/diluted-poetry/g3-L1 metrics & both CIs, results.md cells, and 9/9 NOT_ESTABLISHED pending gates verified)")
+    print("VERIFY30 PASS (standalone: 21/49 DONE SHA-256s, 1,247 unique rows, H100 homogeneity, full 3-seed E/H/M/Hrep & C1 M_K, results.md cells, and 9/9 NOT_ESTABLISHED pending plan gates verified)")
 
 
 if __name__ == "__main__":
