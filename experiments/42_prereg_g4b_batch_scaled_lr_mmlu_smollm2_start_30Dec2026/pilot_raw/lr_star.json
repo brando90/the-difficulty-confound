@@ -1,0 +1,34 @@
+{
+  "lr_star": 0.0001,
+  "abort": false,
+  "selected": {
+    "lr": 0.0001,
+    "cal_nll_0": 2.347236,
+    "cal_nll_final": 2.196367,
+    "eligible": true,
+    "file": "pilot_smollm2_360m_s42000_B32_none_a1.0_lr1e-04.csv"
+  },
+  "candidates": [
+    {
+      "lr": 3e-05,
+      "cal_nll_0": 2.347236,
+      "cal_nll_final": 2.306678,
+      "eligible": true,
+      "file": "pilot_smollm2_360m_s42000_B32_none_a1.0_lr3e-05.csv"
+    },
+    {
+      "lr": 0.0001,
+      "cal_nll_0": 2.347236,
+      "cal_nll_final": 2.196367,
+      "eligible": true,
+      "file": "pilot_smollm2_360m_s42000_B32_none_a1.0_lr1e-04.csv"
+    },
+    {
+      "lr": 0.0003,
+      "cal_nll_0": 2.347236,
+      "cal_nll_final": 2.222399,
+      "eligible": true,
+      "file": "pilot_smollm2_360m_s42000_B32_none_a1.0_lr3e-04.csv"
+    }
+  ]
+}

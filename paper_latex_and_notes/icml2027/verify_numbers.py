@@ -310,6 +310,21 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
         f"${sm41['extrap_B128_masked_cut_vs_2d_powerlaw']*100:.1f}\\%\\,[{sm41_ci['extrap_B128_masked_cut_vs_2d_powerlaw'][0]*100:.1f}\\%, {sm41_ci['extrap_B128_masked_cut_vs_2d_powerlaw'][1]*100:.1f}\\%]$",
     ])
 
+    S42 = json.loads((ROOT / "experiments/42_prereg_g4b_batch_scaled_lr_mmlu_smollm2_start_30Dec2026/summary42.json").read_text())
+    p42, ci42 = S42["primary"]["point"], S42["primary"]["ci95"]
+    must_seq(sec_d2, "Exp 42 batch-scaled LR G4b NE, e_B sign flip, G2 supported", [
+        "Exp~42 then pre-registered a McCandlish-style batch-scaled follow-up",
+        "$0/60$ cens.",
+        f"$-103.6\\%\\,[{ci42['extrap_B128_masked_cut_vs_2d_powerlaw'][0]*100:.1f}\\%, {ci42['extrap_B128_masked_cut_vs_2d_powerlaw'][1]*100:.1f}\\%]$",
+        f"$e_B=-0.076\\,[{ci42['e_B_tobit'][0]:.3f}, {ci42['e_B_tobit'][1]:.3f}]$",
+        f"$-140.0\\%\\,[{ci42['extrap_B128_masked_cut_vs_blind'][0]*100:.1f}\\%, {ci42['extrap_B128_masked_cut_vs_blind'][1]*100:.1f}\\%]$",
+        f"$0.184\\,[{ci42['e_alpha_masked_B128_tobit'][0]:.3f}, {ci42['e_alpha_masked_B128_tobit'][1]:.3f}]$",
+    ])
+    if abs(p42["extrap_B128_masked_cut_vs_2d_powerlaw"] + 1.036018) > 5e-4:
+        fails.append("Exp 42 G4b point estimate drifted from summary42.json")
+    if S42["gates"]["G4b_extrap_B128_vs_2d_powerlaw"] != "NOT_ESTABLISHED":
+        fails.append("Exp 42 G4b gate is not NOT_ESTABLISHED")
+
     # 5. Mandatory statements & Appendix Table 3 row-by-row checks
     must_in(tex, "Mandatory Impact Statement", "\\section*{Impact Statement}")
     must_in(tex, "Mandatory AI Disclosure Statement", "\\section*{AI Disclosure Statement}")
@@ -329,6 +344,9 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
     r41 = app_lines.get("Exp 41", "")
     if f"G1 ${q41['e_B_tobit']:.3f}/{sm41['e_B_tobit']:.3f}$" not in r41 or "G4b vs.\\ 2D-PL $+19.8\\%/-149.6\\%$" not in r41 or not r41.endswith("& Q3 5/6, Sm 4/6 Supp.; G4b NE \\\\"):
         fails.append(f"BAD Table 3 Exp 41 row: {r41!r}")
+    r42 = app_lines.get("Exp 42", "")
+    if "G4b vs.\\ 2D-PL $-103.6\\%$" not in r42 or not r42.endswith("& G2 Supp.; G1/G4a/G4b NE \\\\"):
+        fails.append(f"BAD Table 3 Exp 42 row: {r42!r}")
     r30 = app_lines.get("Exps 28, 30", "")
     want_r30_frag = f"{S30['n_done_registry']}/{S30['n_total_registry']} DONE"
     want_r30_ea = f"e_\\alpha{{=}}{g3_30['e_alpha_L1_ols_pooled']:.3f}$; {S30['n_pending_registry']}/{S30['n_total_registry']} queued"

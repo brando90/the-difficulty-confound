@@ -65,7 +65,7 @@ def test_verify42_standalone_and_negative_mutations():
         lambda d: d["primary"]["point"].__setitem__("e_B_tobit", 0.999),
         lambda d: d["primary"]["point"].__setitem__("extrap_B128_masked_cut_vs_2d_powerlaw", 0.999),
         lambda d: d["gates"].__setitem__("G4b_extrap_B128_vs_2d_powerlaw", "SUPPORTED" if d["gates"]["G4b_extrap_B128_vs_2d_powerlaw"] != "SUPPORTED" else "NOT_ESTABLISHED"),
-        lambda d: d["primary"]["holm_p_boot"].__setitem__("G4b_extrap_B128_vs_2d_powerlaw", 1.0),
+        lambda d: d["primary"]["holm_p_boot"].__setitem__("G4b_extrap_B128_vs_2d_powerlaw", 0.0),
     ]:
         bad = copy.deepcopy(s42)
         mut(bad)
