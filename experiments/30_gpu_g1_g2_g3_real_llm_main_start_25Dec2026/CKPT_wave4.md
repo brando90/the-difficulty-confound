@@ -3,7 +3,7 @@
 **Doc link:** <https://github.com/brando90/the-difficulty-confound/blob/main/experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/CKPT_wave4.md>
 
 Created: 12-30-2026 22:08 CST
-Last updated: 12-30-2026 22:13 CST
+Last updated: 12-30-2026 22:21 CST
 
 ## Goal
 Measure cross-domain transfer at fixed training budget, preserving all frozen gates.
@@ -24,3 +24,4 @@ None.
 ## Log
 12-30-2026 22:08 CST -- Froze the new harvest analysis before reading new metric rows.
 12-30-2026 22:13 CST -- Verified all 65 new rows after freeze f81b80f2. Restored the transfer from its raw runner log after the log viewer truncated one line.
+12-30-2026 22:21 CST -- Independent archive reader agrees with the registry. Combined suite 15/15 after isolating the verifier import. Analysis scripts ready for the final check.

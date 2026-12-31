@@ -40,3 +40,49 @@ def test_corruption(error):
     payload["DONE"] = (("0" * 64 if error == "sha" else sha) + "  metrics.jsonl\n").encode()
     with pytest.raises(ValueError):
         inv.validate(spec, payload, sha, evals)
+
+
+def test_zero_denominator_and_one_bad_draw():
+    import numpy as np
+    import analyze_wave4 as analyze
+    # At D = 1, a loss increase of .5 gives -.5 and E-H = .25 gives +.25.
+    points = analyze.summarize(np.array([2., 2.5, 2.75, 1.]))
+    assert points == {"D": 1., "B1": -.5, "B2": .25}
+    boot = analyze.intervals(np.array([[2., 2.5, 2.75, 1.], [2., 2.5, 2.75, 2.]]))
+    assert boot["nonpositive_D"] == 1 and boot["B1"] is None and boot["B2"] is None
+
+
+def test_paired_whole_books_and_seeds():
+    import numpy as np
+    import analyze_wave4 as analyze
+    # Identical book-level improvements despite extreme within-book differences.
+    unit = np.array([0, 0, 1, 1])
+    sizes = np.array([1, 2, 1, 2])
+    loss = np.array([[4., 4., 4., 4.], [3., 6., 7., 4.], [4., 7., 8., 5.], [3., 3., 3., 3.]])
+    bits = np.stack([loss, loss + 2]) * sizes
+    ci = analyze.bootstrap(bits, sizes, unit, 200, 7, True)
+    assert ci["B1"]["ci97.5"] == [-1., -1.]
+    assert ci["B2"]["ci97.5"] == [1., 1.]
+
+
+def test_transfer_recovery_requires_matching_job_and_digest():
+    import base64
+    import io
+    import zipfile
+    from harvest import recover
+    data = b"test archive part"
+    message = ("SHERLOCK_OUTPUT_BEGIN_sample\n" + base64.b64encode(data).decode() +
+               '\nSHERLOCK_OUTPUT_END_sample\nSHERLOCK_RECEIPT_sample={"exit_code":0}\n')
+    log = io.BytesIO()
+    with zipfile.ZipFile(log, "w") as archive:
+        archive.writestr("0_command.txt", message)
+    assert recover(log.getvalue(), "sample", inv.digest(data)) == data
+    with pytest.raises((ValueError, IndexError)):
+        recover(log.getvalue(), "other", inv.digest(data))
+    with pytest.raises(ValueError):
+        recover(log.getvalue(), "sample", "0" * 64)
+
+
+def test_independent_inventory():
+    import verify_wave4 as verify
+    assert inv.load()[0] == verify.read_inputs()[0]
