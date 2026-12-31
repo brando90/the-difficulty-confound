@@ -1,0 +1,71 @@
+{
+  "as_of_utc": "2026-12-31T04:10:22+00:00",
+  "n_done_registry": 22,
+  "n_total_registry": 49,
+  "n_pending_registry": 27,
+  "n_failed_registry": 0,
+  "missing": [
+    "qwen2.5-0.5b__L1_gradeschool0.3+web0.7__T610x32x2048__lr5e-06__s1",
+    "qwen2.5-0.5b__L1_gradeschool0.3+web0.7__T610x32x2048__lr5e-06__s2",
+    "qwen2.5-0.5b__L2_competition0.03+web0.97__T610x32x2048__lr5e-06__s0",
+    "qwen2.5-0.5b__L2_competition0.03+web0.97__T610x32x2048__lr5e-06__s1",
+    "qwen2.5-0.5b__L2_competition0.03+web0.97__T610x32x2048__lr5e-06__s2",
+    "qwen2.5-0.5b__L2_competition0.1+web0.9__T610x32x2048__lr5e-06__s0",
+    "qwen2.5-0.5b__L2_competition0.1+web0.9__T610x32x2048__lr5e-06__s1",
+    "qwen2.5-0.5b__L2_competition0.1+web0.9__T610x32x2048__lr5e-06__s2",
+    "qwen2.5-0.5b__L2_competition0.3+web0.7__T610x32x2048__lr5e-06__s0",
+    "qwen2.5-0.5b__L2_competition0.3+web0.7__T610x32x2048__lr5e-06__s1",
+    "qwen2.5-0.5b__L2_competition0.3+web0.7__T610x32x2048__lr5e-06__s2",
+    "qwen2.5-0.5b__L2_competition1__T610x32x2048__lr5e-06__s0",
+    "qwen2.5-0.5b__L2_competition1__T610x32x2048__lr5e-06__s1",
+    "qwen2.5-0.5b__L2_competition1__T610x32x2048__lr5e-06__s2",
+    "qwen2.5-0.5b__L3_olympiad0.03+web0.97__T610x32x2048__lr5e-06__s0",
+    "qwen2.5-0.5b__L3_olympiad0.03+web0.97__T610x32x2048__lr5e-06__s1",
+    "qwen2.5-0.5b__L3_olympiad0.03+web0.97__T610x32x2048__lr5e-06__s2",
+    "qwen2.5-0.5b__L3_olympiad0.1+web0.9__T610x32x2048__lr5e-06__s0",
+    "qwen2.5-0.5b__L3_olympiad0.1+web0.9__T610x32x2048__lr5e-06__s1",
+    "qwen2.5-0.5b__L3_olympiad0.1+web0.9__T610x32x2048__lr5e-06__s2",
+    "qwen2.5-0.5b__L3_olympiad0.3+web0.7__T610x32x2048__lr5e-06__s0",
+    "qwen2.5-0.5b__L3_olympiad0.3+web0.7__T610x32x2048__lr5e-06__s1",
+    "qwen2.5-0.5b__L3_olympiad0.3+web0.7__T610x32x2048__lr5e-06__s2",
+    "qwen2.5-0.5b__poetry1__T610x32x2048__lr5e-06__s1",
+    "qwen2.5-0.5b__poetry1__T610x32x2048__lr5e-06__s2",
+    "qwen2.5-0.5b__web1__T610x32x2048__lr5e-06__s1",
+    "qwen2.5-0.5b__web1__T610x32x2048__lr5e-06__s2"
+  ],
+  "failed": [],
+  "claimed": [],
+  "queue": [
+    "57067274_[44-45,47-48%8] tdc_g1g2 PENDING 0:00 (Priority)",
+    "57067278_[7-8,15-35%8] tdc_g3 PENDING 0:00 (Priority)"
+  ],
+  "plan_progress": {
+    "g1": {
+      "n_done": 14,
+      "n_total": 16
+    },
+    "g2": {
+      "n_done": 9,
+      "n_total": 13
+    },
+    "g3": {
+      "n_done": 14,
+      "n_total": 37
+    }
+  },
+  "new_ids": [
+    "qwen2.5-0.5b__poetry1__T610x32x2048__lr5e-06__s0"
+  ],
+  "gates": {
+    "A1": "NOT_ESTABLISHED_PENDING_27_OF_49",
+    "A2": "NOT_ESTABLISHED_PENDING_27_OF_49",
+    "A_crossover": "NOT_ESTABLISHED_PENDING_27_OF_49",
+    "A3a": "NOT_ESTABLISHED_PENDING_27_OF_49",
+    "A3b": "NOT_ESTABLISHED_PENDING_27_OF_49",
+    "B1": "NOT_ESTABLISHED_PENDING_27_OF_49",
+    "B2": "NOT_ESTABLISHED_PENDING_27_OF_49",
+    "C1": "NOT_ESTABLISHED_PENDING_27_OF_49",
+    "C2": "NOT_ESTABLISHED_PENDING_27_OF_49"
+  },
+  "total_unique_metric_rows": 1312
+}
