@@ -16,6 +16,8 @@ How much does measured task difficulty change with controlled training exposure,
 
 **12-30-2026 · Wave 4.** [Experiment 30](experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/wave4/results.md) compares math training with direct poetry exposure on the same held-out books to test whether harder training transfers across domains.
 
+**12-31-2026 · Wave 5.** The [Experiment 30 offline reconciliation](experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/wave5/README.md) tracks the matched seeds needed to distinguish training exposure from cross-domain difficulty at a fixed budget.
+
 ## Core hypothesis
 
 Targeted training can substantially reduce apparent difficulty, including on held-out examples. If so, benchmark difficulty should be interpreted relative to a model's training history and evaluation conditions.
