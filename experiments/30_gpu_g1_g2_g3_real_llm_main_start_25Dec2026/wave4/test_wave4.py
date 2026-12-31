@@ -86,3 +86,15 @@ def test_transfer_recovery_requires_matching_job_and_digest():
 def test_independent_inventory():
     import verify_wave4 as verify
     assert inv.load()[0] == verify.read_inputs()[0]
+
+
+def test_last_receipt_preserves_all_done_cells_before_cutoff():
+    from datetime import datetime
+    def receipt(path):
+        data = json.loads(inv.files_from(inv.HERE / path)["receipt.json"])
+        return datetime.fromisoformat(data.pop("as_of_utc")), data
+
+    early, snapshot = receipt("raw/part00.tar.xz")
+    final, last = receipt("cutoff.tar.xz")
+    assert early < final < datetime.fromisoformat("2026-12-31T04:49:10+00:00")
+    assert snapshot == last

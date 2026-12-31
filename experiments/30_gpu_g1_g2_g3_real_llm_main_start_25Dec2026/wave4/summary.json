@@ -1,0 +1,180 @@
+{
+  "inventory": {
+    "as_of_utc": "2026-12-31T04:10:22+00:00",
+    "n_done_registry": 22,
+    "n_total_registry": 49,
+    "n_pending_registry": 27,
+    "n_failed_registry": 0,
+    "missing": [
+      "qwen2.5-0.5b__L1_gradeschool0.3+web0.7__T610x32x2048__lr5e-06__s1",
+      "qwen2.5-0.5b__L1_gradeschool0.3+web0.7__T610x32x2048__lr5e-06__s2",
+      "qwen2.5-0.5b__L2_competition0.03+web0.97__T610x32x2048__lr5e-06__s0",
+      "qwen2.5-0.5b__L2_competition0.03+web0.97__T610x32x2048__lr5e-06__s1",
+      "qwen2.5-0.5b__L2_competition0.03+web0.97__T610x32x2048__lr5e-06__s2",
+      "qwen2.5-0.5b__L2_competition0.1+web0.9__T610x32x2048__lr5e-06__s0",
+      "qwen2.5-0.5b__L2_competition0.1+web0.9__T610x32x2048__lr5e-06__s1",
+      "qwen2.5-0.5b__L2_competition0.1+web0.9__T610x32x2048__lr5e-06__s2",
+      "qwen2.5-0.5b__L2_competition0.3+web0.7__T610x32x2048__lr5e-06__s0",
+      "qwen2.5-0.5b__L2_competition0.3+web0.7__T610x32x2048__lr5e-06__s1",
+      "qwen2.5-0.5b__L2_competition0.3+web0.7__T610x32x2048__lr5e-06__s2",
+      "qwen2.5-0.5b__L2_competition1__T610x32x2048__lr5e-06__s0",
+      "qwen2.5-0.5b__L2_competition1__T610x32x2048__lr5e-06__s1",
+      "qwen2.5-0.5b__L2_competition1__T610x32x2048__lr5e-06__s2",
+      "qwen2.5-0.5b__L3_olympiad0.03+web0.97__T610x32x2048__lr5e-06__s0",
+      "qwen2.5-0.5b__L3_olympiad0.03+web0.97__T610x32x2048__lr5e-06__s1",
+      "qwen2.5-0.5b__L3_olympiad0.03+web0.97__T610x32x2048__lr5e-06__s2",
+      "qwen2.5-0.5b__L3_olympiad0.1+web0.9__T610x32x2048__lr5e-06__s0",
+      "qwen2.5-0.5b__L3_olympiad0.1+web0.9__T610x32x2048__lr5e-06__s1",
+      "qwen2.5-0.5b__L3_olympiad0.1+web0.9__T610x32x2048__lr5e-06__s2",
+      "qwen2.5-0.5b__L3_olympiad0.3+web0.7__T610x32x2048__lr5e-06__s0",
+      "qwen2.5-0.5b__L3_olympiad0.3+web0.7__T610x32x2048__lr5e-06__s1",
+      "qwen2.5-0.5b__L3_olympiad0.3+web0.7__T610x32x2048__lr5e-06__s2",
+      "qwen2.5-0.5b__poetry1__T610x32x2048__lr5e-06__s1",
+      "qwen2.5-0.5b__poetry1__T610x32x2048__lr5e-06__s2",
+      "qwen2.5-0.5b__web1__T610x32x2048__lr5e-06__s1",
+      "qwen2.5-0.5b__web1__T610x32x2048__lr5e-06__s2"
+    ],
+    "failed": [],
+    "claimed": [],
+    "queue": [
+      "57067274_[44-45,47-48%8] tdc_g1g2 PENDING 0:00 (Priority)",
+      "57067278_[7-8,15-35%8] tdc_g3 PENDING 0:00 (Priority)"
+    ],
+    "plan_progress": {
+      "g1": {
+        "n_done": 14,
+        "n_total": 16
+      },
+      "g2": {
+        "n_done": 9,
+        "n_total": 13
+      },
+      "g3": {
+        "n_done": 14,
+        "n_total": 37
+      }
+    },
+    "new_ids": [
+      "qwen2.5-0.5b__poetry1__T610x32x2048__lr5e-06__s0"
+    ],
+    "gates": {
+      "A1": "NOT_ESTABLISHED_PENDING_27_OF_49",
+      "A2": "NOT_ESTABLISHED_PENDING_27_OF_49",
+      "A_crossover": "NOT_ESTABLISHED_PENDING_27_OF_49",
+      "A3a": "NOT_ESTABLISHED_PENDING_27_OF_49",
+      "A3b": "NOT_ESTABLISHED_PENDING_27_OF_49",
+      "B1": "NOT_ESTABLISHED_PENDING_27_OF_49",
+      "B2": "NOT_ESTABLISHED_PENDING_27_OF_49",
+      "C1": "NOT_ESTABLISHED_PENDING_27_OF_49",
+      "C2": "NOT_ESTABLISHED_PENDING_27_OF_49"
+    },
+    "total_unique_metric_rows": 1312
+  },
+  "matched_seeds": [
+    0
+  ],
+  "web_seeds": [
+    0
+  ],
+  "n_passages": 1000,
+  "n_books": 15,
+  "bytes": 1362924,
+  "arms": {
+    "base": {
+      "loss": 1.5445365469079715,
+      "gain": 0.0
+    },
+    "H": {
+      "loss": 1.56857365354121,
+      "gain": -0.024037106633238547
+    },
+    "E": {
+      "loss": 1.5705454702177084,
+      "gain": -0.02600892330973692
+    },
+    "P": {
+      "loss": 1.418226617677141,
+      "gain": 0.1263099292308305
+    },
+    "N": {
+      "loss": 1.5395108879695418,
+      "gain": 0.005025658938429656
+    }
+  },
+  "point": {
+    "D": 0.1263099292308305,
+    "B1": -0.19030258966665164,
+    "B2": 0.015610939603132002
+  },
+  "document": {
+    "draws": 10000,
+    "nonpositive_D": 0,
+    "D": {
+      "ci95": [
+        0.12314593259520396,
+        0.12951750540659188
+      ]
+    },
+    "B1": {
+      "ci95": [
+        -0.19627939322982613,
+        -0.184576474720416
+      ]
+    },
+    "B2": {
+      "ci95": [
+        0.011055963508308495,
+        0.020227805505720734
+      ]
+    }
+  },
+  "book": {
+    "draws": 20000,
+    "nonpositive_D": 0,
+    "D": {
+      "ci95": [
+        0.08761571622028519,
+        0.15595046046389457
+      ]
+    },
+    "B1": {
+      "ci95": [
+        -0.2541466160788672,
+        -0.15935182055095276
+      ],
+      "ci97.5": [
+        -0.2624767654733809,
+        -0.15700223811901404
+      ]
+    },
+    "B2": {
+      "ci95": [
+        0.0025016700715630607,
+        0.04323921034499774
+      ],
+      "ci97.5": [
+        0.0012860653430322383,
+        0.045888288486047375
+      ]
+    }
+  },
+  "leave_one_book_out": {
+    "D": [
+      0.10202429916417488,
+      0.1379954669239316
+    ],
+    "B1": [
+      -0.2294018399795872,
+      -0.17748742570368542
+    ],
+    "B2": [
+      0.01221460858620162,
+      0.03381502264497223
+    ]
+  },
+  "sensitivity": {
+    "E_minus_H_bpb_all_seeds": 0.0033641901140489127,
+    "target_D_at_B2_0.05": 0.06728380228097824,
+    "required_mean_remaining_gain": 0.03777073880605211
+  }
+}
