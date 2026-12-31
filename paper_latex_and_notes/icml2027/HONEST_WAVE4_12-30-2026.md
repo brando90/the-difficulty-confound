@@ -12,6 +12,12 @@
 
 **Award NO.** The current evidence supports a controlled counterexample. The large-model results do not establish either a general change in rankings or superior cost prediction against the strongest prespecified alternative.
 
+## What the new run settles
+
+On [1,000 passages in 15 held-out books](../../experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/wave4/summary.json), direct poetry training reduced prediction loss by 0.12631 bits per byte. Hard math increased loss by 0.02404. Relative to the direct gain, hard math scored −19.03% [−26.25%, −15.70%] against the base but +1.56% [0.13%, 4.59%] against easy math. These are Bonferroni-adjusted 97.5% intervals over 20,000 paired book resamples for Qwen2.5-0.5B, seed 0, after 39,976,960 tokens per full fine-tune. They cannot show that another seed would behave the same way.
+
+This matters for the interpretation of transfer. A model can beat the one trained on easier material simply by losing less of its starting ability. Neither math model improved poetry prediction here. The three-seed math contrast puts the 5% point boundary at a mean gain of 0.03777 bits per byte for the two missing poetry seeds. The data cannot yet determine the final interval.
+
 ## What would change the verdict
 
 **#1 blocker, [Experiment 30](../../experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/wave4/results.md).** Finish the remaining 27 runs on the existing arrays. Require 49/49 valid outputs, three successful frozen plan verifications and all nine decisions reported. The new archive adds poetry seed 0, leaving seeds 1 and 2 unobserved. It does not move my [Wave 3 scores](HONEST_ICML2027_AND_AWARD_ASSESSMENT_12-30-2026.md).

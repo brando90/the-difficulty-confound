@@ -15,7 +15,7 @@
 11 & 12-29-2026 & 30 & 21/49 Sherlock H100 Qwen2.5-0.5B 40M-token runs verified: full 3-seed A1 FALSIFIED (-1.42 pp), A2 UNRESOLVED (+3.18 pp), A3b SUPPORTED (+12.69 pp H-Hrep), C1 SUPPORTED (MK=2.583), L1 eAlpha=0.271; 28/49 queued. \\
 12 & 12-29-2026 & 41 & Pre-registered MMLU replication (210 runs, PREREG.md eb8a48ed, Holm-Bonferroni m=6, 0 pct cens): G1/G2/G4a/G5 Supp. on BOTH Qwen3-0.6B and SmolLM2-360M (eB=0.670/0.719, masked B=128 0.272/0.245, vs blind +81.1/+80.1 pct, text-masked +0.577/+0.523, pHolm=0.0003), G3 Supp. on Qwen3 (+0.227), G4b vs 2D power law NE (+19.8 pct / -149.6 pct). \\
 13 & 12-30-2026 & 42 & Pre-registered batch-scaled LR on SmolLM2-360M MMLU (60 runs, PREREG 961f1350) leaves G4b NE at -103.6 pct vs 2D power law and G4a NE at -140.0 pct; pre-registered eB=-0.076 is NE, with 17/20 B=128 runs crossing in the first optimizer step; G2 0.184 remains SUPPORTED. \\
-14 & 12-30-2026 & 30 & Experiment 30 adds the first poetry training run. The archive now covers 22/49 runs and 1,312 metric rows. All nine plan decisions remain open. \\
+14 & 12-30-2026 & 30 & Hard math beats easy math on one matched seed, but both increase poetry loss. All nine decisions remain open at 22/49 runs. \\
 \bottomrule
 \end{longtable}
 
@@ -86,5 +86,5 @@
 
 \clearpage
 \section{Does math training improve poetry prediction?}
-\ResultMeta{14}{30}{12-30-2026 22:13}{30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026}
+\ResultMeta{14}{30}{12-30-2026 22:47}{30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026}
 \input{results/30_math_poetry_transfer}

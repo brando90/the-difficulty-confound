@@ -5,9 +5,9 @@ for paper_latex_and_notes/icml2027/00_main.tex & 00_main_icml2027.pdf.
 Checks:
   1. Section- and row-anchored dynamic verification of reported numbers, sample sizes,
      subtraction orders, CIs, and gate verdicts across Tracks A, B, D (10M g1s3 re-grade,
-     Exp 28, Exp 30 21/49 interim, Exp 31, Exp 35, Exp 36, Exp 37, Exp 38, Exp 39 + post-hoc
+     Exp 28, Exp 30 22/49 interim, Exp 31, Exp 35, Exp 36, Exp 37, Exp 38, Exp 39 + post-hoc
      batch-aware 2D power-law comparator) and Appendix Table 3 (tab:app_ledger).
-  2. Built-in 10-case negative-mutation self-test proving that corrupting any tested claim,
+  2. Built-in negative-mutation self-test proving that corrupting any tested claim,
      censoring count, subtraction order, or Table 3 status fails verification.
   3. Double-blind anonymity (zero self-identifying or cluster strings outside References),
      strict ICML 8-page main-body cutoff (Sections 1-7, Impact Statement, and the ENTIRE
@@ -105,6 +105,7 @@ D29 = json.load(open(ROOT / "experiments/29_cosine_decay_vs_constant_alpha_elast
 EXP30 = ROOT / "experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026"
 S30 = json.loads((EXP30 / "summary30.json").read_text())  # immutable three-seed contrasts
 COVERAGE = json.loads((EXP30 / "wave4/inventory.json").read_text())
+WAVE4 = json.loads((EXP30 / "wave4/summary.json").read_text())
 DONE, TOTAL, PENDING = (COVERAGE[k] for k in ("n_done_registry", "n_total_registry", "n_pending_registry"))
 S36 = json.load(open(ROOT / "experiments/36_step_plus_token_dilution_theory_and_collapse_start_25Dec2026/summary36.json"))["collapse"]
 S37 = json.load(open(ROOT / "experiments/37_two_batch_anchor_identifiability_start_25Dec2026/summary37.json"))["exp26_splits"]["two_batch_B16_B128_to_B64"]
@@ -124,7 +125,8 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
     sec_a = tex.split("\\section{Controlled Reversals", 1)[1].split("\\section{Complexity, Shared Structure", 1)[0]
     sec_b = tex.split("\\section{Complexity, Shared Structure", 1)[1].split("\\section{Real Language Model Tests", 1)[0]
     sec_d = tex.split("\\section{Real Language Model Tests", 1)[1].split("\\section{Discussion and Limitations}", 1)[0]
-    sec_d1, sec_d2 = sec_d.split("\\paragraph{Step-plus-token dilution across four LLM configurations", 1)
+    sec_d1, cost_main = sec_d.split("\\paragraph{Can we forecast the cost of diluting the training data?", 1)
+    sec_d2 = tex.split(r"\label{app:cost}", 1)[1]
     sec_app = tex.split("\\appendix", 1)[1]
 
     def must_in(block: str, label: str, needle: str):
@@ -196,7 +198,7 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
         f"+{S37['m8_log_r2']:.3f}$, all-4 log-$R^2 = {S37['all4_log_r2']:.3f}$",
     ])
 
-    # 3. Track D part 1: 10M 3-seed re-grade + Exp 30 (21/49 interim) + Exp 28 seed-0
+    # 3. Track D part 1: 10M 3-seed re-grade + Exp 30 (22/49 interim) + Exp 28 seed-0
     r_5e6 = G1S3["readout"]["gsm8k_E_minus_H@5e-06"]
     r_2e5 = G1S3["readout"]["gsm8k_E_minus_H@2e-05"]
     r_int = G1S3["readout"]["gsm8k_interaction_lr"]
@@ -252,6 +254,47 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
         "Exp 30 main-tier plan-level gates strictly NOT_ESTABLISHED",
         f"Because {COVERAGE['n_pending_registry']}/{COVERAGE['n_total_registry']} main-tier runs remain queued, all official plan-level gates (A1--A3b, B1--B2, C1--C2) remain \\textsc{{not\\_established}}.",
     )
+
+    # Check both signs, endpoint levels, fit counts and the missing-seed boundary.
+    w = WAVE4
+    assert w["inventory"] == COVERAGE
+    assert w["matched_seeds"] == w["web_seeds"] == [0]
+    assert w["document"]["nonpositive_D"] == w["book"]["nonpositive_D"] == 0
+    poetry = sec_app.split(r"\label{app:poetry}", 1)[1].split(r"\label{app:cost}", 1)[0]
+
+    def pair(values, pct=False):
+        if pct:
+            return f"[{100*values[0]:.2f},{100*values[1]:.2f}]\\%"
+        return f"[{values[0]:.5f},{values[1]:.5f}]"
+
+    must_seq(sec_d1, "Exp 30 matched seed, D and both signed advantages", [
+        "Only seed 0 has a matching poetry run.",
+        f"reduces loss by $D={w['point']['D']:.5f}$ bpb",
+        f"hard math raises it by ${-w['arms']['H']['gain']:.5f}$ bpb",
+        f"${100*w['point']['B1']:+.2f}\\%$ relative to the base",
+        f"${100*w['point']['B2']:+.2f}\\%$ relative to easy math",
+        pair(w["book"]["B1"]["ci97.5"], True), pair(w["book"]["B2"]["ci97.5"], True),
+        f"{w['book']['draws']:,} paired whole-book draws", r"Bonferroni-adjusted 97.5\%",
+        "one fitted seed",
+    ])
+    must_seq(poetry, "Exp 30 held-out text and fit counts", [
+        f"{w['n_passages']:,} held-out passages from {w['n_books']} Gutenberg books",
+        f"{w['bytes']:,} bytes", "only matched training seed is 0",
+    ])
+    for tag, name in zip(("base", "H", "E", "P", "N"), ("Base model", "Hard math", "Easy math", "Poetry", "Web text")):
+        row = w["arms"][tag]
+        gain = f"{row['gain']:+.5f}" if tag != "base" else "0"
+        must_in(poetry, f"Exp 30 {name} loss and gain", f"{name} & ${row['loss']:.5f}$ & ${gain}$")
+    sensitivity = w["sensitivity"]
+    must_seq(poetry, "Exp 30 cluster intervals, omissions and threshold", [
+        "fig5_poetry_intervals.pdf",
+        f"{w['document']['draws']:,} passage draws or {w['book']['draws']:,} whole-book draws",
+        pair(w["document"]["D"]["ci95"]), pair(w["book"]["D"]["ci95"]),
+        "All draws give positive $D$.",
+        pair(w["leave_one_book_out"]["B1"], True), pair(w["leave_one_book_out"]["B2"], True),
+        f"{sensitivity['E_minus_H_bpb_all_seeds']:.8f}", f"{sensitivity['target_D_at_B2_0.05']:.8f}",
+        f"{sensitivity['required_mean_remaining_gain']:.8f}", "Neither comparison has a final verdict.",
+    ])
 
     # 4. Track D part 2: Exp 38, Exp 39, AND Exp 41 (MMLU)
     e38_t = S38["exploratory_test_nll_150"]
@@ -327,6 +370,21 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
         fails.append("Exp 42 G4b point estimate drifted from summary42.json")
     if S42["gates"]["G4b_extrap_B128_vs_2d_powerlaw"] != "NOT_ESTABLISHED":
         fails.append("Exp 42 G4b gate is not NOT_ESTABLISHED")
+
+    # The narrative in section 6 summarizes the detailed checks in Appendix C.
+    blind = "extrap_B128_masked_cut_vs_blind"
+    power = "extrap_B128_masked_cut_vs_2d_powerlaw"
+    must_seq(cost_main, "Section 6 forecast results and negative controls", [
+        "63 runs", f"{S38['base_nll']['test_minus_val_offset']:.3f}",
+        *[f"${100*m[blind]:.1f}\\%$" for m in (q3, g3)],
+        *[f"${100*v[0]:.1f}\\%$" for v in (pw_q, pw_g)],
+        *[f"${100*m[blind]:.1f}\\%$" for m in (q41, sm41)],
+        *[f"${100*m[power]:+.1f}\\%\\,[{100*ci[power][0]:.1f},{100*ci[power][1]:.1f}]\\%$"
+          for m, ci in ((q41, q41_ci), (sm41, sm41_ci))],
+        f"${-100*p42[power]:.1f}\\%$ higher", f"[{-100*ci42[power][1]:.1f},{-100*ci42[power][0]:.1f}]\\%",
+        f"${100*p42[blind]:.1f}\\%$",
+        f"$e_\\alpha={p42['e_alpha_masked_B128_tobit']:.3f}$",
+    ])
 
     # 5. Mandatory statements & Appendix Table 3 row-by-row checks
     must_in(tex, "Mandatory Impact Statement", "\\section*{Impact Statement}")
@@ -413,8 +471,13 @@ def verify_pdf_pages_and_fonts(pdf_text: str, fonts_out: str) -> tuple[int, list
 
 
 def run_negative_self_tests(tex: str, pdf_text: str, fonts_out: str) -> int:
-    """Verify all 9 Codex M4 deliberate corruptions + Page-9 spillover are caught."""
+    """Verify that deliberate corruptions + Page-9 spillover are caught."""
     tex_mutations = [
+        ("Poetry B1 reversed", r"$-19.03\%$ relative to the base", r"$+19.03\%$ relative to the base"),
+        ("Book CI moved across the ceiling", r"[0.13,4.59]\%", r"[0.13,5.59]\%"),
+        ("Seed 0 wrongly generalized", "Only seed 0 has a matching", "Each seed has a matching"),
+        ("B2 equality drift", "0.03777074", "0.00000001"),
+        ("Exp 42 direction reversed", r"$103.6\%$ higher", r"$103.6\%$ lower"),
         ("LR interaction +2.81 -> +99.81", "LR interaction $+2.81", "LR interaction $+99.81"),
         ("L1 censoring 0/9 -> 8/9", "$0/9$ censored", "$8/9$ censored"),
         ("M-E reversed to E-M", "\\text{M}-\\text{E} = +0.76", "\\text{E}-\\text{M} = +0.76"),

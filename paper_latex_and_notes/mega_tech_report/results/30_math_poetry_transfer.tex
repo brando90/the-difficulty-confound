@@ -1,30 +1,60 @@
 %% result-date: 12-30-2026
-%% result-time: 22:13
+%% result-time: 22:47
 %% experiment: 30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026
 %% title: Does math training improve poetry prediction?
 %% status: INTERIM
-%% headline: Experiment 30 adds the first poetry training run. The archive now covers 22/49 runs and 1,312 metric rows. All nine plan decisions remain open.
-\textbf{As of 12-30-2026.} The new reference is the first of three planned models trained exclusively on poetry.
-It allows a comparison with math training at the same token budget and seed.
-The remaining two poetry seeds are needed to measure training variability.
-The earlier 21-run record above is preserved.
+%% headline: Hard math beats easy math on one matched seed, but both increase poetry loss. All nine decisions remain open at 22/49 runs.
+\textbf{As of 12-30-2026.} Training on hard math raised poetry loss by 0.02404 bits per byte.
+Training directly on poetry lowered it by 0.12631.
+Both changes compare seed 0 with the same base model. Only one of three poetry seeds is available.
 
-\subsection*{What the archive covers}
-Every completed run has a matching metrics digest, full evaluation grid and the original data manifest.
-The math comparison covers 14/16 runs, the cross-domain comparison 9/13 and the mixture study 14/37.
-The plans reuse runs, including the untrained base.
-Their union covers 22 of 49 distinct runs, with no failures reported.
-The 27 missing runs keep all nine plan decisions at \textsc{not established}.
+\subsection*{How much of the direct gain transfers?}
+Each full fine-tune of \texttt{Qwen/Qwen2.5-0.5B} used 39,976,960 tokens over 610 updates on an H100 with AdamW, ten warmup steps and learning rate $5\times10^{-6}$.
+A math pilot selected the rate. We score 1,000 passages (1,362,924 bytes) in 15 Gutenberg books held out of fine-tuning. Pretraining exposure is unknown.
+Loss is total negative log probability in bits divided by bytes. Lower is better.
+Positive gains improve on the base.
 
-\subsection*{Measurement}
-Each trained model starts from \texttt{Qwen/Qwen2.5-0.5B} and sees 39,976,960 tokens over 610 updates on an H100.
-The optimizer is AdamW with ten warmup steps and learning rate $5\times10^{-6}$.
-The held-out set contains 1,000 passages from 15 Gutenberg books excluded from fine-tuning.
-Lower bits per byte means better prediction.
-For each model, the gain is base loss minus model loss.
-The proposed transfer ratios divide the hard-training gain and the hard-minus-easy gain by the gain from direct poetry training.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Training, seed 0 & Loss (bits per byte) & Base minus trained loss \\
+\midrule
+Base & 1.54454 & 0 \\
+Hard math & 1.56857 & $-0.02404$ \\
+Easy math & 1.57055 & $-0.02601$ \\
+Poetry & 1.41823 & $+0.12631$ \\
+Web & 1.53951 & $+0.00503$ \\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\href{https://github.com/brando90/the-difficulty-confound/commit/44b2528f}{Archive at 44b2528f}
+Divide both contrasts by the direct poetry gain $D$.
+The first asks if hard training helps. The second asks if it beats easy training.
+Both intervals in the last column adjust for two comparisons using Bonferroni.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Ratio & Estimate & Passage 95\% & Book 97.5\% \\
+\midrule
+(Base loss minus hard loss) / $D$ & $-0.19030$ & $[-0.19628,-0.18458]$ & $[-0.26248,-0.15700]$ \\
+(Easy loss minus hard loss) / $D$ & $+0.01561$ & $[0.01106,0.02023]$ & $[0.00129,0.04589]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Paired percentile intervals resample passages (10,000 draws) or whole books (20,000 draws), keeping byte weights. All draws have positive $D$.
+The intervals condition on one training seed. The easy-minus-hard loss averaged over all three math seeds is 0.00336419 bits per byte.
+The second ratio would equal 0.05 if the two missing poetry gains averaged 0.03777074. This calculation leaves their actual values open.
+
+\subsection*{What remains unresolved}
+The first poetry run added 65 rows to the previous archive, for 1,312 verified rows.
+The math, cross-domain and mixture plans cover 14/16, 9/13 and 14/37 runs respectively.
+They reuse runs and cover 22/49 distinct runs with no failures.
+All nine decisions remain \textsc{not established}.
+The interim plan followed the initial 21 runs and preceded the new retrieval.
+
+\href{https://github.com/brando90/the-difficulty-confound/commit/905b58dd}{Measurements at 905b58dd}
 \quad
 \href{https://github.com/brando90/the-difficulty-confound/commit/f81b80f2}{Analysis freeze at f81b80f2}
 \quad

@@ -146,7 +146,7 @@ We use \textsc{NE} for not established, \textsc{NS} for not supported, and \text
 \label{sec:track_a}
 
 \subsection{Answer- and Carry-Matched Reversals and Probes}
-On exact three-digit integer addition (two-hidden-layer ReLU MLPs, widths $32$--$384$, 8 paired seeds, $936$--$2{,}880$ fixed test items), changing only the training mixture reverses which items are harder (Table~\ref{tab:track_a}). Matching exact answer histograms (Study~03, 117 sums, 40 pairs/sum) yields width-averaged leads of $25.30\,[23.14, 27.26]$ pp ($90\%$ no-carry) and $24.58\,[22.88, 26.19]$ pp ($90\%$ two-carry), replicated on fresh seeds and width $384$ in Study~04 ($24.07 / 24.48$ pp). Matching both exact answers and $50\%/50\%$ per-column carry marginals (Study~06, cutting input-digit total variation $>11\times$ to $0.0398$) preserves pure compositional reversals of $22.35\,[20.60, 24.00]$ pp and $17.74\,[14.62, 21.12]$ pp.
+On exact three-digit integer addition (two-hidden-layer ReLU MLPs, widths $32$--$384$, 8 paired seeds, $936$--$2{,}880$ fixed test items), changing only the training mixture reverses which items are harder (Table~\ref{tab:track_a}). Matching exact answer histograms (Study~03, 117 sums, 40 pairs/sum) yields width-averaged leads of $25.30\,[23.14, 27.26]$ percentage points (pp) ($90\%$ no-carry) and $24.58\,[22.88, 26.19]$ pp ($90\%$ two-carry), replicated on fresh seeds and width $384$ in Study~04 ($24.07 / 24.48$ pp). Matching both exact answers and $50\%/50\%$ per-column carry marginals (Study~06, cutting input-digit total variation $>11\times$ to $0.0398$) preserves pure compositional reversals of $22.35\,[20.60, 24.00]$ pp and $17.74\,[14.62, 21.12]$ pp.
 
 \begin{table}[!t]
 \centering
@@ -282,31 +282,71 @@ This comparison changes both the number of unique tokens and how often they repe
 
 \paragraph{Does math training transfer to poetry?}
 All four math-only mixtures increase held-out poetry loss relative to the base model, in bits per byte (bpb), averaged over three seeds (\texttt{E} $+0.0270\,[+0.0264, +0.0276]$, \texttt{H} $+0.0236$, \texttt{M} $+0.0189$, \texttt{Hrep} $+0.0822$ bpb; $90\%$--$97\%$ web-diluted $L_1$ shifts poetry by $-0.0024$ and $-0.0021$ bpb).
-% WAVE4RESULT
+Only seed 0 has a matching poetry run.
+Direct poetry training reduces loss by $D=0.12631$ bpb, whereas hard math raises it by $0.02404$ bpb.
+The hard-math gain as a share of $D$ is $-19.03\%$ relative to the base but $+1.56\%$ relative to easy math.
+The corresponding intervals are $[-26.25,-15.70]\%$ and $[0.13,4.59]\%$ (20,000 paired whole-book draws, Bonferroni-adjusted 97.5\% intervals).
+They quantify variation across books for one fitted seed (Appendix~\ref{app:poetry}).
 
 \paragraph{What does the time to learn measure?}
 On \texttt{g3} (conditional on pilot LR selection), 3-seed $L_3$ vs.\ $L_1$ at $\alpha{=}1$ yields complete 3-seed \textbf{C1} $M_K = 2.583$ ($t(2)$ $[2.556, 2.610]$, 3/3 $\ge 2.0$ $\Rightarrow$ the C1 support criterion is met, $1.600\text{M}$ vs.\ $0.619\text{M}$; compares different subdomains, familiarity, and thresholds $0.0328$ vs.\ $0.0121$ bpb, so it does not isolate pure intrinsic complexity), and 3-seed $L_1$ dilution ($\alpha \in \{0.03, 0.10, 1.00\}$, $0/9$ censored; $\alpha{=}0.30$ s0 at $0.730\text{M}$) gives $e_\alpha(L_1) = 0.271$ ($t(2)$ $[0.253, 0.288]$; own-threshold $0.271\,[0.254, 0.287]$; $33.3\times$ cut costs $2.68\times$ tokens, $83.5\%$ retained; seed-0 $\text{H}-\text{web} = +20.47\,[+17.51, +23.50]$ pp).
 Because 27/49 main-tier runs remain queued, all official plan-level gates (A1--A3b, B1--B2, C1--C2) remain \textsc{not\_established}.
 
-\paragraph{Step-plus-token dilution across four LLM configurations and two domains (Exps~38, 39, 41, 42).}
-In Exp~38 (\texttt{Qwen2.5-0.5B}, 63 runs), frozen $\varepsilon^\star{=}0.70$ gates were \textsc{not\_established} ($63/63$ right-censored, $+0.652$-nat GSM8K test--val offset); exploratory thresholds showed $e_B{=}0.831$, masked $e_\alpha(B{=}64){=}0.268\,[0.199, 0.383]$, WikiText $e_\alpha(B{=}32)$ $1.158$ vs.\ $0.985 < 1$, and mixed/adverse $B{=}32$ cuts (masked test $+16.7\%$, val $-3.8\%\,[-8.6\%, -1.0\%]$; WikiText $-26.0\%$ test, $-66.3\%$ val).
+\paragraph{Can we forecast the cost of diluting the training data?}
+We hold out batch size $B{=}128$ and fit on $B{=}8,32$.
+Equation~\eqref{eq:step_law} predicts the token count needed to reach a target loss.
+In the masked condition, non-target tokens occupy space in the batch but contribute no gradient.
+This isolates the cost of spending updates on fewer target examples.
+We measure root mean squared error in log token count.
+A positive percentage is the reduction in error relative to the named baseline, divided by that baseline's error.
+Intervals below resample five seed blocks (20,000 draws, 95\%).
+Appendix~\ref{app:cost} gives the full comparisons.
 
-Eliminating that offset on disjoint GSM8K \texttt{test} halves (\texttt{cal\_test} 659 items; \texttt{heldout\_test} 64 chunks, $16{,}320$ preds from 660 items, zero early stopping; linear-in-tokens crossing before $\log$, log-token invariant), Exp~39 (Appendix Figure~\ref{fig:exp39}, 210 runs, 5 seeds/model, $B\in\{8,32,128\}$, fixed LR, Tobit MLE) passes identical 3/5 gates on \texttt{Qwen2.5-3B} ($1/105$ cens.) and \texttt{Granite-3B-Code} ($0/105$ cens.): \textbf{G1} $e_B = 0.636\,[0.627, 0.644]$ and $0.619\,[0.608, 0.631]$; \textbf{G2} masked $e_\alpha(B{=}128) = 0.079\,[0.052, 0.107]$ and $0.136\,[0.090, 0.182]$; and \textbf{G4} held-out $B{=}128$ extrapolation cut $+86.4\%\,[+77.6\%, +92.3\%]$ and $+80.5\%\,[+75.5\%, +86.0\%]$ vs.\ batch-blind ($+70.6\%\,[+23.8\%, +87.8\%]$ / $+47.2\%\,[+3.2\%, +69.3\%]$ post-hoc vs.\ an unrestricted batch-aware 2D power law; $B{=}32$ interp.\ $+32.6\% / +40.2\%$), while \textbf{G3} ($+0.066 / +0.111$) and \textbf{G5} ($+0.148 / +0.041 < 0.05$) stay \textsc{NE}.
+\paragraph{Setting a reachable target.}
+None of the 63 runs reached the first target on \texttt{Qwen2.5-0.5B} (Exp~38).
+The base loss on GSM8K test text exceeded validation loss by $0.652$ nats.
+This left all runs right-censored.
+We retain the failed test and treat alternative targets as exploratory.
 
-Exp~41 (210 pre-registered runs, \texttt{PREREG.md}, exact log-linear crossing, $0/105$ and $0/105$ cens., fixed LR, Appendix Figure~\ref{fig:exp39}) evaluates full-sequence next-token NLL on 128 packed MMLU \texttt{test} chunks ($32{,}640$ preds from $14{,}015$ deduped items; not MC accuracy, nor a crossed $4{\times}2$ factorial) on \texttt{Qwen3-0.6B-Base} ($\Delta^\star{=}0.050$) and \texttt{SmolLM2-360M} ($\Delta^\star{=}0.055$): both pass \textbf{G1} ($0.670\,[0.631, 0.692]$ and $0.719\,[0.671, 0.748]$), \textbf{G2} ($0.272\,[0.215, 0.330]$ and $0.245\,[0.217, 0.274]$), \textbf{G4a} vs.\ batch-blind ($+81.1\%\,[+77.5\%, +86.1\%]$ and $+80.1\%\,[+77.3\%, +82.0\%]$), and \textbf{G5} active WikiText interference ($+0.577\,[+0.499, +0.662]$ and $+0.523\,[+0.475, +0.590]$), and \texttt{Qwen3-0.6B-Base} passes \textbf{G3} ($+0.227\,[+0.133, +0.379]$; \texttt{SmolLM2} $+0.073\,[-0.113, +0.248]$ \textsc{NE}; pre-registered $p_{\text{Holm}}=0.0003$ is the $6/20{,}001$ uncentered bootstrap tail floor, and all passing gates clear supplemental 5-seed zero-null $t(4)$ Holm $p \le 0.038$). Crucially, pre-registered \textbf{G4b} vs.\ the 3-parameter batch-aware 2D power law is \textsc{not\_established} on both MMLU models ($+19.8\%\,[-75.9\%, +61.5\%]$ on \texttt{Qwen3-0.6B-Base}, $-149.6\%\,[-502.2\%, -18.6\%]$ on \texttt{SmolLM2-360M}, where weak curvature and fixed-LR sub-unity $e_B$ favor a free exponent $\beta_B < 1$).
+In Exp~39, we instead used 659 GSM8K items for calibration and held out the other 660 for scoring.
+Only one of the 210 training runs was censored (105 runs per model).
+Against a forecast that ignores batch size, the error fell by $86.4\%$ on \texttt{Qwen2.5-3B} and $80.5\%$ on \texttt{Granite-3B-Code}.
+An exploratory comparison with a power law that also uses batch size gave smaller gains of $70.6\%$ and $47.2\%$.
 
-Exp~42 then pre-registered a McCandlish-style batch-scaled follow-up on \texttt{SmolLM2-360M} ($60$ runs, $0/60$ cens., $\text{lr}(B)=\text{lr}^\star\sqrt{B/32}$, $\text{lr}^\star{=}10^{-4}$): headline \textbf{G4b} remains \textsc{not\_established} at $-103.6\%\,[-134.5\%, -78.1\%]$; $e_B=-0.076\,[-0.097, -0.044]$ \textsc{NE}; \textbf{G4a} $-140.0\%\,[-163.6\%, -119.8\%]$ \textsc{NE}; $17/20$ $B{=}128$ runs cross $\Delta^\star$ in one step; masked \textbf{G2} $0.184\,[0.150, 0.218]$ \textsc{supported}.
+\paragraph{Does the advantage survive a stronger baseline?}
+We specified both comparisons in advance for Exp~41.
+Here we measured next-token loss on 128 chunks of general knowledge text from Massive Multitask Language Understanding (MMLU) (14,015 distinct items).
+All 210 runs reached their targets.
+Against the forecast that ignores batch size, the error fell by $81.1\%$ on \texttt{Qwen3-0.6B-Base} and $80.1\%$ on \texttt{SmolLM2-360M}.
+
+Against the batch-aware power law, the reductions were $+19.8\%\,[-75.9,61.5]\%$ and $-149.6\%\,[-502.2,-18.6]\%$, respectively.
+The interval for Qwen spans zero. The interval for SmolLM2 favors the power law.
+Neither model established the prespecified 15\% improvement.
+Because the model families and the text both change between experiments, we cannot attribute this difference to domain alone.
+
+\paragraph{Could the learning rate explain the loss?}
+In Exp~42 we scaled the learning rate with the square root of batch size for \texttt{SmolLM2-360M} (60 runs).
+Error was still $103.6\%$ higher than the power law's, with a 95\% interval of $[78.1,134.5]\%$.
+At $B{=}128$, 17 of 20 runs already crossed the target after a single update.
+This leaves little room to distinguish forecasts by counting steps.
+Even the forecast that ignores batch size outperformed Equation~\eqref{eq:step_law} here, with a relative error reduction for our model of $-140.0\%$.
+The estimated response to target share remained shallow ($e_\alpha=0.184$, $[0.150,0.218]$).
+That pattern alone does not identify the form of the cost law.
 
 \section{Discussion and Limitations}
 \label{sec:discussion}
 
 The addition experiment changes which problems are easy without changing the test set.
-The transfer experiments ask a different question: can a learner make up for missing examples by training on something else?
+Can a learner make up for missing examples by training on something else?
 A shared visual hierarchy helps in the image experiment, while the math-only mixtures increase prediction loss on poetry.
 Even when the remaining examples contribute no gradient, the token cost of dilution depends on how many optimizer steps the learner takes.
 
 \paragraph{Practical evaluation protocol.}
-Report learner capacity, mixture provenance, and batch/schedule regime ($B$ vs.\ $B_{\text{crit}}$) alongside headline scores; use starting-state probes ($D_{m_0}$) under heterogeneous histories (Studies~05, 07, 08); and test cross-mixture invariance before pooling IRT difficulties.
+Report model size, training mixture, batch size and learning rate alongside a difficulty ranking.
+If training histories differ, probe each starting model before fitting (Studies~05, 07, 08).
+Before pooling item difficulties, fit the ranking on one mixture and check how well it predicts responses under another.
+When comparing transfer, report changes from the starting model alongside differences between trained models.
+Otherwise the model that forgets less can appear to have learned a new skill.
 
 \paragraph{Limitations.}
 We control the training histories of the addition models, but the pretrained models arrive with unknown exposure.
@@ -375,5 +415,87 @@ Exps 28, 30 & Interim / Queued & \texttt{Qwen2.5-0.5B} 40M: 22/49 DONE (3-seed \
 \caption{\textbf{Four-family, two-domain pretrained-LLM step-plus-token dilution (Exps~39 \& 41, 420 pre-registered runs, 5 seeds/model).} Right-censored Gaussian Tobit share elasticity $e_\alpha$ (95\% 5-seed block bootstrap CIs) across GSM8K (top row, Exp~39: \texttt{Qwen2.5-3B} $1/105$ cens., \texttt{Granite-3B-Code} $0/105$ cens.) and MMLU (bottom row, Exp~41, \texttt{PREREG.md}, Holm-Bonferroni $m{=}6$: \texttt{Qwen3-0.6B-Base} and \texttt{SmolLM2-360M}, $0/105$ cens.\ each). All 4/4 families pass G1 ($e_B=0.619$--$0.719$), G2 (masked $B{=}128$: $0.079$--$0.272$), and G4a (vs.\ batch-blind $+80.1\%$--$+86.4\%$); both MMLU families pass G5 active interference ($+0.577/+0.523$) and \texttt{Qwen3-0.6B-Base} passes G3 ($+0.227$), while pre-registered G4b vs.\ 2D power law is \textsc{not\_established} on MMLU ($+19.8\%$ and $-149.6\%$).}
 \label{fig:exp39}
 \end{figure}
+
+\clearpage
+\section{Does beating easy math mean that hard math helps?}
+\label{app:poetry}
+
+Seed 0 gives a counterexample.
+On the same poems, the model trained on hard math predicts the next token better than the model trained on easy math.
+Both predict it worse than the starting model.
+Table~\ref{tab:poetry} shows why the choice of reference matters.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Prediction on 1,000 held-out passages from 15 Gutenberg books.}
+Each row uses the same 1,362,924 bytes. Loss is total negative log probability in bits divided by bytes, with lower values better.
+Gain is base loss minus trained loss. The only matched training seed is 0.
+The rows are point measurements. Figure~\ref{fig:poetry} shows uncertainty for the two comparisons.}
+\label{tab:poetry}
+\begin{tabular}{lrr}
+\toprule
+Training & Loss (bits per byte) & Gain (bits per byte) \\
+\midrule
+Base model & $1.54454$ & $0$ \\
+Hard math & $1.56857$ & $-0.02404$ \\
+Easy math & $1.57055$ & $-0.02601$ \\
+Poetry & $1.41823$ & $+0.12631$ \\
+Web text & $1.53951$ & $+0.00503$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Each full fine-tune starts from \texttt{Qwen2.5-0.5B} and uses 39,976,960 tokens in 610 updates of $32\times 2{,}048$ tokens on an H100, with AdamW, ten warmup steps and learning rate $5\times10^{-6}$.
+The pilot used seed 0 and math losses to choose the rate.
+The books were excluded from fine-tuning. We cannot rule out exposure during pretraining.
+We score each passage by supplying its true prefix at each token.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\textwidth]{figures/fig5_poetry_intervals.pdf}
+\caption{\textbf{Resampling books widens the uncertainty in both comparisons.}
+Points show the hard-math advantage on the held-out passages as a percentage of the direct poetry gain $D$.
+Positive values favor hard math. Note the different scales.
+Each row pairs the same resampled texts across models and retains byte weights.
+We use percentile intervals over 10,000 passage draws or 20,000 whole-book draws.
+The last row adjusts for two comparisons by Bonferroni. The dashed line marks the 5\% ceiling for the hard-over-easy advantage.
+All rows condition on seed 0.}
+\label{fig:poetry}
+\end{figure}
+
+\paragraph{Dependence within books.}
+The 95\% interval for $D$ expands from $[0.12315,0.12952]$ to $[0.08762,0.15595]$ bits per byte when we resample whole books.
+All draws give positive $D$.
+Leaving out one book at a time gives ranges of $[-22.94,-17.75]\%$ against the base and $[1.22,3.38]\%$ against easy math.
+
+\paragraph{Missing training seeds.}
+Across all three math seeds, easy loss minus hard loss averages $0.00336419$ bits per byte.
+The pooled ratio would equal $5\%$ at a mean direct gain of $0.06728380$, which requires an average gain of $0.03777074$ on the two missing poetry seeds.
+This identity makes no prediction about their values.
+We fixed the interim analysis after seeing the earlier math results and before retrieving the new poetry scores.
+The original plan requires all three seeds and a full registry. Neither comparison has a final verdict.
+
+\clearpage
+\section{Forecasts of training cost at an unseen batch size}
+\label{app:cost}
+We compare the token count needed to reach a fixed loss across batch sizes $B$ and target fractions $\alpha$.
+For a doubling of the batch size, the fitted token count changes by a factor of $2^{e_B}$ at full target share.
+For a halving of the target share, it changes by $2^{e_\alpha}$ at fixed batch size.
+We fit slopes in log space and use a right-censored Gaussian model to retain runs that never reach the threshold.
+A positive error reduction favors Equation~\eqref{eq:step_law}.
+Brackets give 95\% intervals from 20,000 bootstrap draws of paired training seeds, with three seeds in Exp~38 and five in the other studies.
+In each two-model comparison, results follow the order in which the models appear.
+
+\paragraph{The original calibration.}
+In Exp~38 (\texttt{Qwen2.5-0.5B}, 63 runs), frozen $\varepsilon^\star{=}0.70$ gates were \textsc{not\_established} ($63/63$ right-censored, $+0.652$-nat GSM8K test--val offset); exploratory thresholds showed $e_B{=}0.831$, masked $e_\alpha(B{=}64){=}0.268\,[0.199, 0.383]$, WikiText $e_\alpha(B{=}32)$ $1.158$ vs.\ $0.985 < 1$, and mixed/adverse $B{=}32$ cuts (masked test $+16.7\%$, val $-3.8\%\,[-8.6\%, -1.0\%]$; WikiText $-26.0\%$ test, $-66.3\%$ val).
+
+\paragraph{Calibration and evaluation on different GSM8K items.}
+Eliminating that offset on disjoint GSM8K \texttt{test} halves (\texttt{cal\_test} 659 items; \texttt{heldout\_test} 64 chunks, $16{,}320$ preds from 660 items, zero early stopping; linear-in-tokens crossing before $\log$, log-token invariant), Exp~39 (Appendix Figure~\ref{fig:exp39}, 210 runs, 5 seeds/model, $B\in\{8,32,128\}$, fixed LR, Tobit MLE) passes identical 3/5 gates on \texttt{Qwen2.5-3B} ($1/105$ cens.) and \texttt{Granite-3B-Code} ($0/105$ cens.): \textbf{G1} $e_B = 0.636\,[0.627, 0.644]$ and $0.619\,[0.608, 0.631]$; \textbf{G2} masked $e_\alpha(B{=}128) = 0.079\,[0.052, 0.107]$ and $0.136\,[0.090, 0.182]$; and \textbf{G4} held-out $B{=}128$ extrapolation cut $+86.4\%\,[+77.6\%, +92.3\%]$ and $+80.5\%\,[+75.5\%, +86.0\%]$ vs.\ batch-blind ($+70.6\%\,[+23.8\%, +87.8\%]$ / $+47.2\%\,[+3.2\%, +69.3\%]$ post-hoc vs.\ an unrestricted batch-aware 2D power law; $B{=}32$ interp.\ $+32.6\% / +40.2\%$), while \textbf{G3} ($+0.066 / +0.111$) and \textbf{G5} ($+0.148 / +0.041 < 0.05$) stay \textsc{NE}.
+
+\paragraph{Prespecified comparison on MMLU.}
+Exp~41 (210 pre-registered runs, \texttt{PREREG.md}, exact log-linear crossing, $0/105$ and $0/105$ cens., fixed LR, Appendix Figure~\ref{fig:exp39}) evaluates full-sequence next-token NLL on 128 packed MMLU \texttt{test} chunks ($32{,}640$ preds from $14{,}015$ deduped items; not MC accuracy, nor a crossed $4{\times}2$ factorial) on \texttt{Qwen3-0.6B-Base} ($\Delta^\star{=}0.050$) and \texttt{SmolLM2-360M} ($\Delta^\star{=}0.055$): both pass \textbf{G1} ($0.670\,[0.631, 0.692]$ and $0.719\,[0.671, 0.748]$), \textbf{G2} ($0.272\,[0.215, 0.330]$ and $0.245\,[0.217, 0.274]$), \textbf{G4a} vs.\ batch-blind ($+81.1\%\,[+77.5\%, +86.1\%]$ and $+80.1\%\,[+77.3\%, +82.0\%]$), and \textbf{G5} active WikiText interference ($+0.577\,[+0.499, +0.662]$ and $+0.523\,[+0.475, +0.590]$), and \texttt{Qwen3-0.6B-Base} passes \textbf{G3} ($+0.227\,[+0.133, +0.379]$; \texttt{SmolLM2} $+0.073\,[-0.113, +0.248]$ \textsc{NE}; pre-registered $p_{\text{Holm}}=0.0003$ is the $6/20{,}001$ uncentered bootstrap tail floor, and all passing gates clear supplemental 5-seed zero-null $t(4)$ Holm $p \le 0.038$). Crucially, pre-registered \textbf{G4b} vs.\ the 3-parameter batch-aware 2D power law is \textsc{not\_established} on both MMLU models ($+19.8\%\,[-75.9\%, +61.5\%]$ on \texttt{Qwen3-0.6B-Base}, $-149.6\%\,[-502.2\%, -18.6\%]$ on \texttt{SmolLM2-360M}, where weak curvature and fixed-LR sub-unity $e_B$ favor a free exponent $\beta_B < 1$).
+
+\paragraph{Learning rate sensitivity on MMLU.}
+Exp~42 then pre-registered a McCandlish-style batch-scaled follow-up on \texttt{SmolLM2-360M} ($60$ runs, $0/60$ cens., $\text{lr}(B)=\text{lr}^\star\sqrt{B/32}$, $\text{lr}^\star{=}10^{-4}$): headline \textbf{G4b} remains \textsc{not\_established} at $-103.6\%\,[-134.5\%, -78.1\%]$; $e_B=-0.076\,[-0.097, -0.044]$ \textsc{NE}; \textbf{G4a} $-140.0\%\,[-163.6\%, -119.8\%]$ \textsc{NE}; $17/20$ $B{=}128$ runs cross $\Delta^\star$ in one step; masked \textbf{G2} $0.184\,[0.150, 0.218]$ \textsc{supported}.
 
 \end{document}

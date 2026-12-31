@@ -332,11 +332,50 @@ def build_fig4() -> None:
     plt.close(fig)
 
 
+def build_fig5() -> None:
+    """The same fitted seed, resampling passages or whole books in pairs."""
+    src = ROOT / "experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/wave4/summary.json"
+    s = json.loads(src.read_text())
+    assert s["matched_seeds"] == [0] and s["book"]["nonpositive_D"] == s["document"]["nonpositive_D"] == 0
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 2.35), sharey=True)
+    rows = [
+        ("document", "ci95", r"Passages, 95\%", "#667085", "o"),
+        ("book", "ci95", r"Books, 95\%", "#066A6A", "s"),
+        ("book", "ci97.5", r"Books, 97.5\%", "#223B69", "D"),
+    ]
+    for ax, key, title, xlabel, limits, marks in [
+        (axes[0], "B1", "Hard math vs. base", "Base loss minus hard loss", (-30, 2), [-30, -20, -10, 0]),
+        (axes[1], "B2", "Hard math vs. easy math", "Easy loss minus hard loss", (-.4, 5.4), [0, 1, 2, 3, 4, 5]),
+    ]:
+        ax.set_axisbelow(True)
+        ax.grid(True, color="#e2e6eb", lw=.65)
+        ax.axvline(0, color="#333333", lw=1.0)
+        if key == "B2":
+            ax.axvline(5, color="#9e4a19", lw=1.2, ls="--")
+        for y, (method, ci, _, color, shape) in enumerate(rows):
+            lo, hi = np.array(s[method][key][ci]) * 100
+            point = s["point"][key] * 100
+            ax.errorbar(point, y, xerr=[[point-lo], [hi-point]], color=color,
+                        capsize=4, fmt=shape, ms=5.6, lw=2.0, capthick=1.6)
+        ax.set_yticks(range(3), [r[2] for r in rows])
+        ax.set_ylim(2.5, -.5)
+        ax.set_xlim(*limits)
+        ax.set_xticks(marks)
+        ax.tick_params(length=0, pad=5, labelsize=11)
+        ax.spines[:].set_visible(False)
+        ax.set_title(title, fontsize=13, pad=7)
+        ax.set_xlabel(xlabel + r" (\% of $D$)", fontsize=11)
+    fig.tight_layout(w_pad=2.)
+    fig.savefig(FIG_DIR / "fig5_poetry_intervals.pdf", metadata={"CreationDate": None})
+    plt.close(fig)
+
+
 def main() -> None:
     build_fig1()
     build_fig2()
     build_fig3()
     build_fig4()
+    build_fig5()
     print("ICML_FIGURES_TYPE1_OK")
 
 
