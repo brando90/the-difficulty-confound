@@ -12,10 +12,10 @@
 8 & 12-26-2026 & 38 & 63/63 Qwen2.5-0.5B runs verified; frozen test<=0.70 gates NE (63/63 cens, +0.652-nat test-val offset); exploratory test<=1.50 isolates masked step floor (eB=0.831, eAlpha 0.268->0.532) vs WikiText active interference (eAlpha>1). \\
 9 & 12-27-2026 & 39 & Both Qwen2.5-3B and Granite-3B-Code pass G1 (eB 0.636/0.619), G2 (masked eAlpha 0.079/0.136 at B=128), and G4 (+86.4/+80.5 pct extrap cut); G3/G5 NE. \\
 10 & 12-27-2026 & 40 & Dominant predictive coordinate flips by stage: Pre-train alignment+diversity (+50.2 pct), Post-train D0 (+22.8 pct) and step-floor B (+86.4/80.5 pct), RLVR headroom (+48.6 pct). \\
-11 & 12-29-2026 & 30 & 21/49 Sherlock H100 Qwen2.5-0.5B 40M-token runs verified: full 3-seed A1 FALSIFIED (-1.42 pp), A2 UNRESOLVED (+3.18 pp), A3b SUPPORTED (+12.69 pp H-Hrep), C1 SUPPORTED (MK=2.583), L1 eAlpha=0.271; 28/49 queued. \\
+11 & 12-29-2026 & 30 & 12-29 snapshot. 21/49 verified, 28 queued. Three-seed A1 met its falsification criterion. A2 was unresolved. A3b and C1 met their support criteria. Official decisions stayed open. See the 12-30 update below. \\
 12 & 12-29-2026 & 41 & Pre-registered MMLU replication (210 runs, PREREG.md eb8a48ed, Holm-Bonferroni m=6, 0 pct cens): G1/G2/G4a/G5 Supp. on BOTH Qwen3-0.6B and SmolLM2-360M (eB=0.670/0.719, masked B=128 0.272/0.245, vs blind +81.1/+80.1 pct, text-masked +0.577/+0.523, pHolm=0.0003), G3 Supp. on Qwen3 (+0.227), G4b vs 2D power law NE (+19.8 pct / -149.6 pct). \\
 13 & 12-30-2026 & 42 & Pre-registered batch-scaled LR on SmolLM2-360M MMLU (60 runs, PREREG 961f1350) leaves G4b NE at -103.6 pct vs 2D power law and G4a NE at -140.0 pct; pre-registered eB=-0.076 is NE, with 17/20 B=128 runs crossing in the first optimizer step; G2 0.184 remains SUPPORTED. \\
-14 & 12-30-2026 & 30 & Hard math beats easy math on one matched seed, but both increase poetry loss. All nine decisions remain open at 22/49 runs. \\
+14 & 12-30-2026 & 30 & 12-30 update. Hard math beats easy math on one matched seed, but both increase poetry loss. All nine decisions remain open at 22/49 runs. \\
 \bottomrule
 \end{longtable}
 

@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/the-difficulty-confound/blob/main/experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/wave4/results.md>
 
-**Status:** INTERIM · 22/49 complete. **Last updated:** 12-30-2026 22:51 CST.
+**Status:** INTERIM · 22/49 complete. **Last updated:** 12-30-2026 23:03 CST.
 
 **Hard math did less damage than easy math, but both hurt poetry prediction.** On the one matched seed, training directly on poetry reduced loss by 0.12631 bits per byte. Hard math raised it by 0.02404 and easy math by 0.02601. Resampling the books cannot tell us how the result varies across training seeds. All nine official decisions remain **NOT_ESTABLISHED**.
 
@@ -14,6 +14,7 @@
 | Analysis freeze | DONE | [f81b80f2](../PREREG.md) before new retrieval and analysis. Training had already begun and the previous archive was known. |
 | Harvest at 22:47:11 CST | DONE | [22/49 verified](inventory.json), 0 failed, 0 running claims, 1,312 unique rows. Poetry seed 0 adds 65. [Last receipt](cutoff.tar.xz) agrees with the earlier snapshot on every field except time. |
 | Interim analysis | DONE | [Numerical results](summary.json) and [independent replay](verify_wave4.py). No final test or new p-value. |
+| Independent review | DONE | [Light QA](../qa/qa_wave4.md), 1 model, 1 stage. Zero critical issues. All four reporting fixes checked. |
 | Frozen plans | PENDING | g1 14/16, g2 9/13, g3 14/37. Counts overlap. A1, A2, A crossover, A3a, A3b, B1, B2, C1 and C2 require 49/49 and the original verifiers. |
 
 ## Matched test set
@@ -47,6 +48,8 @@ Percentile bootstrap intervals pair the same draws across arms and retain byte w
 The [original plan](../../gpu/g2_cross_domain_math_vs_poetry/PLAN.md) requires B1 at most 0.10 with upper 95% endpoint below 0.25 for support, and a lower endpoint above 0.25 for falsification. B2 requires an upper endpoint at most 0.05 for support, and a lower endpoint above 0.05 with all seeds above 0.05 for falsification. Other outcomes are unresolved. These single-seed checks cannot decide either prediction. The [ICML disclosure](../PREREG.md#icml-2027-submission-form) is **Yes**.
 
 ## Reproduce and resume
+
+[Compare snapshots](../HOW_TO_READ_RESULTS.md) · [Eight-page paper and appendices](../../../paper_latex_and_notes/icml2027/00_main_icml2027.pdf) · [Technical report](../../../paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) · [Readiness assessment](../../../paper_latex_and_notes/icml2027/HONEST_WAVE4_12-30-2026.md)
 
 From the Experiment 30 folder run `python3 wave4/verify_wave4.py` and `python3 -m pytest -q test_exp30.py wave4/test_wave4.py`. [Checksums](ARTIFACT_SHA256.json) cover the new code, receipts and outputs.
 

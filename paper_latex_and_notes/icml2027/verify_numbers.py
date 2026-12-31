@@ -255,6 +255,10 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
         f"Because {COVERAGE['n_pending_registry']}/{COVERAGE['n_total_registry']} main-tier runs remain queued, all official plan-level gates (A1--A3b, B1--B2, C1--C2) remain \\textsc{{not\\_established}}.",
     )
 
+    must_in(tex.split(r"\section{Controlled Reversals", 1)[0], "Exp 30 framework method",
+            r"20,000 paired draws, Bonferroni-adjusted 97.5\% intervals conditional on seed 0")
+    must_in(sec_d1, "Exp 30 plan-specific method",
+            r"For the poetry ratios we report 97.5\% intervals from 20,000 paired whole-book draws.")
     # Check both signs, endpoint levels, fit counts and the missing-seed boundary.
     w = WAVE4
     assert w["inventory"] == COVERAGE
@@ -473,6 +477,7 @@ def verify_pdf_pages_and_fonts(pdf_text: str, fonts_out: str) -> tuple[int, list
 def run_negative_self_tests(tex: str, pdf_text: str, fonts_out: str) -> int:
     """Verify that deliberate corruptions + Page-9 spillover are caught."""
     tex_mutations = [
+        ("Mislabeled resampling unit", "20,000 paired whole-book draws.", "20,000 paired item draws."),
         ("Poetry B1 reversed", r"$-19.03\%$ relative to the base", r"$+19.03\%$ relative to the base"),
         ("Book CI moved across the ceiling", r"[0.13,4.59]\%", r"[0.13,5.59]\%"),
         ("Seed 0 wrongly generalized", "Only seed 0 has a matching", "Each seed has a matching"),

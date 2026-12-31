@@ -3,7 +3,7 @@
 **Doc link:** <https://github.com/brando90/the-difficulty-confound/blob/main/experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/CKPT_wave4.md>
 
 Created: 12-30-2026 22:08 CST
-Last updated: 12-30-2026 22:51 CST
+Last updated: 12-30-2026 23:03 CST
 
 ## Goal
 Measure cross-domain transfer at fixed training budget, preserving all frozen gates.
@@ -27,3 +27,5 @@ None.
 12-30-2026 22:21 CST -- Independent archive reader agrees with the registry. Combined suite 15/15 after isolating the verifier import. Analysis scripts ready for the final check.
 12-30-2026 22:47 CST -- Final check within 45 minutes, 22/49 complete. Hard math increased loss by 0.02404 bits per byte on the sole matched seed. All nine decisions remain NOT_ESTABLISHED. See [intervals](wave4/results.md).
 12-30-2026 22:50 CST -- Verified both final snapshot parts and removed only our temporary remote copies. No new jobs or servers. Independent recomputation passed.
+12-30-2026 22:56 CST -- Pushed the paper, ranked evidence and report at 2a3fbb07 after the measured results at 905b58dd.
+12-30-2026 23:03 CST -- [Light QA](qa/qa_wave4.md) found no critical issues. Fixed four reporting issues. All 26 tests, 680 checksums, 94 paper checks and 18 negative controls passed. Private Drive PDF checksums match. No further cluster polls.
