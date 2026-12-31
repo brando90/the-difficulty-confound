@@ -207,9 +207,10 @@ def build_fig3() -> None:
     d31 = json.loads((ROOT / "experiments/31_irt_difficulty_invariance_across_training_histories_start_11Dec2026/independent_recompute/recompute_results.json").read_text())
     d28 = json.loads((ROOT / "experiments/28_gpu_g1_main_seed0_harvest_start_02Dec2026/expt_v1/results/recompute28.json").read_text())
     s30 = json.loads((ROOT / "experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/summary30.json").read_text())
+    coverage = json.loads((ROOT / "experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/wave4/inventory.json").read_text())
     g1s3 = json.loads((ROOT / "experiments/gpu/g1_hard_to_easy_putnam_style_vs_gsm8k/results_3seed/regrade/g1s3_regrade_report.json").read_text())
 
-    fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.1))
+    fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.0), gridspec_kw={"width_ratios": [1, 1.12]})
 
     ax = axes[0]
     d1, d2 = d31["D1_c3000"]["G4a"], d31["D2_c3000"]["G4a"]
@@ -217,32 +218,33 @@ def build_fig3() -> None:
     w = 0.32
     same_ce = [d1["mean_CE_same"], d2["mean_CE_same"]]
     other_ce = [d1["mean_CE_other"], d2["mean_CE_other"]]
-    ax.bar(x_pos - w / 2, same_ce, width=w, color="#1b9e77", edgecolor="#333333", lw=0.6, label="Same-mixture CE")
-    ax.bar(x_pos + w / 2, other_ce, width=w, color="#d95f02", edgecolor="#333333", lw=0.6, label="Cross-mixture CE")
+    ax.bar(x_pos - w / 2, same_ce, width=w, color="#1b9e77", edgecolor="#333333", lw=0.6, label="Same mixture")
+    ax.bar(x_pos + w / 2, other_ce, width=w, color="#d95f02", edgecolor="#333333", lw=0.6, label="Other mixture")
     for i, (s, o, g) in enumerate([(same_ce[0], other_ce[0], d1["mean"]), (same_ce[1], other_ce[1], d2["mean"])]):
-        ax.text(i - w / 2, s + 0.018, f"{s:.3f}", ha="center", va="bottom", fontsize=9.0)
-        ax.text(i + w / 2, o + 0.018, f"{o:.3f}", ha="center", va="bottom", fontsize=9.0)
-        ax.text(i, max(s, o) + 0.09, f"Gap: +{g:.3f} nats", ha="center", va="bottom", fontsize=9.2, color="#b2182b")
+        ax.text(i - w / 2, s + 0.018, f"{s:.3f}", ha="center", va="bottom", fontsize=10.8)
+        ax.text(i + w / 2, o + 0.018, f"{o:.3f}", ha="center", va="bottom", fontsize=10.8)
+        ax.text(i, max(s, o) + 0.087, f"+{g:.3f} nats", ha="center", va="bottom", fontsize=11.2, color="#b2182b")
     ax.set_xticks(x_pos)
-    ax.set_xticklabels(["D1: Answer-Matched\n(Study 03, $r_x = -0.720$)", "D2: Carry-Matched\n(Study 06, $r_x = -0.343$)"], fontsize=9.0)
-    ax.set_ylim(0, 0.86)
-    ax.set_ylabel("Held-out cross-entropy (nats)", fontsize=9.6)
-    ax.set_title("(A) Rasch IRT Breakdown (Exp 31; WILD 2/26 NE)", fontsize=10.2)
-    ax.tick_params(axis="y", labelsize=8.8)
+    ax.set_xticklabels(["Answer matched", "Carry matched"], fontsize=10.8)
+    ax.set_ylim(0, 0.94)
+    ax.set_ylabel("Held-out cross-entropy (nats)", fontsize=11.5)
+    ax.set_title("(A) Transferring a Rasch fit", fontsize=12.4)
+    ax.tick_params(axis="y", labelsize=11.0)
+    ax.set_axisbelow(True)
     ax.grid(True, axis="y", alpha=0.45)
-    ax.legend(loc="upper right", fontsize=8.6, frameon=True)
+    ax.legend(loc="upper right", fontsize=10.6, frameon=True)
 
     ax = axes[1]
     desc28 = d28["descriptive"]
     c30 = s30["completed_3seed_contrasts"]
     lr_int = g1s3["readout"]["gsm8k_interaction_lr"]
     c_labels = [
-        "10M LR int. (3-seed)",
-        "40M GSM8K E - H (A1, 3s)",
-        "40M MATH L4-5 H - E (A2, 3s)",
-        "40M GSM8K M - E (3-seed)",
-        "40M GSM8K H - Hrep (A3b, 3s)",
-        "40M GSM8K H - web (s0 prev.)",
+        "10M: LR interaction",
+        "40M: easy $-$ hard",
+        "40M: hard $-$ easy (MATH)",
+        "40M: mixed $-$ easy",
+        "40M: fresh $-$ repeated",
+        "40M: hard $-$ web (seed 0)",
     ]
     c_vals = [
         float(lr_int["mean"]),
@@ -272,14 +274,15 @@ def build_fig3() -> None:
     )
     ax.axvline(0.0, color="black", lw=0.9)
     for y_i, v, ci in zip(y_pos, c_vals, c_cis):
-        ax.text(ci[1] + 0.55, y_i, f"{v:+.2f} pp", va="center", ha="left", fontsize=8.6)
+        ax.text(ci[1] + 0.55, y_i, f"{v:+.2f} pp", va="center", ha="left", fontsize=10.6)
     ax.set_yticks(y_pos)
-    ax.set_yticklabels(c_labels, fontsize=8.8)
+    ax.set_yticklabels(c_labels, fontsize=11.0)
     ax.invert_yaxis()
-    ax.set_xlim(-6.5, 31.0)
-    ax.set_xlabel(r"Accuracy contrast (pp; 95\% paired item-boot CI)", fontsize=9.6)
-    ax.set_title(f"(B) Qwen2.5-0.5B ({s30['n_done_registry']}/{s30['n_total_registry']} Done, {s30['n_pending_registry']}/{s30['n_total_registry']} Queued; Plan Gates NE)", fontsize=9.8)
-    ax.tick_params(axis="x", labelsize=8.8)
+    ax.set_xlim(-6.5, 34.0)
+    ax.set_xlabel(r"Test accuracy difference (pp, paired 95\% interval)", fontsize=11.5)
+    ax.set_title(f"(B) Qwen2.5-0.5B ({coverage['n_done_registry']}/{coverage['n_total_registry']} verified, {coverage['n_pending_registry']}/{coverage['n_total_registry']} pending)", fontsize=12.4)
+    ax.tick_params(axis="x", labelsize=11.0)
+    ax.set_axisbelow(True)
     ax.grid(True, axis="x", alpha=0.45)
 
     fig.tight_layout()

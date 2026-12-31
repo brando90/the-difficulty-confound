@@ -1,0 +1,31 @@
+%% result-date: 12-30-2026
+%% result-time: 22:13
+%% experiment: 30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026
+%% title: Does math training improve poetry prediction?
+%% status: INTERIM
+%% headline: Experiment 30 adds the first poetry training run. The archive now covers 22/49 runs and 1,312 metric rows. All nine plan decisions remain open.
+\textbf{As of 12-30-2026.} The new reference is the first of three planned models trained exclusively on poetry.
+It allows a comparison with math training at the same token budget and seed.
+The remaining two poetry seeds are needed to measure training variability.
+The earlier 21-run record above is preserved.
+
+\subsection*{What the archive covers}
+Every completed run has a matching metrics digest, full evaluation grid and the original data manifest.
+The math comparison covers 14/16 runs, the cross-domain comparison 9/13 and the mixture study 14/37.
+The plans reuse runs, including the untrained base.
+Their union covers 22 of 49 distinct runs, with no failures reported.
+The 27 missing runs keep all nine plan decisions at \textsc{not established}.
+
+\subsection*{Measurement}
+Each trained model starts from \texttt{Qwen/Qwen2.5-0.5B} and sees 39,976,960 tokens over 610 updates on an H100.
+The optimizer is AdamW with ten warmup steps and learning rate $5\times10^{-6}$.
+The held-out set contains 1,000 passages from 15 Gutenberg books excluded from fine-tuning.
+Lower bits per byte means better prediction.
+For each model, the gain is base loss minus model loss.
+The proposed transfer ratios divide the hard-training gain and the hard-minus-easy gain by the gain from direct poetry training.
+
+\href{https://github.com/brando90/the-difficulty-confound/commit/44b2528f}{Archive at 44b2528f}
+\quad
+\href{https://github.com/brando90/the-difficulty-confound/commit/f81b80f2}{Analysis freeze at f81b80f2}
+\quad
+\href{https://github.com/brando90/the-difficulty-confound/blob/main/experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/wave4/results.md}{Live results}

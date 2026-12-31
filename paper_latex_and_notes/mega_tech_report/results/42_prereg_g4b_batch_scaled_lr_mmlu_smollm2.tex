@@ -6,7 +6,9 @@
 \section*{Experiment 42: Batch-Scaled LR Follow-Up of Exp 41 G4b (12-30-2026)}
 Pre-registered at freeze commit \texttt{961f1350} (\texttt{PREREG.md}, Scientific Rigor 12) and executed on SNAP \texttt{mercury2} RTX A4000 GPUs: \texttt{HuggingFaceTB/SmolLM2-360M}, MMLU next-token NLL on $128$ packed $256$-token held-out chunks ($32{,}640$ preds; $14{,}015$ items; packing seed $42000$), pilot $\text{lr}^\star=10^{-4}$ on \texttt{cal\_val}, gated $\text{lr}(B)=\text{lr}^\star\sqrt{B/32}$, seeds $42101$--$42105$, $T_{\text{cap}}=524{,}288$, $0/60$ censored.
 \begin{itemize}
-\item Headline \textbf{G4b} vs.\ unrestricted 2D power law: $-103.6\%\,[-134.5\%, -78.1\%]$ (\textsc{not\_established}; $5/5$ seeds negative; Holm $m{=}4$ $p=1.00$). Historical Exp 41 fixed-LR control: $-149.6\%$.
-\item \textbf{G1} $e_B=-0.076\,[-0.097, -0.044]$ (\textsc{not\_established}). \textbf{G4a} $-140.0\%\,[-163.6\%, -119.8\%]$ (\textsc{not\_established}). \textbf{G2} $0.184\,[0.150, 0.218]$ (\textsc{supported}). Secondary G3 $+0.371\,[+0.296, +0.456]$. $17/20$ held-out $B{=}128$ runs cross $\Delta^\star$ inside the first optimizer step (first checkpoint $32{,}768$ tokens), so the negative $e_B$ sign is checkpoint-resolution limited.
+\item \textbf{G4b}. Relative to the unrestricted two-dimensional power law, the error reduction is $-103.6\%\,[-134.5\%, -78.1\%]$ (\textsc{not established}; $5/5$ seeds negative; Holm $m{=}4$ $p=1.00$). Historical Exp 41 fixed-LR control: $-149.6\%$.
+\item \textbf{G1} $e_B=-0.076\,[-0.097, -0.044]$ (\textsc{not established}). \textbf{G4a} $-140.0\%\,[-163.6\%, -119.8\%]$ (\textsc{not established}).
+\item \textbf{G2} $0.184\,[0.150, 0.218]$ (\textsc{supported}). Secondary G3 $+0.371\,[+0.296, +0.456]$.
+\item $17/20$ held-out $B{=}128$ runs cross $\Delta^\star$ inside the first optimizer step (first checkpoint $32{,}768$ tokens), so the negative $e_B$ sign is checkpoint-resolution limited.
 \item Equal-prominence conclusion: this pre-registered McCandlish-style LR schedule does not repair the MMLU G4b or G4a boundary. See \texttt{HOW\_TO\_READ\_RESULTS.md}.
 \end{itemize}

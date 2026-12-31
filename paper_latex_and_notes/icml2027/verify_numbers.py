@@ -102,7 +102,10 @@ D24 = json.load(open(ROOT / "experiments/24_similarity_alignment_complexity/expt
 D26 = json.load(open(ROOT / "experiments/26_batch_size_critical_batch_elasticity_start_01Dec2026/expt_v1/results/analysis.json"))
 D28 = json.load(open(ROOT / "experiments/28_gpu_g1_main_seed0_harvest_start_02Dec2026/expt_v1/results/recompute28.json"))
 D29 = json.load(open(ROOT / "experiments/29_cosine_decay_vs_constant_alpha_elasticity_start_03Dec2026/expt_v1/results/analysis.json"))
-S30 = json.load(open(ROOT / "experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/summary30.json"))
+EXP30 = ROOT / "experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026"
+S30 = json.loads((EXP30 / "summary30.json").read_text())  # immutable three-seed contrasts
+COVERAGE = json.loads((EXP30 / "wave4/inventory.json").read_text())
+DONE, TOTAL, PENDING = (COVERAGE[k] for k in ("n_done_registry", "n_total_registry", "n_pending_registry"))
 S36 = json.load(open(ROOT / "experiments/36_step_plus_token_dilution_theory_and_collapse_start_25Dec2026/summary36.json"))["collapse"]
 S37 = json.load(open(ROOT / "experiments/37_two_batch_anchor_identifiability_start_25Dec2026/summary37.json"))["exp26_splits"]["two_batch_B16_B128_to_B64"]
 S38 = json.load(open(ROOT / "experiments/38_pretrained_llm_step_plus_token_dilution_start_25Dec2026/summary38.json"))
@@ -215,22 +218,22 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
     must_seq(sec_d1, "Exp 30 denominators n=1,319, n=262, n=1,000", ["$n{=}1{,}319$", "$n{=}262$", "$n{=}1{,}000$"])
     must_in(
         sec_d1,
-        "Exp 30 counts 21/49 and sub-plan counts",
-        f"Exp~30, {S30['n_done_registry']}/{S30['n_total_registry']} runs complete, 0 failed: "
-        f"\\texttt{{g1}} {S30['plan_progress']['g1']['n_done']}/{S30['plan_progress']['g1']['n_total']}, "
-        f"\\texttt{{g2}} {S30['plan_progress']['g2']['n_done']}/{S30['plan_progress']['g2']['n_total']}, "
-        f"\\texttt{{g3}} {S30['plan_progress']['g3']['n_done']}/{S30['plan_progress']['g3']['n_total']}",
+        "Exp 30 coverage and sub-plan counts",
+        f"Exp~30, {COVERAGE['n_done_registry']}/{COVERAGE['n_total_registry']} runs complete, {COVERAGE['n_failed_registry']} failed: "
+        f"\\texttt{{g1}} {COVERAGE['plan_progress']['g1']['n_done']}/{COVERAGE['plan_progress']['g1']['n_total']}, "
+        f"\\texttt{{g2}} {COVERAGE['plan_progress']['g2']['n_done']}/{COVERAGE['plan_progress']['g2']['n_total']}, "
+        f"\\texttt{{g3}} {COVERAGE['plan_progress']['g3']['n_done']}/{COVERAGE['plan_progress']['g3']['n_total']}",
     )
     must_seq(sec_d1, "Exp 30 complete 3-seed H, E, M, A1, A2, A3a, A3b, Hrep, and poetry", [
         f"${S30['completed_3seed_arms']['H']['gsm8k_pct']['mean']:.2f}\\%$ GSM8K",
         f"$+{c30['H_minus_base_gsm8k']['estimate_pts']:.2f}\\,[+{c30['H_minus_base_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['H_minus_base_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp over base ${S30['base_model']['gsm8k_pct']:.2f}\\%$",
         f"${S30['completed_3seed_arms']['E']['gsm8k_pct']['mean']:.2f}\\%$",
         f"${S30['completed_3seed_arms']['M']['gsm8k_pct']['mean']:.2f}\\%$ ($\\text{{M}}-\\text{{E}} = +{c30['M_minus_E_gsm8k']['estimate_pts']:.2f}\\,[{c30['M_minus_E_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['M_minus_E_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp)",
-        f"\\textbf{{A1}} ($\\text{{E}}-\\text{{H}}$) $= {c30['A1_E_minus_H_gsm8k']['estimate_pts']:.2f}\\,[{c30['A1_E_minus_H_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['A1_E_minus_H_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp",
+        f"\\textbf{{A1}} ($\\text{{E}}-\\text{{H}}$) is ${c30['A1_E_minus_H_gsm8k']['estimate_pts']:.2f}\\,[{c30['A1_E_minus_H_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['A1_E_minus_H_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp",
         f"\\textbf{{A2}} (MATH-500 L4--5 $\\text{{H}}-\\text{{E}}$) $= +{c30['A2_H_minus_E_math500_L45']['estimate_pts']:.2f}\\,[{c30['A2_H_minus_E_math500_L45']['item_boot_ci95'][0]:.2f}, +{c30['A2_H_minus_E_math500_L45']['item_boot_ci95'][1]:.2f}]$ pp",
         f"\\textbf{{A3a}} (\\texttt{{H}} step 160 minus step 610) $= {c30['A3a_H_step160_minus_step610_gsm8k']['estimate_pts']:.2f}\\,[{c30['A3a_H_step160_minus_step610_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['A3a_H_step160_minus_step610_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp",
         f"step 160 minus step 610 $= +{c30['Hrep_step160_minus_step610_gsm8k']['estimate_pts']:.2f}\\,[+{c30['Hrep_step160_minus_step610_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['Hrep_step160_minus_step610_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp",
-        f"\\textbf{{A3b}} ($\\text{{H}}-\\text{{Hrep}}$) $= +{c30['A3b_H_minus_Hrep_gsm8k']['estimate_pts']:.2f}\\,[+{c30['A3b_H_minus_Hrep_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['A3b_H_minus_Hrep_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp",
+        f"\\textbf{{A3b}} ($\\text{{H}}-\\text{{Hrep}}$) is $+{c30['A3b_H_minus_Hrep_gsm8k']['estimate_pts']:.2f}\\,[+{c30['A3b_H_minus_Hrep_gsm8k']['item_boot_ci95'][0]:.2f}, +{c30['A3b_H_minus_Hrep_gsm8k']['item_boot_ci95'][1]:.2f}]$ pp",
         f"$+{p30_e['mean']:.4f}\\,[+{p30_e['item_boot_ci95'][0]:.4f}, +{p30_e['item_boot_ci95'][1]:.4f}]$",
         f"${p30_d10['mean']:.4f}$ and ${p30_d03['mean']:.4f}$ bpb",
     ])
@@ -247,7 +250,7 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
     must_in(
         sec_d1,
         "Exp 30 main-tier plan-level gates strictly NOT_ESTABLISHED",
-        f"Because {S30['n_pending_registry']}/{S30['n_total_registry']} main-tier runs remain queued, all official plan-level gates (A1--A3b, B1--B2, C1--C2) remain \\textsc{{not\\_established}}.",
+        f"Because {COVERAGE['n_pending_registry']}/{COVERAGE['n_total_registry']} main-tier runs remain queued, all official plan-level gates (A1--A3b, B1--B2, C1--C2) remain \\textsc{{not\\_established}}.",
     )
 
     # 4. Track D part 2: Exp 38, Exp 39, AND Exp 41 (MMLU)
@@ -348,8 +351,8 @@ def verify_tex_content(tex: str) -> tuple[int, list[str]]:
     if "G4b vs.\\ 2D-PL $-103.6\\%$" not in r42 or not r42.endswith("& G2 Supp.; G1/G4a/G4b NE \\\\"):
         fails.append(f"BAD Table 3 Exp 42 row: {r42!r}")
     r30 = app_lines.get("Exps 28, 30", "")
-    want_r30_frag = f"{S30['n_done_registry']}/{S30['n_total_registry']} DONE"
-    want_r30_ea = f"e_\\alpha{{=}}{g3_30['e_alpha_L1_ols_pooled']:.3f}$; {S30['n_pending_registry']}/{S30['n_total_registry']} queued"
+    want_r30_frag = f"{COVERAGE['n_done_registry']}/{COVERAGE['n_total_registry']} DONE"
+    want_r30_ea = f"e_\\alpha{{=}}{g3_30['e_alpha_L1_ols_pooled']:.3f}$; {COVERAGE['n_pending_registry']}/{COVERAGE['n_total_registry']} queued"
     if want_r30_frag not in r30 or want_r30_ea not in r30 or not r30.endswith("& Main tier NE \\\\"):
         fails.append(f"BAD Table 3 Exps 28, 30 row: {r30!r}")
 
@@ -370,7 +373,9 @@ def verify_pdf_pages_and_fonts(pdf_text: str, fonts_out: str) -> tuple[int, list
         checked += 1
         if re.search(rf"\b{re.escape(bad)}\b", non_ref_txt, re.IGNORECASE):
             fails.append(f"ANONYMITY_LEAK outside References: {bad!r}")
-    for stale in ["43/49", "36/49", "13/49", "18/49", "31/49", "10/16", "12/16", "8/37", "11/37"]:
+    for stale in ["43/49", "36/49", "13/49", "18/49", "31/49", "21/49", "28/49", "10/16", "12/16", "8/37", "11/37"]:
+        if stale in (f"{DONE}/{TOTAL}", f"{PENDING}/{TOTAL}"):
+            continue
         checked += 1
         if stale in pdf_text:
             fails.append(f"STALE_EXP30_COUNT in compiled PDF: {stale!r}")
@@ -382,12 +387,12 @@ def verify_pdf_pages_and_fonts(pdf_text: str, fonts_out: str) -> tuple[int, list
     if bad_fonts:
         fails.append("NON_TYPE1_FONT_DETECTED:\n" + "\n".join(bad_fonts))
 
-    # Strict page limit check: References on page <= 9 AND zero pre-References body prose lines on References page
+    # Strict page limit check: References on page 9 AND zero pre-References body prose lines on References page
     checked += 1
     if ref_page is None:
         fails.append("Could not locate References page in PDF")
-    elif ref_page > 9:
-        fails.append(f"MAIN_BODY_TOO_LONG: References start on page {ref_page} (must be <= 9)")
+    elif ref_page != 9:
+        fails.append(f"MAIN_BODY_LENGTH: References start on page {ref_page} (must be 9)")
     else:
         pre_ref_chunk = pages[ref_page - 1].split("References\n", 1)[0]
         body_spill_lines = [
@@ -400,8 +405,8 @@ def verify_pdf_pages_and_fonts(pdf_text: str, fonts_out: str) -> tuple[int, list
             fails.append(f"PRE_REF_BODY_SPILLOVER onto page {ref_page}: {body_spill_lines}")
 
     checked += 1
-    if ai_page is None or ai_page > 8:
-        fails.append(f"AI_DISCLOSURE_START_PAGE_TOO_LATE: {ai_page} (must be <= 8)")
+    if ai_page is None or ai_page != 8:
+        fails.append(f"AI_DISCLOSURE_PAGE: {ai_page} (must be 8)")
 
     meta = {"total_pages": len(pages) - 1, "ai_page": ai_page, "ref_page": ref_page, "n_fonts": len(font_lines)}
     return checked, fails, meta
@@ -418,8 +423,8 @@ def run_negative_self_tests(tex: str, pdf_text: str, fonts_out: str) -> int:
         ("Table 3 Exp 39 G3/5 NE -> Supp.", "& G1/2/4 Supp.; G3/5 NE \\\\", "& G1--G5 Supp. \\\\"),
         ("Table 3 Exp 41 G4b NE -> Supp.", "& Q3 5/6, Sm 4/6 Supp.; G4b NE \\\\", "& Q3 6/6, Sm 6/6 Supp. \\\\"),
         ("Exp 41 SmolLM2 G4b -149.6% -> +49.6%", "$-149.6\\%\\,[-502.2\\%, -18.6\\%]$", "$+49.6\\%\\,[-502.2\\%, -18.6\\%]$"),
-        ("Table 3 Exp 30 21/49 -> 49/49", "21/49 DONE", "49/49 DONE"),
-        ("Table 3 Exp 30 e_alpha 0.271 -> 0.971", "e_\\alpha{=}0.271$; 28/49 queued", "e_\\alpha{=}0.971$; 28/49 queued"),
+        ("Table 3 Exp 30 premature completion", f"{DONE}/{TOTAL} DONE", "49/49 DONE"),
+        ("Table 3 Exp 30 e_alpha 0.271 -> 0.971", "e_\\alpha{=}0.271$; " + f"{PENDING}/{TOTAL} queued", "e_\\alpha{=}0.971$; " + f"{PENDING}/{TOTAL} queued"),
         ("Table 3 Exp 30 Main tier NE -> Supp.", "& Main tier NE \\\\", "& Main tier Supp. \\\\"),
     ]
     for label, orig, bad in tex_mutations:
