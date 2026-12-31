@@ -14,6 +14,8 @@ Difficulty may be real, but observed failure alone does not establish that a tas
 
 How much does measured task difficulty change with controlled training exposure, while the skill being evaluated stays fixed?
 
+**12-30-2026 · Wave 4.** [Experiment 30](experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/wave4/results.md) compares math training with direct poetry exposure on the same held-out books to test whether harder training transfers across domains.
+
 ## Core hypothesis
 
 Targeted training can substantially reduce apparent difficulty, including on held-out examples. If so, benchmark difficulty should be interpreted relative to a model's training history and evaluation conditions.
