@@ -11,7 +11,16 @@ Design and gates: [PROTOCOL.md](PROTOCOL.md). Results: [RESULTS_exp17.md](RESULT
 
 **Experiment 17b (follow-up):** arm H rerun with coverage-matched easy pools. Design: [PROTOCOL_exp17b.md](PROTOCOL_exp17b.md). Results: [RESULTS_exp17b.md](RESULTS_exp17b.md). Code: [expt_v2_coverage/](expt_v2_coverage/) (`python run_v2.py --output results && python analyze_v2.py && python report_v2.py && python verify_v2.py`). Answer: once coverage is matched, hard-only no longer beats easy-only zero-shot on easy targets (gap closed ≈ 100%).
 
-**01-01-2027 · Offline tests.** Run Experiments 17 and 43 in separate Python processes. Each study has a `test_analyze.py` that imports its own `analyze.py`. A combined pytest invocation can load the other study's module. From the repository root, run these commands independently.
+**01-01-2027 · Offline tests.** Run Experiments 17 and 43 together from the repository root. The empty package marker distinguishes the two `test_analyze.py` files. Experiment 17 loads its original scripts by path under private names and restores the Python search path. Both orders work.
+
+```bash
+exp17=experiments/17_ginc_disjoint_support_and_hard_to_easy/expt_v1
+exp43=experiments/43_batch_exponent_checkpoint_resolution_start_01Jan2027
+python3 -B -m pytest -q "$exp17" "$exp43"
+python3 -B -m pytest -q "$exp43" "$exp17"
+```
+
+To run either study separately from the repository root, use its own command.
 
 ```bash
 (cd experiments/17_ginc_disjoint_support_and_hard_to_easy/expt_v1 && python3 -B -m pytest -q)

@@ -1,7 +1,10 @@
 """Experiment 17 additions to the HMM language: token regions and the far (shifted) copies."""
 import numpy as np
 
-import hmm as H
+if __package__:
+    from . import hmm as H
+else:
+    import hmm as H
 
 
 def test_region_candidate_stays_in_region():

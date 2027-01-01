@@ -5,7 +5,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
-import model as M
+if __package__:
+    from . import model as M
+else:
+    import model as M
 
 HERE = Path(__file__).resolve().parent
 CFG = json.loads((HERE / 'config.json').read_text())

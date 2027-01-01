@@ -4,16 +4,42 @@ import json
 import math
 import shutil
 import sys
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import analyze as A  # noqa: E402
-import run as R  # noqa: E402
+
+
+def load_study_module(name):
+    """Keep the pinned scripts' bare module names free for other studies."""
+    spec = spec_from_file_location(f"_exp17_{name}", HERE / f"{name}.py")
+    module = module_from_spec(spec)
+    # Both historical entry points prepend their directory to sys.path.
+    original = sys.path.copy()
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        sys.path[:] = original
+    return module
+
+
+A = load_study_module('analyze')
+R = load_study_module('run')
 
 COLS = R.ROW_COLS
+
+
+def test_analysis_import_preserves_other_studies():
+    search_path = sys.path.copy()
+    previous = sys.modules.get("analyze")
+    local = load_study_module("analyze")
+    assert Path(local.__file__) == HERE / "analyze.py"
+    assert sys.modules.get("analyze") is previous
+    assert previous is not A
+    assert sys.modules.get("run") is not R
+    assert sys.path == search_path
 
 
 def load_task_fixture(root):
@@ -122,7 +148,7 @@ def test_t_equiv():
 
 
 def test_report_runs(tmp_path):
-    import report
+    report = load_study_module('report')
     out = fake_results(tmp_path / 'r4', eta_near=0.8, eta_far=1.2, easy_gap=0.3)
     c = R.load_config()
     c['epsilon_star'] = 0.5
