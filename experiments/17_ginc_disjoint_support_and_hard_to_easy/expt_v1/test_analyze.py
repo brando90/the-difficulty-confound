@@ -16,10 +16,26 @@ import run as R  # noqa: E402
 COLS = R.ROW_COLS
 
 
+def load_task_fixture(root):
+    # run.py copies the prepared tasks into results unchanged for the grid.
+    tasks = root / 'prep' / 'tasks.json'
+    if not tasks.exists():
+        tasks = root / 'results' / 'tasks.json'
+    return json.loads(tasks.read_text())
+
+
+def test_task_fixture_prefers_local_prep(tmp_path):
+    for folder in ('results', 'prep'):
+        fixture = tmp_path / folder / 'tasks.json'
+        fixture.parent.mkdir()
+        fixture.write_text(json.dumps([folder]))
+        assert load_task_fixture(tmp_path) == [folder]
+
+
 def fake_results(tmp, eta_near, eta_far, easy_gap, Ts=None):
     c = R.load_config()
     Ts = Ts or c['T_checkpoints_primary']
-    tasks = json.loads((HERE / 'prep' / 'tasks.json').read_text())
+    tasks = load_task_fixture(HERE)
     out = Path(tmp)
     out.mkdir(parents=True, exist_ok=True)
     (out / 'tasks.json').write_text(json.dumps(tasks))
