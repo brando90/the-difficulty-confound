@@ -18,7 +18,7 @@ How much does measured task difficulty change with controlled training exposure,
 
 **12-31-2026 · Wave 5.** The [Experiment 30 offline reconciliation](experiments/30_gpu_g1_g2_g3_real_llm_main_start_25Dec2026/wave5/README.md) tracks the matched seeds needed to distinguish training exposure from cross-domain difficulty at a fixed budget.
 
-**01-01-2027 · Wave 6.** [Experiment 43](experiments/43_batch_exponent_checkpoint_resolution_start_01Jan2027/PROTOCOL.md) tests whether checkpoint spacing changes the apparent training-token cost of reaching the same loss improvement in SmolLM2, helping distinguish a measurement effect from a difference in how efficiently the model learns from its training exposure.
+**01-01-2027 · Wave 6.** [Experiment 43](experiments/43_batch_exponent_checkpoint_resolution_start_01Jan2027/results.md) tests whether checkpoint spacing changes the apparent training-token cost of reaching the same loss improvement in SmolLM2, helping distinguish a measurement effect from a difference in how efficiently the model learns from its training exposure.
 
 ## Core hypothesis
 
